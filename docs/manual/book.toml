@@ -9,6 +9,7 @@ language = "en"
 edition = "2024"
 
 [output.html]
+additional-css = ["theme/naev.css"]
 git-repository-url = "https://codeberg.org/naev/naev"
 git-repository-icon = "fas-code-fork"
 edit-url-template = "https://codeberg.org/naev/naev/_edit/main/docs/manual/{path}"

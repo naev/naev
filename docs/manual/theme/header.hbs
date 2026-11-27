@@ -1,0 +1,36 @@
+<header class="naev-site">
+    <div class="naev-site-banner naev-site-nebula">
+        <canvas id="nebula-canvas-0"></canvas>
+        <div class="naev-site-container">
+            <a href="https://naev.org/"><img src="https://naev.org/imgs/naev.png" alt="Naev"></a>
+        </div>
+    </div>
+    <nav class="naev-site-nav" aria-label="Naev website">
+        <div class="naev-site-container naev-site-nav-row">
+            <a class="naev-site-brand" href="https://naev.org/"><img src="https://naev.org/favicon.png" alt="Naev"></a>
+            <input type="checkbox" id="naev-site-nav-toggle" class="naev-site-nav-toggle">
+            <label class="naev-site-nav-button" for="naev-site-nav-toggle" title="Toggle navigation" aria-label="Toggle navigation">
+                {{fa "solid" "bars"}}
+            </label>
+            <div class="naev-site-nav-links">
+                <ul>
+                    <li><a href="https://naev.org/">Home</a></li>
+                    <li><a href="https://naev.org/page/1/">Blarg</a></li>
+                    <li><a href="https://naev.org/media/">Media</a></li>
+                    <li><a href="https://naev.org/downloads/">Downloads</a></li>
+                    <li><a href="https://naev.org/plugins/">Plugins</a></li>
+                    <li><a href="https://forum.naev.org">Forums</a></li>
+                    <li><a href="https://naev.org/contact/">Contact</a></li>
+                </ul>
+                <ul>
+                    <li><a href="https://codeberg.org/naev/naev">Code</a></li>
+                    <li><a href="https://codeberg.org/naev/naev/wiki">Wiki</a></li>
+                    <li><a href="https://naev.org/api/">Lua API</a></li>
+                    <li><a href="https://naev.org/devmanual/" aria-current="page">Dev Manual</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<!-- The website's animated nebula. Offline the banner keeps its static tile. -->
+<script src="https://naev.org/nebula.js" defer></script>
