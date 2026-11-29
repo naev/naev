@@ -9,7 +9,10 @@ use anyhow::{Context, Result, bail};
 use goblin::mach::MachO;
 
 use super::{Job, run};
-use crate::{install::InstallArgs, run::Platform};
+use crate::{
+   install::InstallArgs,
+   run::{Platform, on_path},
+};
 
 /// The architectures the app can hold, by target triple and by the name Apple's tools use.
 const ARCHS: &[(&str, &str)] = &[
@@ -141,20 +144,48 @@ fn app(job: &Job) -> Result<PathBuf> {
       universal
    };
    debug_symbols(&app)?;
+   sign(&app, &job.root.join("extras/macos/entitlements.plist"))?;
 
-   let entitlements = job.root.join("extras/macos/entitlements.plist");
-   // Ad-hoc, which Apple Silicon needs before it runs anything.
+   Ok(job.macos_app.get_or_init(|| app).clone())
+}
+
+/// Signs the app ad hoc, which Apple Silicon needs before it runs anything.
+fn sign(app: &Path, entitlements: &Path) -> Result<()> {
+   if cfg!(target_os = "macos") && !on_path("rcodesign") {
+      return codesign(app, entitlements);
+   }
    let mut sign = Command::new("rcodesign");
    sign
       .arg("sign")
       .arg("-e")
-      .arg(&entitlements)
+      .arg(entitlements)
       // rcodesign signs every Mach-O it finds, the dSYM's DWARF included. Excluded files stay sealed.
       .args(["--exclude", "**/*.dSYM/**"])
-      .arg(&app);
-   run(sign, "rcodesign sign")?;
+      .arg(app);
+   run(sign, "rcodesign sign")
+}
 
-   Ok(job.macos_app.get_or_init(|| app).clone())
+/// Signs with Apple's codesign, which wants nested code signed before the bundle around it.
+fn codesign(app: &Path, entitlements: &Path) -> Result<()> {
+   let adhoc = || {
+      let mut cmd = Command::new("codesign");
+      cmd.args(["--force", "--sign", "-"]);
+      cmd
+   };
+   let frameworks = app.join("Contents/Frameworks");
+   for entry in
+      fs::read_dir(&frameworks).with_context(|| format!("reading {}", frameworks.display()))?
+   {
+      let dylib = entry
+         .with_context(|| format!("reading {}", frameworks.display()))?
+         .path();
+      let mut sign = adhoc();
+      sign.arg(&dylib);
+      run(sign, "codesign")?;
+   }
+   let mut sign = adhoc();
+   sign.arg("--entitlements").arg(entitlements).arg(app);
+   run(sign, "codesign")
 }
 
 fn executable(app: &Path) -> PathBuf {
