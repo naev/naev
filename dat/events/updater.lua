@@ -16,12 +16,12 @@ local luatk = require "luatk"
 local gauntlet = require 'common.gauntlet'
 local poi = require "common.poi"
 local fcts = require "factions"
-
+local CTS = require "constants"
 
 local apply_all_ships = require 'scripts.map_all_ships'
 
 -- Runs on saves older than 0.13.0
-local function updater0140( _did0130, _did0120, _did0110, _did0100, _did090 )
+local function updater0140( did0130, did0120, did0110, did0100, did090 )
    -- OK, so we never marked ships as captured in older versions, so we have to mark them
    -- Have to mark the text as translatable so it grabs it in translated versions too
    for k,s in ipairs(player.ships()) do
@@ -37,102 +37,6 @@ local function updater0140( _did0130, _did0120, _did0110, _did0100, _did090 )
          end
       end
    end
-end
-
--- Runs on saves older than 0.13.0
-local function updater0130( did0120, did0110, did0100, did090 )
-   -- TODO stuff we want to add before the release
-   -- 1. Ships autodisabling at low health
-   -- 2. More talk on slots
-   -- 3. No heat
-   -- 4. Detection changes?
-
-   -- Newly added diff
-   if player.outfitNum( outfit.get("Racing Trophy (Silver)") ) > 0 then
-      diff.apply( "melendez_dome_xy37" )
-   end
-
-   -- Lost was set as static before 0.13.0-alpha.9
-   if player.evtDone("Welcome to Wild Space") then
-      fcts.setKnown( faction.get("Lost"), true )
-   end
-
-   -- Mark data matrices known if the player has any
-   if poi.data_get_gained() > 0 then
-      poi.data_set_known()
-   end
-
-   -- Updates if ships have multiple gauntlet intrinsics set
-   local update_gauntlet = false
-   local gauntlet_refunded = 0
-   local gauntlet_ships = {}
-   apply_all_ships( function ( plt )
-      local GauntletIntrinsics={outfit.get("Gauntlet Deluxe"),outfit.get("Gauntlet Supreme")}
-      local count=0
-      for _i,o in pairs(GauntletIntrinsics) do
-         for _k,v in ipairs( plt:outfitsList("intrinsic") ) do
-            if v==o then
-               count=count+1
-               break
-            end
-         end
-      end
-      if count>1 then
-         for _i,o in ipairs(GauntletIntrinsics) do
-            if plt:outfitRmIntrinsic( o ) then
-               print(fmt.f("\t{ship} '{shipname}': {name} refunded for 2500 Crimson Emblems.",{
-                  ship=plt:ship():name(),
-                  shipname=plt:name(),
-                  name=o:name(),
-               }))
-               -- Cost
-               gauntlet.emblems_pay(2500)
-               gauntlet_refunded = gauntlet_refunded+2500
-               update_gauntlet = true
-            end
-         end
-         table.insert( gauntlet_ships, plt:name() )
-      end
-   end )
-
-   -- Updates if ships had core outfits replaced
-   local cores_cache = naev.cache().save_updater
-   local update_cores = cores_cache.split_cores
-   if update_cores then
-      local function update_ship( plt )
-         for oname,i in pairs(cores_cache.split_list) do
-            local o = outfit.get(oname)
-            local _oname, _osize, oslot = o:slot()
-            local osec = o:slotExtra()
-            local olist = plt:outfits()
-            local hasoutfit = false
-            for j,v in ipairs(plt:ship():getSlots()) do
-               if v.property == oslot and olist[j] == o then
-                  hasoutfit = true
-                  break
-               end
-            end
-            if hasoutfit then
-               for j,v in ipairs(plt:ship():getSlots()) do
-                  if v.property == osec and not olist[j] then
-                     -- Add outfit
-                     if player.outfitNum(o) > 0 then
-                        if plt:outfitAddSlot( o, j, true, false ) then
-                           player.outfitRm(o,1)
-                        else
-                           warn(fmt.f("Failed to add outfit '{outfit}' to player ship '{name}'!", {outfit=o, name=player.pilot():name()}))
-                        end
-                     end
-                  end
-               end
-            end
-         end
-      end
-
-      apply_all_ships( update_ship )
-   end
-   naev.cache().save_updater = {}
-
 
    local metai = (var.peek("shipai_name") ~= nil)
    local hasbioship = player.pilot():ship():tags().bioship
@@ -251,22 +155,39 @@ Many of the new features come with small tutorials in form of missions. I will n
    end
 
    -- 0.13.0 changes
-   sai(fmt.f(_([["Thanks to new advances in material technology, ships no longer have issues with overheating. However, it is still possible to perform a cooldown with {cooldownkey} or double-tappping {reversekey} to refill weapon ammunition and fighters."]]),
-         {cooldownkey=tut.getKey("cooldown"), reversekey=tut.getKey("reverse")}))
-   if update_cores then
-      sai(_([["Oh my. It seems like the ship designs changed again. Some ships have got additional secondary core slots, in which you can equip normal cores. However, the core outfits will have different properties depending on whether they are primary or secondary. Similarly, many core outfits have been discontinued, and for ships with more than one core slot, instead of equipping a larger one, you can equip two to get the same effect as before!"]]))
-      sai(_([["I have tried to automatically update your ships to be similar to before, but some things may have changed. Make sure you double-check your ships before taking off!"]]))
-   end
-   if update_gauntlet then
-      if update_cores then
-         sai(_([["Oh, and some of your ships had more than one upgrade from the Crimson Gauntlet which are now mutually exclusive with each other."]]))
-      else
-         sai(_([["Oh my. It seems like some of your ships had more than one upgrade from the Crimson Gauntlet which are now mutually exclusive with each other."]]))
+   if did0130 then
+      sai(fmt.f(_([["Thanks to new advances in material technology, ships no longer have issues with overheating. However, it is still possible to perform a cooldown with {cooldownkey} or double-tappping {reversekey} to refill weapon ammunition and fighters."]]),
+            {cooldownkey=tut.getKey("cooldown"), reversekey=tut.getKey("reverse")}))
+      if did0130.update_cores then
+         sai(_([["Oh my. It seems like the ship designs changed again. Some ships have got additional secondary core slots, in which you can equip normal cores. However, the core outfits will have different properties depending on whether they are primary or secondary. Similarly, many core outfits have been discontinued, and for ships with more than one core slot, instead of equipping a larger one, you can equip two to get the same effect as before!"]]))
+         sai(_([["I have tried to automatically update your ships to be similar to before, but some things may have changed. Make sure you double-check your ships before taking off!"]]))
       end
-      sai(fmt.f(_([["Both of the outfits have been removed, and you have been refunded a total of {emblems} for the cost of the outfits. In particular, the following ships have been modified: {ships}"]]),
-         {emblems=gauntlet.emblems_str(gauntlet_refunded), ships=fmt.list(gauntlet_ships)}))
+      if did0130.update_gauntlet then
+         if did0130.update_cores then
+            sai(_([["Oh, and some of your ships had more than one upgrade from the Crimson Gauntlet which are now mutually exclusive with each other."]]))
+         else
+            sai(_([["Oh my. It seems like some of your ships had more than one upgrade from the Crimson Gauntlet which are now mutually exclusive with each other."]]))
+         end
+         sai(fmt.f(_([["Both of the outfits have been removed, and you have been refunded a total of {emblems} for the cost of the outfits. In particular, the following ships have been modified: {ships}"]]),
+            {emblems=gauntlet.emblems_str(did0130.gauntlet_refunded), ships=fmt.list(did0130.gauntlet_ships)}))
+      end
+      sai(_([["This update also provides a significant modernization of the engine and many other features. To list a few: autonav improvements, music doesn't restart as much, multiple backups, logarithmic radar, truly isometric camera, ... I hope you enjoy the update!"]]))
    end
-   sai(_([["This update also provides a significant modernization of the engine and many other features. To list a few: autonav improvements, music doesn't restart as much, multiple backups, logarithmic radar, truly isometric camera, ... I hope you enjoy the update!"]]))
+
+   -- 0.14.0 changes
+   -- TODO
+   -- Faction reputation is non-linear
+   local did0140 = true
+   if did0140 then
+      sai(_([["Absorption mechanics have been significantly reworked and are no longer percent values, making it much harder for ships to nullify all incoming damage. This has lead to significant tweaks so that penetration plays a more important role."]]))
+      sai(_([["Faction reputation has been improved so that independent systems remember local standings, and most factions don't start attacking right away when you reach negative values. Furthermore, reputation increases logarithmically, so it takes slightly more effort to gain reputation the more you have."]]))
+      if player.chapter() ~= "0" then
+         sai(_([["How ships are captured has been changed to no longer require free flee points, however, you will have to tow the ship back for repairs. Repairs also no longer have to be done immediately on landing, and you can capture more than one ship at once, as long as you can survive towing them."]]))
+      end
+      sai(fmt.f(_([["Other changes include ships now only start decreasing stress {stress} seconds of not receiving disable damage, accessibility option to disable screen shaking, balancing tweaks, weapon knock back and recoil rework, lots of new content, and much more!"]]), {
+         stress = CTS.PILOT_STRESS_RECOVERY_TIME,
+      } ))
+   end
 
    if not metai then
       sai(_([["With that said, would you like me to provide small, in-game advice as you do things throughout the game? Some might refer to things you are already familiar with, but it could help you learn new things."]]))
@@ -293,6 +214,104 @@ Many of the new features come with small tutorials in form of missions. I will n
 
    vn.done( tut.shipai.transition )
    vn.run()
+end
+
+-- Runs on saves older than 0.13.0
+local function updater0130( _did0120, _did0110, _did0100, _did090 )
+   -- TODO stuff we want to add before the release
+   -- 1. Ships autodisabling at low health
+   -- 2. More talk on slots
+   -- 3. No heat
+   -- 4. Detection changes?
+
+   -- Newly added diff
+   if player.outfitNum( outfit.get("Racing Trophy (Silver)") ) > 0 then
+      diff.apply( "melendez_dome_xy37" )
+   end
+
+   -- Lost was set as static before 0.13.0-alpha.9
+   if player.evtDone("Welcome to Wild Space") then
+      fcts.setKnown( faction.get("Lost"), true )
+   end
+
+   -- Mark data matrices known if the player has any
+   if poi.data_get_gained() > 0 then
+      poi.data_set_known()
+   end
+
+   -- Updates if ships have multiple gauntlet intrinsics set
+   local update_gauntlet = false
+   local gauntlet_refunded = 0
+   local gauntlet_ships = {}
+   apply_all_ships( function ( plt )
+      local GauntletIntrinsics={outfit.get("Gauntlet Deluxe"),outfit.get("Gauntlet Supreme")}
+      local count=0
+      for _i,o in pairs(GauntletIntrinsics) do
+         for _k,v in ipairs( plt:outfitsList("intrinsic") ) do
+            if v==o then
+               count=count+1
+               break
+            end
+         end
+      end
+      if count>1 then
+         for _i,o in ipairs(GauntletIntrinsics) do
+            if plt:outfitRmIntrinsic( o ) then
+               print(fmt.f("\t{ship} '{shipname}': {name} refunded for 2500 Crimson Emblems.",{
+                  ship=plt:ship():name(),
+                  shipname=plt:name(),
+                  name=o:name(),
+               }))
+               -- Cost
+               gauntlet.emblems_pay(2500)
+               gauntlet_refunded = gauntlet_refunded+2500
+               update_gauntlet = true
+            end
+         end
+         table.insert( gauntlet_ships, plt:name() )
+      end
+   end )
+
+   -- Updates if ships had core outfits replaced
+   local cores_cache = naev.cache().save_updater
+   local update_cores = cores_cache.split_cores
+   if update_cores then
+      local function update_ship( plt )
+         for oname,i in pairs(cores_cache.split_list) do
+            local o = outfit.get(oname)
+            local _oname, _osize, oslot = o:slot()
+            local osec = o:slotExtra()
+            local olist = plt:outfits()
+            local hasoutfit = false
+            for j,v in ipairs(plt:ship():getSlots()) do
+               if v.property == oslot and olist[j] == o then
+                  hasoutfit = true
+                  break
+               end
+            end
+            if hasoutfit then
+               for j,v in ipairs(plt:ship():getSlots()) do
+                  if v.property == osec and not olist[j] then
+                     -- Add outfit
+                     if player.outfitNum(o) > 0 then
+                        if plt:outfitAddSlot( o, j, true, false ) then
+                           player.outfitRm(o,1)
+                        else
+                           warn(fmt.f("Failed to add outfit '{outfit}' to player ship '{name}'!", {outfit=o, name=player.pilot():name()}))
+                        end
+                     end
+                  end
+               end
+            end
+         end
+      end
+
+      apply_all_ships( update_ship )
+   end
+   naev.cache().save_updater = {}
+
+   -- Pass as table
+   return { update_cores = update_cores, update_gauntlet = update_gauntlet, gauntlet_refunded = gauntlet_refunded, gauntlet_ships = gauntlet_ships }
 end
 
 -- Runs on saves older than 0.12.0
@@ -407,9 +426,8 @@ function create ()
    end
    -- Run on saves older than 0.13.0
    if not save_version or naev.versionTest( save_version, "<0.13.0") then
-      updater0130( did0120, did0110, did0100, did090 )
+      did0130 = updater0130( did0120, did0110, did0100, did090 )
       didupdate = true
-      did0130 = true
    end
    -- Small bug fixed in 0.13.2 requires updating
    if not save_version or naev.versionTest( save_version, "<0.13.2") then
