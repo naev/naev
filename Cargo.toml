@@ -61,7 +61,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 edition = "2024"
 # Dependency requirements
 # 1.85 Rust 2024

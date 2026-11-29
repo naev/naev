@@ -175,8 +175,6 @@ Many of the new features come with small tutorials in form of missions. I will n
    end
 
    -- 0.14.0 changes
-   -- TODO
-   -- Faction reputation is non-linear
    local did0140 = true
    if did0140 then
       sai(_([["Absorption mechanics have been significantly reworked and are no longer percent values, making it much harder for ships to nullify all incoming damage. This has lead to significant tweaks so that penetration plays a more important role."]]))
@@ -437,7 +435,7 @@ function create ()
       end
    end
    -- Run on saves older than 0.14.0
-   if not save_version or naev.versionTest( save_version, "<0.14.0") then
+   if not save_version or naev.versionTest( save_version, "<0.14.0-beta.1") then
       updater0140( did0130, did0120, did0110, did0100, did090 )
    end
 

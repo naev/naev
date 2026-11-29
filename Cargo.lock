@@ -237,7 +237,7 @@ checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 
 [[package]]
 name = "audio"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "derive_more",
@@ -790,7 +790,7 @@ dependencies = [
 
 [[package]]
 name = "collide"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "bitcode",
@@ -1796,7 +1796,7 @@ dependencies = [
 
 [[package]]
 name = "gettext"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "mlua",
@@ -2141,7 +2141,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
 name = "helpers"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "nlog",
  "regex",
@@ -3327,7 +3327,7 @@ checksum = "13d2233c9842d08cfe13f9eac96e207ca6a2ea10b80259ebe8ad0268be27d2af"
 
 [[package]]
 name = "naev"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "approx",
@@ -3380,7 +3380,7 @@ dependencies = [
 
 [[package]]
 name = "naev_core"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "derive_more",
@@ -3400,7 +3400,7 @@ dependencies = [
 
 [[package]]
 name = "naevc"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "bindgen",
  "cc",
@@ -3526,7 +3526,7 @@ dependencies = [
 
 [[package]]
 name = "ndata"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3604,7 +3604,7 @@ dependencies = [
 
 [[package]]
 name = "nlog"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "formatx",
@@ -4243,7 +4243,7 @@ dependencies = [
 
 [[package]]
 name = "physics"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "derive_more",
@@ -4300,7 +4300,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 
 [[package]]
 name = "pluginmgr"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -4326,7 +4326,7 @@ dependencies = [
 
 [[package]]
 name = "pluginmgr-gui"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4854,7 +4854,7 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 
 [[package]]
 name = "renderer"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "audio",
@@ -7678,7 +7678,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.14.0-alpha.4"
+version = "0.14.0-beta.1"
 dependencies = [
  "anyhow",
  "clap",
