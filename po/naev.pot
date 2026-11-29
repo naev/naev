@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: naev 0.14.0-alpha.4\n"
+"Project-Id-Version: naev 0.14.0-beta.1\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-11-29 20:13+0900\n"
+"POT-Creation-Date: 2026-11-29 21:25+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68427,19 +68427,6 @@ msgctxt "save_updater"
 msgid "You captured this ship in the"
 msgstr ""
 
-#. Runs on saves older than 0.13.0
-#. TODO stuff we want to add before the release
-#. 1. Ships autodisabling at low health
-#. 2. More talk on slots
-#. 3. No heat
-#. 4. Detection changes?
-#. Newly added diff
-#. Lost was set as static before 0.13.0-alpha.9
-#. Mark data matrices known if the player has any
-#. Updates if ships have multiple gauntlet intrinsics set
-#. Cost
-#. Updates if ships had core outfits replaced
-#. Add outfit
 #. Do update tutorial, have to handle older versions here
 #: dat/events/updater.lua
 msgid "Suddenly, a hologram materializes in front of you."
@@ -68700,6 +68687,39 @@ msgid ""
 "camera, ... I hope you enjoy the update!\""
 msgstr ""
 
+#. 0.14.0 changes
+#: dat/events/updater.lua
+msgid ""
+"\"Absorption mechanics have been significantly reworked and are no longer "
+"percent values, making it much harder for ships to nullify all incoming "
+"damage. This has lead to significant tweaks so that penetration plays a more "
+"important role.\""
+msgstr ""
+
+#: dat/events/updater.lua
+msgid ""
+"\"Faction reputation has been improved so that independent systems remember "
+"local standings, and most factions don't start attacking right away when you "
+"reach negative values. Furthermore, reputation increases logarithmically, so "
+"it takes slightly more effort to gain reputation the more you have.\""
+msgstr ""
+
+#: dat/events/updater.lua
+msgid ""
+"\"How ships are captured has been changed to no longer require free flee "
+"points, however, you will have to tow the ship back for repairs. Repairs "
+"also no longer have to be done immediately on landing, and you can capture "
+"more than one ship at once, as long as you can survive towing them.\""
+msgstr ""
+
+#: dat/events/updater.lua
+msgid ""
+"\"Other changes include ships now only start decreasing stress {stress} "
+"seconds of not receiving disable damage, accessibility option to disable "
+"screen shaking, balancing tweaks, weapon knock back and recoil rework, lots "
+"of new content, and much more!\""
+msgstr ""
+
 #: dat/events/updater.lua
 msgid ""
 "\"With that said, would you like me to provide small, in-game advice as you "
@@ -68731,6 +68751,20 @@ msgid ""
 "let's go adventuring!\""
 msgstr ""
 
+#. Runs on saves older than 0.13.0
+#. TODO stuff we want to add before the release
+#. 1. Ships autodisabling at low health
+#. 2. More talk on slots
+#. 3. No heat
+#. 4. Detection changes?
+#. Newly added diff
+#. Lost was set as static before 0.13.0-alpha.9
+#. Mark data matrices known if the player has any
+#. Updates if ships have multiple gauntlet intrinsics set
+#. Cost
+#. Updates if ships had core outfits replaced
+#. Add outfit
+#. Pass as table
 #. Runs on saves older than 0.12.0
 #. Have to apply diff to lower pirates if necessary
 #. Player may have not met the proteron but have positive standing due to bugs in how the reputation worked
