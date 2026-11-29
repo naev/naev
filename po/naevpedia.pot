@@ -2149,6 +2149,88 @@ msgstr ""
 msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
 msgstr ""
 
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:2
+msgid "Carrier Pheromones I"
+msgstr ""
+
+
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:8
+msgid "<widget mainimg />"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:10
+msgid "# <%= o:name() %>"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:12
+msgid "<widget wgtdescription />"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:14
+msgid "## Properties"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:16
+msgid "<widget wgtsummary />"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:18
+msgid "## Availability"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:22
+msgid "Places where <%= o:name() %> are sold are shown in #ggreen#0."
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:24
+msgid "<widget map />"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _i.md:26
+msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:2
+msgid "Carrier Pheromones II"
+msgstr ""
+
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:8
+msgid "<widget mainimg />"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:10
+msgid "# <%= o:name() %>"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:12
+msgid "<widget wgtdescription />"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:14
+msgid "## Properties"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:16
+msgid "<widget wgtsummary />"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:18
+msgid "## Availability"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:22
+msgid "Places where <%= o:name() %> are sold are shown in #ggreen#0."
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:24
+msgid "<widget map />"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md:26
+msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
+msgstr ""
+
 #: dat/naevpedia/outfits/catalytic_energy_drill.md:2
 msgid "Catalytic Energy Drill"
 msgstr ""
@@ -4978,6 +5060,47 @@ msgstr ""
 msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
 msgstr ""
 
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:2
+msgid "Gestational Hypermetabolism"
+msgstr ""
+
+
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:8
+msgid "<widget mainimg />"
+msgstr ""
+
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:10
+msgid "# <%= o:name() %>"
+msgstr ""
+
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:12
+msgid "<widget wgtdescription />"
+msgstr ""
+
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:14
+msgid "## Properties"
+msgstr ""
+
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:16
+msgid "<widget wgtsummary />"
+msgstr ""
+
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:18
+msgid "## Availability"
+msgstr ""
+
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:22
+msgid "Places where <%= o:name() %> are sold are shown in #ggreen#0."
+msgstr ""
+
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:24
+msgid "<widget map />"
+msgstr ""
+
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md:26
+msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
+msgstr ""
+
 #: dat/naevpedia/outfits/goatee_marker.md:2
 msgid "Goatee Marker"
 msgstr ""
@@ -5016,6 +5139,47 @@ msgid "<widget map />"
 msgstr ""
 
 #: dat/naevpedia/outfits/goatee_marker.md:26
+msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md:2
+msgid "Godmother Optimization"
+msgstr ""
+
+
+#: dat/naevpedia/outfits/godmother_optimization.md:8
+msgid "<widget mainimg />"
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md:10
+msgid "# <%= o:name() %>"
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md:12
+msgid "<widget wgtdescription />"
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md:14
+msgid "## Properties"
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md:16
+msgid "<widget wgtsummary />"
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md:18
+msgid "## Availability"
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md:22
+msgid "Places where <%= o:name() %> are sold are shown in #ggreen#0."
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md:24
+msgid "<widget map />"
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md:26
 msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
 msgstr ""
 
@@ -10469,6 +10633,88 @@ msgid "<widget map />"
 msgstr ""
 
 #: dat/naevpedia/outfits/natural_healing_ii.md:26
+msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:2
+msgid "Naviumnal Brigand Bay"
+msgstr ""
+
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:8
+msgid "<widget mainimg />"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:10
+msgid "# <%= o:name() %>"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:12
+msgid "<widget wgtdescription />"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:14
+msgid "## Properties"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:16
+msgid "<widget wgtsummary />"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:18
+msgid "## Availability"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:22
+msgid "Places where <%= o:name() %> are sold are shown in #ggreen#0."
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:24
+msgid "<widget map />"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md:26
+msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:2
+msgid "Naviumnal Reaver Bay"
+msgstr ""
+
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:8
+msgid "<widget mainimg />"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:10
+msgid "# <%= o:name() %>"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:12
+msgid "<widget wgtdescription />"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:14
+msgid "## Properties"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:16
+msgid "<widget wgtsummary />"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:18
+msgid "## Availability"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:22
+msgid "Places where <%= o:name() %> are sold are shown in #ggreen#0."
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:24
+msgid "<widget map />"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md:26
 msgid "You are not aware of anywhere where <%= o:name() %> are available for purchase."
 msgstr ""
 
@@ -22107,6 +22353,87 @@ msgid "<widget map />"
 msgstr ""
 
 #: dat/naevpedia/ships/goddard_merchant.md:41
+msgid "You are not aware of anywhere where the <%= s:name() %> is available for purchase."
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:2
+msgid "Godmother"
+msgstr ""
+
+
+#: dat/naevpedia/ships/godmother.md:8
+msgid "<widget mainimg />"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:10
+msgid "<widget rightstats />"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:12
+msgid "# <%= s:name() %>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:14
+msgid "<widget wgtdescription />"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:16
+msgid "## Properties"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:18
+msgid "* **[Class](ships/classes)**:   <%= _(s:classDisplay()) %>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:19
+msgid "* **Fabricator**:   <%= _(s:fabricator()) %>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:20
+msgid "* **[Crew](mechanics/boarding)**:   <%= fmt.number(s:crew()) %>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:22
+msgid "* **[Fleet Capacity](mechanics/playerfleet)**:   <%= fmt.number(s:points()) %>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:24
+msgid "* **[Mass](mechanics/movement)**:   <%= fmt.f(_(\"{mass} {unit}\"), {mass=fmt.number(s:mass()),unit=naev.unit('mass')}) %>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:25
+msgid "* **[Base Armour](mechanics/damage)**:   <%= fmt.f(_(\"{armour} {unit}\"), {armour=fmt.number(s:armour()), unit=naev.unit('energy')}) %>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:26
+msgid "* **[Cargo Space](mechanics/cargo)**:   <%= fmt.f(_(\"{cargo} {unit}\"), {cargo=fmt.number(s:cargo()), unit=naev.unit('mass')})%>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:27
+msgid "* **[Fuel Consumption](mechanics/hyperspace)**:   <%= fmt.f(_(\"{fuel} {unit}\"), {fuel=fmt.number(s:fuelConsumption()), unit=naev.unit('unit')})%>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:28
+msgid "* **[Price](mechanics/credits)**:   <%= fmt.credits(s:price()) %>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:30
+msgid "* **License**:   <%= _(s:license()) %>"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:33
+msgid "## Availability"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:37
+msgid "Places where the <%= s:name() %> is sold are shown in #ggreen#0."
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:39
+msgid "<widget map />"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md:41
 msgid "You are not aware of anywhere where the <%= s:name() %> is available for purchase."
 msgstr ""
 

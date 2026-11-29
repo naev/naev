@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.14.0-alpha.4\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-11-21 20:42+0900\n"
+"POT-Creation-Date: 2026-11-29 20:13+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,8 +68,8 @@ msgstr ""
 #: dat/naevpedia/outfits/boarding_androids_mk2.md
 #: dat/naevpedia/outfits/broken_nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/bulky_abdomen.md dat/naevpedia/outfits/cargo_damper.md
-#: dat/naevpedia/outfits/cargo_sacs.md
-#: dat/naevpedia/outfits/catalytic_energy_drill.md
+#: dat/naevpedia/outfits/cargo_sacs.md dat/naevpedia/outfits/carrier_pheromones
+#: _i.md _ii.md dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/naevpedia/outfits/charge_conduit.md
 #: dat/naevpedia/outfits/cleansing_flames.md
 #: dat/naevpedia/outfits/cloaking_device.md
@@ -130,7 +130,9 @@ msgstr ""
 #: dat/naevpedia/outfits/fuelshell_plating.md
 #: dat/naevpedia/outfits/fuzzy_dice.md dat/naevpedia/outfits/gauntlet_deluxe.md
 #: dat/naevpedia/outfits/gauntlet_supreme.md dat/naevpedia/outfits/gauss_gun.md
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
 #: dat/naevpedia/outfits/goatee_marker.md
+#: dat/naevpedia/outfits/godmother_optimization.md
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
 #: dat/naevpedia/outfits/grave_beam.md dat/naevpedia/outfits/grave_lance.md
 #: dat/naevpedia/outfits/greater_astral_cannon.md
@@ -254,6 +256,8 @@ msgstr ""
 #: dat/naevpedia/outfits/nanofiber_structural_enhancement.md
 #: dat/naevpedia/outfits/natural_healing_i.md
 #: dat/naevpedia/outfits/natural_healing_ii.md
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/naevpedia/outfits/nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/neural_accelerator_interface.md
@@ -467,16 +471,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -581,8 +585,8 @@ msgstr ""
 #: dat/naevpedia/outfits/boarding_androids_mk2.md
 #: dat/naevpedia/outfits/broken_nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/bulky_abdomen.md dat/naevpedia/outfits/cargo_damper.md
-#: dat/naevpedia/outfits/cargo_sacs.md
-#: dat/naevpedia/outfits/catalytic_energy_drill.md
+#: dat/naevpedia/outfits/cargo_sacs.md dat/naevpedia/outfits/carrier_pheromones
+#: _i.md _ii.md dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/naevpedia/outfits/charge_conduit.md
 #: dat/naevpedia/outfits/cleansing_flames.md
 #: dat/naevpedia/outfits/cloaking_device.md
@@ -643,7 +647,9 @@ msgstr ""
 #: dat/naevpedia/outfits/fuelshell_plating.md
 #: dat/naevpedia/outfits/fuzzy_dice.md dat/naevpedia/outfits/gauntlet_deluxe.md
 #: dat/naevpedia/outfits/gauntlet_supreme.md dat/naevpedia/outfits/gauss_gun.md
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
 #: dat/naevpedia/outfits/goatee_marker.md
+#: dat/naevpedia/outfits/godmother_optimization.md
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
 #: dat/naevpedia/outfits/grave_beam.md dat/naevpedia/outfits/grave_lance.md
 #: dat/naevpedia/outfits/greater_astral_cannon.md
@@ -767,6 +773,8 @@ msgstr ""
 #: dat/naevpedia/outfits/nanofiber_structural_enhancement.md
 #: dat/naevpedia/outfits/natural_healing_i.md
 #: dat/naevpedia/outfits/natural_healing_ii.md
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/naevpedia/outfits/nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/neural_accelerator_interface.md
@@ -995,8 +1003,8 @@ msgstr ""
 #: dat/naevpedia/outfits/boarding_androids_mk2.md
 #: dat/naevpedia/outfits/broken_nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/bulky_abdomen.md dat/naevpedia/outfits/cargo_damper.md
-#: dat/naevpedia/outfits/cargo_sacs.md
-#: dat/naevpedia/outfits/catalytic_energy_drill.md
+#: dat/naevpedia/outfits/cargo_sacs.md dat/naevpedia/outfits/carrier_pheromones
+#: _i.md _ii.md dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/naevpedia/outfits/charge_conduit.md
 #: dat/naevpedia/outfits/cleansing_flames.md
 #: dat/naevpedia/outfits/cloaking_device.md
@@ -1057,7 +1065,9 @@ msgstr ""
 #: dat/naevpedia/outfits/fuelshell_plating.md
 #: dat/naevpedia/outfits/fuzzy_dice.md dat/naevpedia/outfits/gauntlet_deluxe.md
 #: dat/naevpedia/outfits/gauntlet_supreme.md dat/naevpedia/outfits/gauss_gun.md
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
 #: dat/naevpedia/outfits/goatee_marker.md
+#: dat/naevpedia/outfits/godmother_optimization.md
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
 #: dat/naevpedia/outfits/grave_beam.md dat/naevpedia/outfits/grave_lance.md
 #: dat/naevpedia/outfits/greater_astral_cannon.md
@@ -1181,6 +1191,8 @@ msgstr ""
 #: dat/naevpedia/outfits/nanofiber_structural_enhancement.md
 #: dat/naevpedia/outfits/natural_healing_i.md
 #: dat/naevpedia/outfits/natural_healing_ii.md
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/naevpedia/outfits/nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/neural_accelerator_interface.md
@@ -1394,16 +1406,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -1508,8 +1520,8 @@ msgstr ""
 #: dat/naevpedia/outfits/boarding_androids_mk2.md
 #: dat/naevpedia/outfits/broken_nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/bulky_abdomen.md dat/naevpedia/outfits/cargo_damper.md
-#: dat/naevpedia/outfits/cargo_sacs.md
-#: dat/naevpedia/outfits/catalytic_energy_drill.md
+#: dat/naevpedia/outfits/cargo_sacs.md dat/naevpedia/outfits/carrier_pheromones
+#: _i.md _ii.md dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/naevpedia/outfits/charge_conduit.md
 #: dat/naevpedia/outfits/cleansing_flames.md
 #: dat/naevpedia/outfits/cloaking_device.md
@@ -1570,7 +1582,9 @@ msgstr ""
 #: dat/naevpedia/outfits/fuelshell_plating.md
 #: dat/naevpedia/outfits/fuzzy_dice.md dat/naevpedia/outfits/gauntlet_deluxe.md
 #: dat/naevpedia/outfits/gauntlet_supreme.md dat/naevpedia/outfits/gauss_gun.md
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
 #: dat/naevpedia/outfits/goatee_marker.md
+#: dat/naevpedia/outfits/godmother_optimization.md
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
 #: dat/naevpedia/outfits/grave_beam.md dat/naevpedia/outfits/grave_lance.md
 #: dat/naevpedia/outfits/greater_astral_cannon.md
@@ -1694,6 +1708,8 @@ msgstr ""
 #: dat/naevpedia/outfits/nanofiber_structural_enhancement.md
 #: dat/naevpedia/outfits/natural_healing_i.md
 #: dat/naevpedia/outfits/natural_healing_ii.md
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/naevpedia/outfits/nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/neural_accelerator_interface.md
@@ -1907,16 +1923,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -2021,8 +2037,8 @@ msgstr ""
 #: dat/naevpedia/outfits/boarding_androids_mk2.md
 #: dat/naevpedia/outfits/broken_nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/bulky_abdomen.md dat/naevpedia/outfits/cargo_damper.md
-#: dat/naevpedia/outfits/cargo_sacs.md
-#: dat/naevpedia/outfits/catalytic_energy_drill.md
+#: dat/naevpedia/outfits/cargo_sacs.md dat/naevpedia/outfits/carrier_pheromones
+#: _i.md _ii.md dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/naevpedia/outfits/charge_conduit.md
 #: dat/naevpedia/outfits/cleansing_flames.md
 #: dat/naevpedia/outfits/cloaking_device.md
@@ -2083,7 +2099,9 @@ msgstr ""
 #: dat/naevpedia/outfits/fuelshell_plating.md
 #: dat/naevpedia/outfits/fuzzy_dice.md dat/naevpedia/outfits/gauntlet_deluxe.md
 #: dat/naevpedia/outfits/gauntlet_supreme.md dat/naevpedia/outfits/gauss_gun.md
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
 #: dat/naevpedia/outfits/goatee_marker.md
+#: dat/naevpedia/outfits/godmother_optimization.md
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
 #: dat/naevpedia/outfits/grave_beam.md dat/naevpedia/outfits/grave_lance.md
 #: dat/naevpedia/outfits/greater_astral_cannon.md
@@ -2207,6 +2225,8 @@ msgstr ""
 #: dat/naevpedia/outfits/nanofiber_structural_enhancement.md
 #: dat/naevpedia/outfits/natural_healing_i.md
 #: dat/naevpedia/outfits/natural_healing_ii.md
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/naevpedia/outfits/nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/neural_accelerator_interface.md
@@ -2435,8 +2455,8 @@ msgstr ""
 #: dat/naevpedia/outfits/boarding_androids_mk2.md
 #: dat/naevpedia/outfits/broken_nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/bulky_abdomen.md dat/naevpedia/outfits/cargo_damper.md
-#: dat/naevpedia/outfits/cargo_sacs.md
-#: dat/naevpedia/outfits/catalytic_energy_drill.md
+#: dat/naevpedia/outfits/cargo_sacs.md dat/naevpedia/outfits/carrier_pheromones
+#: _i.md _ii.md dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/naevpedia/outfits/charge_conduit.md
 #: dat/naevpedia/outfits/cleansing_flames.md
 #: dat/naevpedia/outfits/cloaking_device.md
@@ -2497,7 +2517,9 @@ msgstr ""
 #: dat/naevpedia/outfits/fuelshell_plating.md
 #: dat/naevpedia/outfits/fuzzy_dice.md dat/naevpedia/outfits/gauntlet_deluxe.md
 #: dat/naevpedia/outfits/gauntlet_supreme.md dat/naevpedia/outfits/gauss_gun.md
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
 #: dat/naevpedia/outfits/goatee_marker.md
+#: dat/naevpedia/outfits/godmother_optimization.md
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
 #: dat/naevpedia/outfits/grave_beam.md dat/naevpedia/outfits/grave_lance.md
 #: dat/naevpedia/outfits/greater_astral_cannon.md
@@ -2621,6 +2643,8 @@ msgstr ""
 #: dat/naevpedia/outfits/nanofiber_structural_enhancement.md
 #: dat/naevpedia/outfits/natural_healing_i.md
 #: dat/naevpedia/outfits/natural_healing_ii.md
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/naevpedia/outfits/nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/neural_accelerator_interface.md
@@ -2834,16 +2858,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -2948,8 +2972,8 @@ msgstr ""
 #: dat/naevpedia/outfits/boarding_androids_mk2.md
 #: dat/naevpedia/outfits/broken_nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/bulky_abdomen.md dat/naevpedia/outfits/cargo_damper.md
-#: dat/naevpedia/outfits/cargo_sacs.md
-#: dat/naevpedia/outfits/catalytic_energy_drill.md
+#: dat/naevpedia/outfits/cargo_sacs.md dat/naevpedia/outfits/carrier_pheromones
+#: _i.md _ii.md dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/naevpedia/outfits/charge_conduit.md
 #: dat/naevpedia/outfits/cleansing_flames.md
 #: dat/naevpedia/outfits/cloaking_device.md
@@ -3010,7 +3034,9 @@ msgstr ""
 #: dat/naevpedia/outfits/fuelshell_plating.md
 #: dat/naevpedia/outfits/fuzzy_dice.md dat/naevpedia/outfits/gauntlet_deluxe.md
 #: dat/naevpedia/outfits/gauntlet_supreme.md dat/naevpedia/outfits/gauss_gun.md
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
 #: dat/naevpedia/outfits/goatee_marker.md
+#: dat/naevpedia/outfits/godmother_optimization.md
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
 #: dat/naevpedia/outfits/grave_beam.md dat/naevpedia/outfits/grave_lance.md
 #: dat/naevpedia/outfits/greater_astral_cannon.md
@@ -3134,6 +3160,8 @@ msgstr ""
 #: dat/naevpedia/outfits/nanofiber_structural_enhancement.md
 #: dat/naevpedia/outfits/natural_healing_i.md
 #: dat/naevpedia/outfits/natural_healing_ii.md
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/naevpedia/outfits/nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/neural_accelerator_interface.md
@@ -3362,8 +3390,8 @@ msgstr ""
 #: dat/naevpedia/outfits/boarding_androids_mk2.md
 #: dat/naevpedia/outfits/broken_nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/bulky_abdomen.md dat/naevpedia/outfits/cargo_damper.md
-#: dat/naevpedia/outfits/cargo_sacs.md
-#: dat/naevpedia/outfits/catalytic_energy_drill.md
+#: dat/naevpedia/outfits/cargo_sacs.md dat/naevpedia/outfits/carrier_pheromones
+#: _i.md _ii.md dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/naevpedia/outfits/charge_conduit.md
 #: dat/naevpedia/outfits/cleansing_flames.md
 #: dat/naevpedia/outfits/cloaking_device.md
@@ -3424,7 +3452,9 @@ msgstr ""
 #: dat/naevpedia/outfits/fuelshell_plating.md
 #: dat/naevpedia/outfits/fuzzy_dice.md dat/naevpedia/outfits/gauntlet_deluxe.md
 #: dat/naevpedia/outfits/gauntlet_supreme.md dat/naevpedia/outfits/gauss_gun.md
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
 #: dat/naevpedia/outfits/goatee_marker.md
+#: dat/naevpedia/outfits/godmother_optimization.md
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
 #: dat/naevpedia/outfits/grave_beam.md dat/naevpedia/outfits/grave_lance.md
 #: dat/naevpedia/outfits/greater_astral_cannon.md
@@ -3548,6 +3578,8 @@ msgstr ""
 #: dat/naevpedia/outfits/nanofiber_structural_enhancement.md
 #: dat/naevpedia/outfits/natural_healing_i.md
 #: dat/naevpedia/outfits/natural_healing_ii.md
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/naevpedia/outfits/nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/neural_accelerator_interface.md
@@ -3761,16 +3793,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -3875,8 +3907,8 @@ msgstr ""
 #: dat/naevpedia/outfits/boarding_androids_mk2.md
 #: dat/naevpedia/outfits/broken_nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/bulky_abdomen.md dat/naevpedia/outfits/cargo_damper.md
-#: dat/naevpedia/outfits/cargo_sacs.md
-#: dat/naevpedia/outfits/catalytic_energy_drill.md
+#: dat/naevpedia/outfits/cargo_sacs.md dat/naevpedia/outfits/carrier_pheromones
+#: _i.md _ii.md dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/naevpedia/outfits/charge_conduit.md
 #: dat/naevpedia/outfits/cleansing_flames.md
 #: dat/naevpedia/outfits/cloaking_device.md
@@ -3937,7 +3969,9 @@ msgstr ""
 #: dat/naevpedia/outfits/fuelshell_plating.md
 #: dat/naevpedia/outfits/fuzzy_dice.md dat/naevpedia/outfits/gauntlet_deluxe.md
 #: dat/naevpedia/outfits/gauntlet_supreme.md dat/naevpedia/outfits/gauss_gun.md
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
 #: dat/naevpedia/outfits/goatee_marker.md
+#: dat/naevpedia/outfits/godmother_optimization.md
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
 #: dat/naevpedia/outfits/grave_beam.md dat/naevpedia/outfits/grave_lance.md
 #: dat/naevpedia/outfits/greater_astral_cannon.md
@@ -4061,6 +4095,8 @@ msgstr ""
 #: dat/naevpedia/outfits/nanofiber_structural_enhancement.md
 #: dat/naevpedia/outfits/natural_healing_i.md
 #: dat/naevpedia/outfits/natural_healing_ii.md
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/naevpedia/outfits/nebular_shielding_prototype.md
 #: dat/naevpedia/outfits/neural_accelerator_interface.md
@@ -4510,6 +4546,21 @@ msgstr ""
 msgid "Cargo Sacs"
 msgstr ""
 
+#. Carrier tree
+#. For carriers (please contain your surprise). More specifically, Soromid ships that have fighter bays.
+#. Requires carrier slot for tiers 3+.
+#: dat/naevpedia/outfits/carrier_pheromones _i.md
+#: ⁨dat/outfits/bioship/skills/carrier_pheromones _i.xml⁩
+#: dat/scripts/bioship/skills.lua
+msgid "Carrier Pheromones I"
+msgstr ""
+
+#: dat/naevpedia/outfits/carrier_pheromones _ii.md
+#: ⁨dat/outfits/bioship/skills/carrier_pheromones _ii.xml⁩
+#: dat/scripts/bioship/skills.lua
+msgid "Carrier Pheromones II"
+msgstr ""
+
 #: dat/naevpedia/outfits/catalytic_energy_drill.md
 #: dat/outfits/utility/catalytic_energy_drill.xml
 msgid "Catalytic Energy Drill"
@@ -4572,19 +4623,19 @@ msgid "Corrosion II"
 msgstr ""
 
 #: dat/naevpedia/outfits/corsair_engine.md
-#: /home/ess/naev/build/dat/outfits/generated/corsair_engine.xml
+#: /home/ess/naev/target/dat/outfits/generated/corsair_engine.xml
 #: dat/outfits/generated/corsair_engine.py
 msgid "Corsair Engine"
 msgstr ""
 
 #: dat/naevpedia/outfits/corsair_hull_plating.md
-#: /home/ess/naev/build/dat/outfits/generated/corsair_hull_plating.xml
+#: /home/ess/naev/target/dat/outfits/generated/corsair_hull_plating.xml
 #: dat/outfits/generated/corsair_hull.py
 msgid "Corsair Hull Plating"
 msgstr ""
 
 #: dat/naevpedia/outfits/corsair_systems.md
-#: /home/ess/naev/build/dat/outfits/generated/corsair_systems.xml
+#: /home/ess/naev/target/dat/outfits/generated/corsair_systems.xml
 #: dat/outfits/generated/corsair_systems.py
 msgid "Corsair Systems"
 msgstr ""
@@ -4860,9 +4911,20 @@ msgstr ""
 msgid "Gauss Gun"
 msgstr ""
 
+#: dat/naevpedia/outfits/gestational_hypermetabolism.md
+#: dat/outfits/bioship/skills/gestational_hypermetabolism.xml
+#: dat/scripts/bioship/skills.lua
+msgid "Gestational Hypermetabolism"
+msgstr ""
+
 #: dat/naevpedia/outfits/goatee_marker.md
 #: dat/outfits/accessory/goatee_marker.xml
 msgid "Goatee Marker"
+msgstr ""
+
+#: dat/naevpedia/outfits/godmother_optimization.md
+#: dat/outfits/intrinsic/godmother_optimization.xml
+msgid "Godmother Optimization"
 msgstr ""
 
 #: dat/naevpedia/outfits/gorgon_lancelot_bay.md
@@ -5070,7 +5132,7 @@ msgid "Junker Pack"
 msgstr ""
 
 #: dat/naevpedia/outfits/junker_plates.md
-#: /home/ess/naev/build/dat/outfits/generated/junker_plates.xml
+#: /home/ess/naev/target/dat/outfits/generated/junker_plates.xml
 #: dat/outfits/generated/junker_hull.py
 msgid "Junker Plates"
 msgstr ""
@@ -5518,6 +5580,16 @@ msgstr ""
 msgid "Natural Healing II"
 msgstr ""
 
+#: dat/naevpedia/outfits/naviumnal_brigand_bay.md
+#: dat/outfits/bioship/skills/naviumnal_brigand_bay.xml
+msgid "Naviumnal Brigand Bay"
+msgstr ""
+
+#: dat/naevpedia/outfits/naviumnal_reaver_bay.md
+#: dat/outfits/bioship/skills/naviumnal_reaver_bay.xml
+msgid "Naviumnal Reaver Bay"
+msgstr ""
+
 #: dat/naevpedia/outfits/nebula_resistant_coating.md
 #: dat/outfits/utility/hullcoating/nebula_resistant_coating.xml
 msgid "Nebula Resistant Coating"
@@ -5534,7 +5606,7 @@ msgid "Neural Accelerator Interface"
 msgstr ""
 
 #: dat/naevpedia/outfits/neutralizer.md
-#: /home/ess/naev/build/dat/outfits/generated/neutralizer.xml
+#: /home/ess/naev/target/dat/outfits/generated/neutralizer.xml
 #: dat/outfits/generated/neutralizer.py
 msgid "Neutralizer"
 msgstr ""
@@ -5879,7 +5951,7 @@ msgid "Reality Rip"
 msgstr ""
 
 #: dat/naevpedia/outfits/reaver_cannon.md
-#: /home/ess/naev/build/dat/outfits/generated/reaver_cannon.xml
+#: /home/ess/naev/target/dat/outfits/generated/reaver_cannon.xml
 #: dat/outfits/generated/reaver.py
 msgid "Reaver Cannon"
 msgstr ""
@@ -6502,16 +6574,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -6605,16 +6677,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -6708,16 +6780,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -6811,16 +6883,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -6914,16 +6986,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -7017,16 +7089,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -7122,16 +7194,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -7227,16 +7299,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -7332,16 +7404,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -7437,16 +7509,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -7542,16 +7614,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -7645,16 +7717,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -7748,16 +7820,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -7851,16 +7923,16 @@ msgstr ""
 #: dat/naevpedia/ships/escape_pod.md dat/naevpedia/ships/fort_raelid.md
 #: dat/naevpedia/ships/fort_raglan.md dat/naevpedia/ships/gawain.md
 #: dat/naevpedia/ships/gawain_xy37.md dat/naevpedia/ships/goddard.md
-#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/hawking.md
-#: dat/naevpedia/ships/heavy_drone.md dat/naevpedia/ships/hyena.md
-#: dat/naevpedia/ships/kauweke.md dat/naevpedia/ships/kestrel.md
-#: dat/naevpedia/ships/kestrel_sigma.md dat/naevpedia/ships/koala.md
-#: dat/naevpedia/ships/koala_armoured.md dat/naevpedia/ships/lancelot.md
-#: dat/naevpedia/ships/llama.md dat/naevpedia/ships/llama_voyager.md
-#: dat/naevpedia/ships/mule.md dat/naevpedia/ships/mule_hardhat.md
-#: dat/naevpedia/ships/nohinohi.md dat/naevpedia/ships/one-wing_goddard.md
-#: dat/naevpedia/ships/pacifier.md dat/naevpedia/ships/phalanx.md
-#: dat/naevpedia/ships/pirate_admonisher.md
+#: dat/naevpedia/ships/goddard_merchant.md dat/naevpedia/ships/godmother.md
+#: dat/naevpedia/ships/hawking.md dat/naevpedia/ships/heavy_drone.md
+#: dat/naevpedia/ships/hyena.md dat/naevpedia/ships/kauweke.md
+#: dat/naevpedia/ships/kestrel.md dat/naevpedia/ships/kestrel_sigma.md
+#: dat/naevpedia/ships/koala.md dat/naevpedia/ships/koala_armoured.md
+#: dat/naevpedia/ships/lancelot.md dat/naevpedia/ships/llama.md
+#: dat/naevpedia/ships/llama_voyager.md dat/naevpedia/ships/mule.md
+#: dat/naevpedia/ships/mule_hardhat.md dat/naevpedia/ships/nohinohi.md
+#: dat/naevpedia/ships/one-wing_goddard.md dat/naevpedia/ships/pacifier.md
+#: dat/naevpedia/ships/phalanx.md dat/naevpedia/ships/pirate_admonisher.md
 #: dat/naevpedia/ships/pirate_ancestor.md
 #: dat/naevpedia/ships/pirate_bedivere.md
 #: dat/naevpedia/ships/pirate_blue_shark.md dat/naevpedia/ships/pirate_hyena.md
@@ -8131,6 +8203,10 @@ msgstr ""
 #: dat/naevpedia/ships/goddard_merchant.md
 #: dat/ships/neutral/goddard_merchant.xml
 msgid "Goddard Merchantman"
+msgstr ""
+
+#: dat/naevpedia/ships/godmother.md dat/ships/neutral/godmother.xml
+msgid "Godmother"
 msgstr ""
 
 #: dat/naevpedia/ships/hawking.md assets/gfx/loading/hawking.txt
@@ -17453,42 +17529,42 @@ msgstr ""
 msgid "Sea of Darkness"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immane_cerebrum_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immane_cerebrum_iii.xml
 msgid "Immane Cerebrum III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immane_cerebrum_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immane_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevum_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perleve_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosum_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocre_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perleve_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosum_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immane_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocre_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largum_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosum_cerebrum_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevum_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largum_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immane_cerebrum_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immane_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevum_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perleve_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosum_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocre_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perleve_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosum_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immane_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocre_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largum_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosum_cerebrum_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevum_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largum_cerebrum_ii.xml
 #: dat/outfits/bioship/generate.py
 msgid "Bioship Brain"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immane_cerebrum_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immane_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevum_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perleve_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosum_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocre_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perleve_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosum_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immane_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocre_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largum_cerebrum_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosum_cerebrum_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevum_cerebrum_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largum_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immane_cerebrum_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immane_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevum_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perleve_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosum_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocre_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perleve_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosum_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immane_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocre_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largum_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosum_cerebrum_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevum_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largum_cerebrum_ii.xml
 #: dat/outfits/bioship/generate.py
 msgid ""
 "The brain is a Soromid bioship's equivalent to core systems in synthetic "
@@ -17498,30 +17574,30 @@ msgid ""
 "improve."
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_iii.xml
 #: dat/outfits/bioship/generate.py
 msgid "Talon Organ III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/stinger_organ_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_iv.xml
-#: /home/ess/naev/build/dat/outfits/bioship/stinger_organ_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/stinger_organ_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_iv.xml
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/stinger_organ_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_iv.xml
+#: /home/ess/naev/target/dat/outfits/bioship/stinger_organ_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/stinger_organ_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_iv.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_ii.xml
 #: dat/outfits/bioship/generate.py
 msgid "Bioship Weapon Organ"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_iv.xml
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_iv.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_ii.xml
 #: dat/outfits/bioship/generate.py
 msgid ""
 "The Talon Organ is an enlarged and more powerful version of the Stinger "
@@ -17531,14 +17607,14 @@ msgid ""
 "continuous damage after impact."
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/stinger_organ_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/stinger_organ_i.xml
 #: dat/outfits/bioship/generate.py
 msgid "Stinger Organ I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/stinger_organ_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/stinger_organ_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/stinger_organ_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/stinger_organ_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/stinger_organ_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/stinger_organ_ii.xml
 #: dat/outfits/bioship/generate.py
 msgid ""
 "The Stinger Organ is able to convert energy into hot plasma that is able to "
@@ -17546,64 +17622,64 @@ msgid ""
 "an especially powerful offensive organ, it is prized for its reliability."
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/largus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_gene_drive_ii.xml
 msgid "Largus Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/largus_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/magnus_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/grandis_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/grandis_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/magnus_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laeviter_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/supernus_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/supernus_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laeviter_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/grandis_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largus_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/magnus_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/magnus_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/grandis_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/grandis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/magnus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laeviter_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/supernus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/supernus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laeviter_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/grandis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/magnus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_gene_drive_i.xml
 #: dat/outfits/bioship/generate.py
 msgid "Bioship Gene Drive"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/largus_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/magnus_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/grandis_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/grandis_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/magnus_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laeviter_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/supernus_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/supernus_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laeviter_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/grandis_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largus_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_gene_drive_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/magnus_gene_drive_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_gene_drive_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/magnus_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/grandis_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/grandis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/magnus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laeviter_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/supernus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/supernus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laeviter_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/grandis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/magnus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_gene_drive_i.xml
 #: dat/outfits/bioship/generate.py
 msgid ""
 "The gene drive is a Soromid bioship's equivalent to engines in synthetic "
@@ -17612,46 +17688,46 @@ msgid ""
 "over time, just like the ships themselves, they grow and improve."
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_cortex_ii.xml
 msgid "Mediocris Cortex II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largus_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largus_cortex_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largus_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_cortex_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_iv.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_cortex_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_cortex_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_iv.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_cortex_i.xml
 #: dat/outfits/bioship/generate.py
 msgid "Bioship Shell"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largus_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largus_cortex_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/largus_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_cortex_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_cortex_ii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_iv.xml
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_cortex_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_cortex_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_iv.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_cortex_i.xml
 #: dat/outfits/bioship/generate.py
 msgid ""
 "The shell is a Soromid bioship's natural protection, equivalent to hulls of "
@@ -17661,35 +17737,35 @@ msgid ""
 "like the ships themselves, they grow and improve."
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/magnus_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/magnus_gene_drive_iii.xml
 msgid "Magnus Gene Drive III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_cortex_i.xml
 msgid "Perlevis Cortex I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/grandis_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/grandis_gene_drive_iii.xml
 msgid "Grandis Gene Drive III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_gene_drive_i.xml
 msgid "Ponderosus Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/largus_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_cortex_i.xml
 msgid "Largus Cortex I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_iv.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_iv.xml
 #: dat/outfits/bioship/generate.py
 msgid "Tentacle Organ IV"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_iv.xml
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_iii.xml
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_i.xml
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_iv.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_ii.xml
 #: dat/outfits/bioship/generate.py
 msgid ""
 "The Tentacle Organ has the distinction of being the only fully rotating "
@@ -17699,236 +17775,236 @@ msgid ""
 "seeping into and melting ships from the inside upon contact."
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immane_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immane_cerebrum_ii.xml
 msgid "Immane Cerebrum II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/laevum_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevum_cerebrum_i.xml
 msgid "Laevum Cerebrum I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/stinger_organ_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/stinger_organ_iii.xml
 #: dat/outfits/bioship/generate.py
 msgid "Stinger Organ III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/largus_cortex_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_cortex_iii.xml
 msgid "Largus Cortex III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_gene_drive_ii.xml
 msgid "Laevis Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/grandis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/grandis_gene_drive_i.xml
 msgid "Grandis Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_gene_drive_i.xml
 msgid "Laevis Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_gene_drive_ii.xml
 msgid "Ponderosus Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/stinger_organ_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/stinger_organ_ii.xml
 #: dat/outfits/bioship/generate.py
 msgid "Stinger Organ II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/magnus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/magnus_gene_drive_ii.xml
 msgid "Magnus Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_cortex_ii.xml
 msgid "Perlevis Cortex II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_gene_drive_iii.xml
 msgid "Immanis Gene Drive III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_iii.xml
 #: dat/outfits/bioship/generate.py
 msgid "Tentacle Organ III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/laeviter_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laeviter_gene_drive_i.xml
 msgid "Laeviter Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_ii.xml
 msgid "Ponderosus Cortex II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_gene_drive_i.xml
 msgid "Mediocris Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_gene_drive_ii.xml
 msgid "Mediocris Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/perleve_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perleve_cerebrum_i.xml
 msgid "Perleve Cerebrum I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/supernus_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/supernus_gene_drive_ii.xml
 msgid "Supernus Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_iii.xml
 msgid "Ponderosus Cortex III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_iv.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_iv.xml
 #: dat/outfits/bioship/generate.py
 msgid "Talon Organ IV"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/supernus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/supernus_gene_drive_i.xml
 msgid "Supernus Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosum_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosum_cerebrum_ii.xml
 msgid "Ponderosum Cerebrum II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_cortex_i.xml
 msgid "Mediocris Cortex I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_cortex_i.xml
 msgid "Laevis Cortex I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/laeviter_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laeviter_gene_drive_ii.xml
 msgid "Laeviter Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_i.xml
 #: dat/outfits/bioship/generate.py
 msgid "Tentacle Organ I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_cortex_ii.xml
 msgid "Immanis Cortex II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/largus_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_cortex_ii.xml
 msgid "Largus Cortex II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/grandis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/grandis_gene_drive_ii.xml
 msgid "Grandis Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/largus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largus_gene_drive_i.xml
 msgid "Largus Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/mediocre_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocre_cerebrum_i.xml
 msgid "Mediocre Cerebrum I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_i.xml
 msgid "Ponderosus Cortex I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_gene_drive_i.xml
 msgid "Perlevis Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/perlevis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perlevis_gene_drive_ii.xml
 msgid "Perlevis Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_gene_drive_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_gene_drive_ii.xml
 msgid "Immanis Gene Drive II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/perleve_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/perleve_cerebrum_ii.xml
 msgid "Perleve Cerebrum II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_i.xml
 #: dat/outfits/bioship/generate.py
 msgid "Talon Organ I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosum_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosum_cerebrum_i.xml
 msgid "Ponderosum Cerebrum I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/mediocris_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocris_gene_drive_iii.xml
 msgid "Mediocris Gene Drive III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_cortex_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_cortex_iii.xml
 msgid "Immanis Cortex III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/laevis_cortex_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevis_cortex_ii.xml
 msgid "Laevis Cortex II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immane_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immane_cerebrum_i.xml
 msgid "Immane Cerebrum I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_cortex_iv.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_cortex_iv.xml
 msgid "Ponderosus Cortex IV"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/mediocre_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/mediocre_cerebrum_ii.xml
 msgid "Mediocre Cerebrum II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/largum_cerebrum_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largum_cerebrum_i.xml
 msgid "Largum Cerebrum I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/magnus_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/magnus_gene_drive_i.xml
 msgid "Magnus Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosum_cerebrum_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosum_cerebrum_iii.xml
 msgid "Ponderosum Cerebrum III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/tentacle_organ_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/tentacle_organ_ii.xml
 #: dat/outfits/bioship/generate.py
 msgid "Tentacle Organ II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/ponderosus_gene_drive_iii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/ponderosus_gene_drive_iii.xml
 msgid "Ponderosus Gene Drive III"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_cortex_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_cortex_i.xml
 msgid "Immanis Cortex I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/immanis_gene_drive_i.xml
+#: /home/ess/naev/target/dat/outfits/bioship/immanis_gene_drive_i.xml
 msgid "Immanis Gene Drive I"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/laevum_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/laevum_cerebrum_ii.xml
 msgid "Laevum Cerebrum II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/largum_cerebrum_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/largum_cerebrum_ii.xml
 msgid "Largum Cerebrum II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/bioship/talon_organ_ii.xml
+#: /home/ess/naev/target/dat/outfits/bioship/talon_organ_ii.xml
 #: dat/outfits/bioship/generate.py
 msgid "Talon Organ II"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/generated/junker_plates.xml
-#: /home/ess/naev/build/dat/outfits/generated/corsair_hull_plating.xml
+#: /home/ess/naev/target/dat/outfits/generated/junker_plates.xml
+#: /home/ess/naev/target/dat/outfits/generated/corsair_hull_plating.xml
 #: dat/outfits/core_hull/dummy_plating.xml
 #: dat/outfits/core_hull/large/nexus_phantasm_weave.xml
 #: dat/outfits/core_hull/large/patchwork_heavy_plating.xml
@@ -17956,7 +18032,7 @@ msgstr ""
 msgid "Core Systems (Hull)"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/generated/junker_plates.xml
+#: /home/ess/naev/target/dat/outfits/generated/junker_plates.xml
 #: dat/outfits/generated/junker_hull.py
 msgid ""
 "An assortment of different chunks of scavenged ship hulls linked together to "
@@ -17965,7 +18041,7 @@ msgid ""
 "for weapon systems to lock onto."
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/generated/reaver_cannon.xml
+#: /home/ess/naev/target/dat/outfits/generated/reaver_cannon.xml
 #: dat/outfits/generated/reaver.py
 msgid ""
 "The complex engineering specifications and difficulty of mass production "
@@ -17974,7 +18050,7 @@ msgid ""
 "be very deadly."
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/generated/corsair_engine.xml
+#: /home/ess/naev/target/dat/outfits/generated/corsair_engine.xml
 #: dat/outfits/core_engine/dummy_engine.xml
 #: dat/outfits/core_engine/large/beat_up_large_engine.xml
 #: dat/outfits/core_engine/large/krain_remige_engine.xml
@@ -17997,7 +18073,7 @@ msgstr ""
 msgid "Core Systems (Engine)"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/generated/corsair_engine.xml
+#: /home/ess/naev/target/dat/outfits/generated/corsair_engine.xml
 #: dat/outfits/generated/corsair_engine.py
 msgid ""
 "there once was a big mighty corsair\n"
@@ -18007,7 +18083,7 @@ msgid ""
 "before they quickly took to the air"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/generated/neutralizer.xml
+#: /home/ess/naev/target/dat/outfits/generated/neutralizer.xml
 #: dat/outfits/generated/neutralizer.py
 msgid ""
 "Based on the Heavy Ion Cannon, the Neutralizer is proof to the importance of "
@@ -18017,7 +18093,7 @@ msgid ""
 "a fairly rare find, but an import asset in a pilot's arsenal."
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/generated/corsair_systems.xml
+#: /home/ess/naev/target/dat/outfits/generated/corsair_systems.xml
 #: dat/outfits/core_system/dummy_systems.xml
 #: dat/outfits/core_system/large/milspec_aegis_8501_core_system.xml
 #: dat/outfits/core_system/large/milspec_orion_8601_core_system.xml
@@ -18042,7 +18118,7 @@ msgstr ""
 msgid "Core Systems (System)"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/generated/corsair_systems.xml
+#: /home/ess/naev/target/dat/outfits/generated/corsair_systems.xml
 #: dat/outfits/generated/corsair_systems.py
 msgid ""
 "oh, the ferocious mighty corsair\n"
@@ -18052,7 +18128,7 @@ msgid ""
 "in space is it also mal de mer?"
 msgstr ""
 
-#: /home/ess/naev/build/dat/outfits/generated/corsair_hull_plating.xml
+#: /home/ess/naev/target/dat/outfits/generated/corsair_hull_plating.xml
 #: dat/outfits/generated/corsair_hull.py
 msgid ""
 "wish I be like that lovely corsair\n"
@@ -19553,24 +19629,11 @@ msgid ""
 "movement."
 msgstr ""
 
-#. Carrier tree
-#. For carriers (please contain your surprise). More specifically, Soromid ships that have fighter bays.
-#. Requires carrier slot for tiers 3+.
-#: ⁨dat/outfits/bioship/skills/carrier_pheromones _i.xml⁩
-#: dat/scripts/bioship/skills.lua
-msgid "Carrier Pheromones I"
-msgstr ""
-
 #: ⁨dat/outfits/bioship/skills/carrier_pheromones _i.xml⁩
 #: dat/outfits/bioship/skills/naviumnal_reaver_bay.xml
 msgid ""
 "A heady mix of nanobots and chemicals that increases the capabilities of "
 "fightercraft."
-msgstr ""
-
-#: ⁨dat/outfits/bioship/skills/carrier_pheromones _ii.xml⁩
-#: dat/scripts/bioship/skills.lua
-msgid "Carrier Pheromones II"
 msgstr ""
 
 #: ⁨dat/outfits/bioship/skills/carrier_pheromones _ii.xml⁩
@@ -19618,20 +19681,11 @@ msgid ""
 msgstr ""
 
 #: dat/outfits/bioship/skills/gestational_hypermetabolism.xml
-#: dat/scripts/bioship/skills.lua
-msgid "Gestational Hypermetabolism"
-msgstr ""
-
-#: dat/outfits/bioship/skills/gestational_hypermetabolism.xml
 msgid ""
 "A careful adjustment of the ship's metabolism, driving it to replace lost "
 "fighters much faster. Fighters produced at this higher speed of existence "
 "experience some trickle-down effects, significantly enhancing their movement "
 "speed."
-msgstr ""
-
-#: dat/outfits/bioship/skills/naviumnal_brigand_bay.xml
-msgid "Naviumnal Brigand Bay"
 msgstr ""
 
 #: dat/outfits/bioship/skills/naviumnal_brigand_bay.xml
@@ -19648,10 +19702,6 @@ msgid ""
 "A severe distension of the ship's regular fighter bays. While it only "
 "carries two Soromid Brigands, it has no adverse effects on the ship's "
 "fighter capacity, giving an extra edge to any interceptor wing."
-msgstr ""
-
-#: dat/outfits/bioship/skills/naviumnal_reaver_bay.xml
-msgid "Naviumnal Reaver Bay"
 msgstr ""
 
 #: dat/outfits/bioship/skills/naviumnal_reaver_bay.xml
@@ -20741,10 +20791,6 @@ msgid ""
 "depth optimization that has to be done on a per-ship basis, with specialized "
 "technicians tuning everything for maximum efficiency. Due to the nature of "
 "the service, only one can be applied to each ship."
-msgstr ""
-
-#: dat/outfits/intrinsic/godmother_optimization.xml
-msgid "Godmother Optimization"
 msgstr ""
 
 #: dat/outfits/intrinsic/godmother_optimization.xml
@@ -24088,10 +24134,6 @@ msgid ""
 "standardization of the reconfiguration. Although not many captains choose a "
 "ship like this for freight, they are common enough that a large amount of "
 "second hand Goddards are reconfigured and re-sold as 'Merchantman' variants."
-msgstr ""
-
-#: dat/ships/neutral/godmother.xml
-msgid "Godmother"
 msgstr ""
 
 #: dat/ships/neutral/godmother.xml
@@ -77873,6 +77915,15 @@ msgstr ""
 
 #. Land is unified for all types of combat
 #. TODO only give emblems from bosses or special clears?
+#. Register button
+#: dat/missions/dvaered/gauntlet/gauntlet.lua
+msgid "Abandon Gauntlet"
+msgstr ""
+
+#: dat/missions/dvaered/gauntlet/gauntlet.lua
+msgid "Are you sure you want to abandon the Crimson Gauntlet?"
+msgstr ""
+
 #. See if we start the event
 #. Accept mission
 #. We try to claim if possible, but it's not a failure if we can't
@@ -77901,6 +77952,7 @@ msgstr ""
 
 #. take off and enter the ring!
 #. Wave meta-information
+#. Abort is only triggered from the info menu atm
 #. Cancel abort and close window
 #. Clears pilots include the player's escorts
 #.
@@ -86508,9 +86560,9 @@ msgstr ""
 #: dat/missions/minerva/finale1.lua
 msgid ""
 "\"While we were trying to take hold of the hangar, Zuri grabbed a bunch of "
-"weapons and charged basically charged through the ship. When we found her in "
-"the bridge, she had somehow managed to single-handedly cross the entire ship "
-"and capture it by herself!\""
+"weapons and basically charged through the ship. When we found her in the "
+"bridge, she had somehow managed to single-handedly cross the entire ship and "
+"capture it by herself!\""
 msgstr ""
 
 #: dat/missions/minerva/finale1.lua
@@ -105049,12 +105101,24 @@ msgstr ""
 msgid "Endless Riches!"
 msgstr ""
 
+#: dat/missions/neutral/race_qex.lua
+msgid "Abandon Race"
+msgstr ""
+
+#: dat/missions/neutral/race_qex.lua
+msgid "Are you sure you wish to abandon the race?"
+msgstr ""
+
 #. Be kind and round down
 #. Nobody likes to lose by a little bit, so if the player fails by MARGIN,
 #. we actually just pretend they did it OK
 #. Update best time if applicable
 #: dat/missions/neutral/race_qex.lua
 msgid " This is your new best time!"
+msgstr ""
+
+#: dat/missions/neutral/race_qex.lua
+msgid "You abandoned the race!"
 msgstr ""
 
 #: dat/missions/neutral/race_qex.lua
@@ -138246,6 +138310,14 @@ msgstr ""
 #. Don't remove or it'll mess cargo
 #. Stop and play different music
 #. TODO sound
+#: dat/scripts/common/sirius.lua
+msgid "Abandon Trial"
+msgstr ""
+
+#: dat/scripts/common/sirius.lua
+msgid "Are you sure you wish to abandon the trial?"
+msgstr ""
+
 #. Restore the escorts
 #. Don't remove or it'll mess cargo
 #. Played backwards from entering
@@ -138815,7 +138887,6 @@ msgstr ""
 #. Check to see if it is in the similar list
 #. Each slot adds a number of variables equivalent to the number of
 #. potential outfits, but only one constraint
-#. Sort by type to apply limits
 #. Nothing to optimize
 #. We have to add additional constraints (spaceworthy, limits)
 #. Check CPU, energy regen, mass, negative energy regen
@@ -140185,7 +140256,7 @@ msgstr ""
 #. @tparam Pilot p Pilot to compute travel time for.
 #. @tparam System src_sys System to calculate distance from. If nil, current system.
 #. @tparam System dst_sys or nil Target system to calculate distance to. If omitted, use src_sys.
-#. @tparam Vec2|Spob _src_pos Position to calculate distance from. If the argument is a spob, taking off time is accounted for. If nil, current pilot position.
+#. @tparam Vec2|Spob src_pos Position to calculate distance from. If the argument is a spob, taking off time is accounted for. If nil, current pilot position.
 #. @tparam Vec2|Spob|nil dst_pos Target position to calculate distance to. If target is nil, just aim system entry point. If target is a spob, braking time is accounted for.
 #. @treturn Time The in-game time needed for this travel.
 #. --
@@ -144576,7 +144647,7 @@ msgstr ""
 #. Image Generators
 #. --
 #. Gets a random portrait fitting for a specific faction.
-#. @tparam fct Faction fct Faction to get images for.
+#. @tparam Faction fct Faction to get images for.
 #. @treturn string Path of the VN image.
 #. @treturn string Path of the portrait image.
 #. --
@@ -145774,6 +145845,7 @@ msgstr ""
 #.
 #. Handes how to parse and display time.
 #. --
+#. to_string zero-pads these fields to 4 digits, and only 4 digits read back as the same value.
 #: dat/timedate.lua
 #, lua-format
 msgid "%d stu"
@@ -147930,12 +148002,12 @@ msgstr ""
 
 #: src/core/src/ntime.rs
 #, rust-format
-msgid "{:04} s"
+msgid "{} stu"
 msgstr ""
 
 #: src/core/src/ntime.rs
 #, rust-format
-msgid "{p}.{s:04} p"
+msgid "{p}.{s:04} stp"
 msgstr ""
 
 #: src/core/src/ntime.rs
@@ -149966,7 +150038,7 @@ msgstr ""
 msgid "Ship log"
 msgstr ""
 
-#: src/info.c
+#: src/info.c src/menu.c
 #, c-format
 msgid ""
 "Failure to run info button with id '%d':\n"
@@ -153308,6 +153380,11 @@ msgid "Failed to unregister info button with id '%d'!"
 msgstr ""
 
 #: src/nlua_player.c
+#, c-format
+msgid "Failed to unregister menu button with id '%d'!"
+msgstr ""
+
+#: src/nlua_player.c
 msgid "Unable to save when not landed and land spob is not specified!"
 msgstr ""
 
@@ -155616,7 +155693,7 @@ msgstr ""
 
 #: src/pluginmgr-gui/src/lib.rs
 msgctxt "plugins"
-msgid "Refreshing local and remote repositories"
+msgid "Refreshing local repositories"
 msgstr ""
 
 #: src/pluginmgr-gui/src/lib.rs
