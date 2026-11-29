@@ -24,9 +24,10 @@ pub enum Kind {
    Windows,
    /// The Windows installer.
    Installer,
-   /// The universal macOS app, zipped for the Steam depot.
+   /// The macOS app, zipped for the Steam depot. It's universal unless built on a Mac or given a
+   /// --target.
    Macos,
-   /// The universal macOS app on a disk image.
+   /// The macOS app on a disk image.
    Dmg,
    /// The tagged soundtrack, and its MP3s for the Steam soundtrack depot.
    Soundtrack,
@@ -64,7 +65,7 @@ struct Job<'a> {
    args: &'a PackageArgs,
    // Both Windows packages are built from one staged install.
    windows_stage: OnceCell<PathBuf>,
-   // As are both macOS ones, from one universal app.
+   // As are both macOS ones, from one app.
    macos_app: OnceCell<PathBuf>,
 }
 

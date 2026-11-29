@@ -11,7 +11,7 @@ use goblin::mach::MachO;
 use super::{Job, run};
 use crate::{install::InstallArgs, run::Platform};
 
-/// The architectures in the universal app, by target triple and by the name Apple's tools use.
+/// The architectures the app can hold, by target triple and by the name Apple's tools use.
 const ARCHS: &[(&str, &str)] = &[
    ("x86_64-apple-darwin", "x86_64"),
    ("aarch64-apple-darwin", "arm64"),
@@ -20,7 +20,7 @@ const ARCHS: &[(&str, &str)] = &[
 // The executable finds the bundled dylibs through this rpath.
 const FRAMEWORKS_RPATH: &str = "@executable_path/../Frameworks";
 
-/// The universal app, zipped for the Steam depot.
+/// The app, zipped for the Steam depot.
 pub(super) fn zip(job: &Job, output: &Path) -> Result<()> {
    let app = app(job)?;
    let out = output.join("naev-macos");
@@ -32,7 +32,7 @@ pub(super) fn zip(job: &Job, output: &Path) -> Result<()> {
    Ok(())
 }
 
-/// The universal app on an HFS+ disk image, beside a link to /Applications to drag it onto.
+/// The app on an HFS+ disk image, beside a link to /Applications to drag it onto.
 pub(super) fn dmg(job: &Job, output: &Path) -> Result<()> {
    let app = app(job)?;
    let assets = job.root.join("extras/macos/dmg_assets");
@@ -96,13 +96,27 @@ fn size(dir: &Path) -> std::io::Result<u64> {
    Ok(total)
 }
 
-/// Builds, bundles and merges every architecture into one signed Naev.app, once per run.
+/// Builds, bundles and merges the architectures into one signed Naev.app, once per run.
 fn app(job: &Job) -> Result<PathBuf> {
    if let Some(app) = job.macos_app.get() {
       return Ok(app.clone());
    }
-   if job.args.build.target().is_some() {
-      bail!("the macOS app builds each of its architectures itself, so it takes no --target");
+   let host = format!("{}-apple-darwin", env::consts::ARCH);
+   let wanted = match job.args.build.target() {
+      Some(target) => Some(target),
+      // A Mac's libraries usually cover only its own architecture.
+      None if cfg!(target_os = "macos") => Some(host.as_str()),
+      None => None,
+   };
+   let archs: Vec<_> = ARCHS
+      .iter()
+      .filter(|(triple, _)| wanted.is_none_or(|wanted| wanted == *triple))
+      .collect();
+   if archs.is_empty() {
+      bail!(
+         "the macOS app builds for x86_64-apple-darwin or aarch64-apple-darwin, not {}",
+         wanted.unwrap_or_default()
+      );
    }
    let work = job.target.join("macos");
    if work.exists() {
@@ -110,7 +124,7 @@ fn app(job: &Job) -> Result<PathBuf> {
    }
 
    let mut thin = Vec::new();
-   for (triple, arch) in ARCHS {
+   for (triple, arch) in archs {
       let app = work.join(arch).join("Naev.app");
       let install =
          InstallArgs::game(None, app.clone(), job.args.build.for_target(triple)).app_bundle();
@@ -119,9 +133,14 @@ fn app(job: &Job) -> Result<PathBuf> {
       thin.push(app);
    }
 
-   let universal = work.join("universal/Naev.app");
-   merge(&thin, &universal)?;
-   debug_symbols(&universal)?;
+   let app = if let [only] = thin.as_slice() {
+      only.clone()
+   } else {
+      let universal = work.join("universal/Naev.app");
+      merge(&thin, &universal)?;
+      universal
+   };
+   debug_symbols(&app)?;
 
    let entitlements = job.root.join("extras/macos/entitlements.plist");
    // Ad-hoc, which Apple Silicon needs before it runs anything.
@@ -132,10 +151,10 @@ fn app(job: &Job) -> Result<PathBuf> {
       .arg(&entitlements)
       // rcodesign signs every Mach-O it finds, the dSYM's DWARF included. Excluded files stay sealed.
       .args(["--exclude", "**/*.dSYM/**"])
-      .arg(&universal);
+      .arg(&app);
    run(sign, "rcodesign sign")?;
 
-   Ok(job.macos_app.get_or_init(|| universal).clone())
+   Ok(job.macos_app.get_or_init(|| app).clone())
 }
 
 fn executable(app: &Path) -> PathBuf {
@@ -259,7 +278,7 @@ fn merge(thin: &[PathBuf], universal: &Path) -> Result<()> {
    crate::install::set_mode(&universal.join(&exe), 0o755)
 }
 
-/// Collects the universal executable's debug info into a dSYM beside it, where Rust's backtraces
+/// Collects the executable's debug info into a dSYM beside it, where Rust's backtraces
 /// look for one.
 fn debug_symbols(app: &Path) -> Result<()> {
    let exe = executable(app);
