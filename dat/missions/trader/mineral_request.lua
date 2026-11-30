@@ -2,7 +2,6 @@
 --[[
 <?xml version='1.0' encoding='utf8'?>
 <mission name="Mineral Request">
- <unique/>
  <priority>4</priority>
  <chance>350</chance>
  <location>Computer</location>
