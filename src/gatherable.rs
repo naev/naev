@@ -148,15 +148,17 @@ impl GatherableRef {
 
 struct Manager {
    data: SlotMap<GatherableRef, Gatherable>,
-   query: naevc::IntList,
+   // Boxed so it never moves. An IntList points into itself until it outgrows its inline buffer.
+   query: Box<naevc::IntList>,
 }
 unsafe impl Send for Manager {}
 impl Manager {
    fn new() -> Self {
-      use std::mem::MaybeUninit;
-      let mut query = MaybeUninit::<naevc::IntList>::uninit();
-      unsafe { naevc::il_create(query.as_mut_ptr(), 1) };
-      let query = unsafe { query.assume_init() };
+      let mut query = Box::<naevc::IntList>::new_uninit();
+      let query = unsafe {
+         naevc::il_create(query.as_mut_ptr(), 1);
+         query.assume_init()
+      };
       Self {
          data: SlotMap::with_key(),
          query,
@@ -235,7 +237,6 @@ pub fn update(dt: f64) {
          naevc::il_size(query)
       };
       for i in 0..s {
-         // TODO figure out why this is crashing, or just wait until Rust rewrite
          if let Some(ps) = &mut pilot_stack.get_mut(unsafe { naevc::il_get(query, i, 0) } as usize)
          {
             let p = unsafe { ps.as_mut() };
