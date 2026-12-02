@@ -234,12 +234,13 @@ int mission_alreadyRunning( const MissionData *misn )
    return n;
 }
 
+// 0 is met, 1 is not met
 static int mission_meetConditionals( const MissionData *misn )
 {
    /* If chapter, must match chapter. */
    if ( misn->avail.chapter_re != NULL ) {
       if ( cregex_is_match( misn->avail.chapter_re, player.chapter ) <= 0 )
-         return 0;
+         return 1;
    }
 
    /* Must not be already done or running if unique. */
