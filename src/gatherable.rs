@@ -60,6 +60,11 @@ impl Gatherable {
       quantity: i32,
       player_only: bool,
    ) -> Self {
+      let ttl = if ttl < 0.0 {
+         crate::rng::rng::<f64>() * 10.0 + 50.0
+      } else {
+         ttl
+      };
       Self {
          commodity,
          pos,
@@ -274,11 +279,6 @@ pub extern "C" fn gatherable_init(
    player_only: c_int,
 ) -> i64 {
    let com = CommodityRef::from_ffi(com);
-   let lifeleng = if lifeleng < 0.0 {
-      crate::rng::rng::<f64>() * 10.0 + 50.0
-   } else {
-      lifeleng
-   };
    let g = Gatherable::new(
       com,
       unsafe { *pos },
