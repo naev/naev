@@ -1228,7 +1228,7 @@ static int mission_parseFile( const char *file, MissionData *temp )
    pos = SDL_strnstr( filebuf, "</mission>", bufsize );
    if ( pos == NULL ) {
       pos = SDL_strnstr( filebuf, "function create", bufsize );
-      if ( ( pos != NULL ) && !strncmp( pos, "--common", bufsize ) )
+      if ( pos != NULL )
          WARN( _( "Mission '%s' has create function but no XML header!" ),
                file );
       free( filebuf );
