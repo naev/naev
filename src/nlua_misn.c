@@ -901,9 +901,10 @@ static int misn_osdCreate( lua_State *L )
       lua_pushnumber( L, i + 1 );
       lua_gettable( L, 2 );
       if ( !lua_isstring( L, -1 ) ) {
+         for ( int j = 0; j < i; j++ )
+            free( items[j] );
          free( items );
-         luaL_typerror( L, -1, "string" );
-         return 0;
+         return luaL_typerror( L, -1, "string" );
       }
       items[i] = strdup( lua_tostring( L, -1 ) );
       lua_pop( L, 1 );
