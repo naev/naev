@@ -696,7 +696,6 @@ const StarSystem *mission_getSystemMarker( const Mission *misn )
       Spob                *pnt;
       const char          *sysname;
       const MissionMarker *m = &misn->markers[i];
-      ;
 
       switch ( m->type ) {
       case SYSMARKER_COMPUTER:
@@ -1181,7 +1180,7 @@ int missions_load( void )
       MissionData *md = &mission_stack[i];
       for ( int j = i + 1; j < array_size( mission_stack ); j++ )
          if ( strcmp( md->name, mission_stack[j].name ) == 0 )
-            WARN( _( "Duplicate event '%s'!" ), md->name );
+            WARN( _( "Duplicate mission '%s'!" ), md->name );
    }
 #endif /* DEBUGGING */
 
@@ -1361,7 +1360,7 @@ int missions_saveActive( xmlTextWriterPtr writer )
       missions_saveTempCommodity( writer, c );
       xmlw_endElem( writer ); /* "cargo" */
    }
-   xmlw_endElem( writer ); /* "missions_cargo */
+   xmlw_endElem( writer ); /* temporary_cargo */
    array_free( pcom );
 
    xmlw_startElem( writer, "missions" );
