@@ -290,6 +290,7 @@ int misn_runFunc( const Mission *misn, const char *func, int nargs, int nret )
             continue;
 
          mission_shift( i );
+         free( cur_mission );
          break;
       }
       // Remove parameters
