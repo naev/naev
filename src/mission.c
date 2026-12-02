@@ -288,7 +288,7 @@ static int mission_meetReq( const MissionData *misn, FactionRef faction,
    if ( misn->avail.spob != NULL ) {
       if ( ( pnt == NULL ) || strcmp( misn->avail.spob, pnt->name ) != 0 )
          return 0;
-   } else if ( spob_isFlag( pnt, SPOB_NOMISNSPAWN ) )
+   } else if ( ( pnt != NULL ) && spob_isFlag( pnt, SPOB_NOMISNSPAWN ) )
       return 0;
 
    /* If system, must match system. */
