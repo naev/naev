@@ -180,7 +180,10 @@ int misn_tryRunWithReturn( Mission *misn, const char *func, int nret )
    if ( misn_runStart( misn, func ) )
       return 2;
    if ( lua_isnil( naevL, -1 ) ) {
+      /* Callers read nret values whenever 0 comes back. */
       lua_pop( naevL, 1 );
+      for ( int i = 0; i < nret; i++ )
+         lua_pushnil( naevL );
       return 0;
    }
    return misn_runFunc( misn, func, 0, nret );
@@ -293,7 +296,7 @@ int misn_runFunc( const Mission *misn, const char *func, int nargs, int nret )
          free( cur_mission );
          break;
       }
-      // Remove parameters
+      // misn.finish() raises an error, which leaves no return values.
       if ( pcall_ok )
          lua_pop( naevL, nret );
    }

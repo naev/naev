@@ -1,5 +1,5 @@
 use anyhow::Result;
-use mlua::{BorrowedStr, Table, UserData, UserDataMethods};
+use mlua::{BorrowedStr, IntoLuaMulti, Table, UserData, UserDataMethods};
 use std::ffi::CString;
 
 ///Maximum time to optimize (in ms). Applied to linear relaxatio and MIP independently.
@@ -358,13 +358,13 @@ impl UserData for Problem {
        * @brief Solves the linear optimization problem.
        *
        *    @luatparam LinOpt lp Linear program to modify.
-       *    @luatreturn number The value of the primal function.
-       *    @luatreturn table Table of column values.
+       *    @luatreturn number|nil The value of the primal function, or nil on failure.
+       *    @luatreturn table|string Table of column values, or the reason it failed.
        * @luafunc solve
        */
       methods.add_method(
          "solve",
-         |_, this, _params: Option<Table>| -> mlua::Result<(f64, Vec<f64>, Vec<f64>)> {
+         |lua, this, _params: Option<Table>| -> mlua::Result<mlua::MultiValue> {
             use std::mem::MaybeUninit;
 
             let mut parm_smcp = unsafe {
@@ -389,27 +389,27 @@ impl UserData for Problem {
             if !ismip || parm_iocp.presolve == 0 {
                let ret = unsafe { naevc::glp_simplex(this.prob, &parm_smcp) } as i32;
                if ret != 0 && ret != naevc::GLP_ETMLIM as i32 {
-                  return Err(mlua::Error::RuntimeError(linopt_error(ret).to_string()));
+                  return (mlua::Nil, linopt_error(ret)).into_lua_multi(lua);
                }
                // Check for optimality of the continuous problem
                let ret = unsafe { naevc::glp_get_status(this.prob) };
                if ret != naevc::GLP_OPT as i32 && ret != naevc::GLP_FEAS as i32 {
-                  return Err(mlua::Error::RuntimeError(linopt_status(ret).to_string()));
+                  return (mlua::Nil, linopt_status(ret)).into_lua_multi(lua);
                }
             }
             if ismip {
                let ret = unsafe { naevc::glp_intopt(this.prob, &parm_iocp) };
                if ret != 0 && ret != naevc::GLP_ETMLIM as i32 {
-                  return Err(mlua::Error::RuntimeError(linopt_error(ret).to_string()));
+                  return (mlua::Nil, linopt_error(ret)).into_lua_multi(lua);
                }
                let ret = unsafe { naevc::glp_mip_status(this.prob) };
                if ret != naevc::GLP_OPT as i32 && ret != naevc::GLP_FEAS as i32 {
-                  return Err(mlua::Error::RuntimeError(linopt_status(ret).to_string()));
+                  return (mlua::Nil, linopt_status(ret)).into_lua_multi(lua);
                }
             }
 
             let z = unsafe { naevc::glp_get_obj_val(this.prob) };
-            let cols = (1..=this.num_cols())
+            let cols: Vec<f64> = (1..=this.num_cols())
                .map(|i| {
                   if ismip {
                      unsafe { naevc::glp_mip_col_val(this.prob, i) }
@@ -418,7 +418,7 @@ impl UserData for Problem {
                   }
                })
                .collect();
-            let rows = (1..=this.num_rows())
+            let rows: Vec<f64> = (1..=this.num_rows())
                .map(|i| {
                   if ismip {
                      unsafe { naevc::glp_mip_row_val(this.prob, i) }
@@ -428,7 +428,7 @@ impl UserData for Problem {
                })
                .collect();
 
-            Ok((z, cols, rows))
+            (z, cols, rows).into_lua_multi(lua)
          },
       );
    }

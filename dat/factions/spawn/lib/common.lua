@@ -40,8 +40,8 @@ local function valid_spob( s, fct, guerrilla )
 end
 
 local function valid_jump( j, fct, guerrilla )
-   -- Of course can't be exit only
-   if j:exitonly() then
+   -- Can't use exit only from the other side
+   if j:reverse():exitonly() then
       return false
    end
    -- Only guerrilla use hidden jumps
@@ -83,14 +83,14 @@ local function choose_point( fct, guerrilla )
    -- Nothing found, expand with pretty much anything...
    if #candidates <= 0 then
       for k,v in ipairs(scur:jumps()) do
-         if not v:exitonly() and not v:hidden() then
+         if not v:reverse():exitonly() and not v:hidden() then
             table.insert( candidates, v )
          end
       end
    end
    if #candidates <= 0 and guerrilla then
       for k,v in ipairs(scur:jumps()) do
-         if not v:exitonly() then
+         if not v:reverse():exitonly() then
             table.insert( candidates, v )
          end
       end

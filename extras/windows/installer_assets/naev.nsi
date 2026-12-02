@@ -159,14 +159,17 @@ SectionEnd
 ;--------------------------------
 ;Uninstaller Section
 Section Uninstall
+   ; The installer made its shortcuts for all users.
+   SetShellVarContext all
    !insertmacro MUI_STARTMENU_GETFOLDER Application $StartMenuFolder
    DeleteRegKey HKLM "${UNINSTALL_KEY}\${NAME}"
    DeleteRegKey HKLM "SOFTWARE\${NAME}"
    Delete "$DESKTOP\${NAME}.lnk"
    RMDir /r "$INSTDIR"
 
-   SetShellVarContext all
-   RMDir /r "$SMPROGRAMS\${PACKAGE}"
+   ; The folder may be one the player picked, so it goes only once empty.
+   Delete "$SMPROGRAMS\$StartMenuFolder\${NAME}.lnk"
+   RMDir "$SMPROGRAMS\$StartMenuFolder"
 SectionEnd
 
 ;--------------------------------
