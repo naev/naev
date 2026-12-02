@@ -1151,8 +1151,10 @@ static int misn_claim( lua_State *L )
       claim_addSys( claim, lua_tosystem( L, 1 ) );
    else if ( lua_isstring( L, 1 ) )
       claim_addStr( claim, lua_tostring( L, 1 ) );
-   else
+   else {
+      claim_destroy( claim );
       NLUA_INVALID_PARAMETER( L, 1 );
+   }
 
    /* Test claim. */
    if ( claim_test( claim ) ) {
