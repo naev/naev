@@ -1240,6 +1240,7 @@ static int mission_parseFile( const char *file, MissionData *temp )
    pos       = SDL_strnstr( filebuf, "--]]", bufsize );
    if ( pos == NULL || start_pos == NULL ) {
       WARN( _( "Mission file '%s' has missing XML header!" ), file );
+      free( filebuf );
       return -1;
    }
 
@@ -1247,6 +1248,7 @@ static int mission_parseFile( const char *file, MissionData *temp )
    doc = xmlParseMemory( start_pos, pos - start_pos );
    if ( doc == NULL ) {
       WARN( _( "Unable to parse document XML header for Mission '%s'" ), file );
+      free( filebuf );
       return -1;
    }
 
@@ -1255,6 +1257,8 @@ static int mission_parseFile( const char *file, MissionData *temp )
       WARN( _( "Malformed XML header for '%s' mission: missing root element "
                "'%s'" ),
             file, XML_MISSION_TAG );
+      free( filebuf );
+      xmlFreeDoc( doc );
       return -1;
    }
 
