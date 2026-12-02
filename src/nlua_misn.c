@@ -670,29 +670,30 @@ static int misn_accept( lua_State *L )
                    &player_missions[i + 1] );
    }
 
-   /* Create the new mission. */
-   new_misn = calloc( 1, sizeof( Mission ) );
-   array_push_back( &player_missions, new_misn );
-
    cur_mission = misn_getFromLua( L );
 
    /* no missions left */
    if ( cur_mission->accepted )
       return NLUA_ERROR( L, _( "Mission already accepted!" ) );
-   else { /* copy it over */
-      Mission **misnptr;
-      *new_misn = *cur_mission;
-      memset( cur_mission, 0, sizeof( Mission ) );
-      cur_mission->env      = NULL;
-      cur_mission->accepted = 1; /* Propagated to the mission computer. */
-      cur_mission           = new_misn;
-      cur_mission->accepted = 1; /* Mark as accepted. */
 
-      /* Need to change pointer. */
-      misnptr  = lua_newuserdata( L, sizeof( Mission * ) );
-      *misnptr = cur_mission;
-      nlua_setenv( L, cur_mission->env, "__misn" );
-   }
+   /* Create the new mission. */
+   new_misn = calloc( 1, sizeof( Mission ) );
+   if ( new_misn == NULL )
+      return NLUA_ERROR( L, "out of memory" );
+   array_push_back( &player_missions, new_misn );
+
+   /* copy it over */
+   *new_misn = *cur_mission;
+   memset( cur_mission, 0, sizeof( Mission ) );
+   cur_mission->env      = NULL;
+   cur_mission->accepted = 1; /* Propagated to the mission computer. */
+   cur_mission           = new_misn;
+   cur_mission->accepted = 1; /* Mark as accepted. */
+
+   /* Need to change pointer. */
+   Mission **misnptr = lua_newuserdata( L, sizeof( Mission * ) );
+   *misnptr          = cur_mission;
+   nlua_setenv( L, cur_mission->env, "__misn" );
 
    lua_pushboolean( L, !ret ); /* we'll convert C style return to Lua */
    return 1;
