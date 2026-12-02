@@ -18,7 +18,7 @@
 
 #include "array.h"
 #include "log.h"
-#ifdef DEBUGGING
+#if DEBUGGING
 #include "ndata.h"
 #endif /* DEBUGGING */
 
@@ -54,7 +54,7 @@ int player_guiAdd( const char *name )
    if ( player_guiCheck( name ) )
       return 1;
 
-#ifdef DEBUGGING
+#if DEBUGGING
    /* Make sure the GUI is vaild. */
    SDL_IOStream *rw;
    char          buf[PATH_MAX];

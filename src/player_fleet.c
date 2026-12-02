@@ -250,7 +250,7 @@ static void pfleet_cargoRedistributeInternal( PilotCommodity *pc_add )
             q += pilot_cargoAddRaw( player.p, pc->commodity, pc->quantity - q,
                                     pc->id );
       }
-#ifdef DEBUGGING
+#if DEBUGGING
       if ( q != pc->quantity )
          WARN( _( "Failure to add cargo '%s' to player fleet. Only %d of %d "
                   "added." ),

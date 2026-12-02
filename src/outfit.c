@@ -3791,7 +3791,7 @@ int outfit_load( void )
       free( summary_base );
    }
 
-#ifdef DEBUGGING
+#if DEBUGGING
    char **outfit_names = malloc( noutfits * sizeof( char * ) );
    int    start;
 

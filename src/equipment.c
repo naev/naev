@@ -1049,7 +1049,7 @@ static void equipment_renderShip( double bx, double by, double bw, double bh,
    mat4_scale_xy( &tex_mat, s / swd->s, s / swd->s );
    gl_renderTextureRawH( swd->tex, 0, &projection, &tex_mat, NULL );
 
-#ifdef DEBUGGING
+#if DEBUGGING
    if ( debug_isFlag( DEBUG_MARK_EMITTER ) ) {
       /* Visualize the trail emitters. */
       double dircos, dirsin;
@@ -1945,7 +1945,7 @@ static void equipment_genOutfitList( unsigned int wid )
       ix = ow - iw + 15;
       iy = y + oh - 25 - 1;
 
-#ifdef DEBUGGING
+#if DEBUGGING
       if ( iw <= 60 )
          WARN( _( "Very little space on equipment outfit tabs!" ) );
 #endif /* DEBUGGING */

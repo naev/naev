@@ -138,7 +138,7 @@ int naev_isQuit( void )
 
 int naev_main_setup( void )
 {
-#ifdef DEBUGGING
+#if DEBUGGING
    /* Set Debugging flags. */
    memset( debug_flags, 0, DEBUG_FLAGS_MAX );
 #endif /* DEBUGGING */

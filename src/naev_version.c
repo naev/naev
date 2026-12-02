@@ -31,7 +31,7 @@ const char *naev_version( int long_version )
       if ( version_human[0] == '\0' )
          snprintf( version_human, sizeof( version_human ),
                    " " APPNAME " v%s%s - %s", VERSION,
-#ifdef DEBUGGING
+#if DEBUGGING
                    _( " debug" ),
 #else  /* DEBUGGING */
                    "",

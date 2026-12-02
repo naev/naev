@@ -132,7 +132,7 @@ static int safelanesL_get( lua_State *L )
          case SAFELANE_LOC_SPOB:
             pnt = spob_getIndex( l->point_id[j] );
             // lua_pushspob( L, l->point_id[j] );
-#ifdef DEBUGGING
+#if DEBUGGING
             if ( pnt == NULL )
                return NLUA_ERROR( L, _( "Spob is invalid" ) );
 #endif /* DEBUGGING */
@@ -143,7 +143,7 @@ static int safelanesL_get( lua_State *L )
             // jump.destid = l->point_id[j];
             // lua_pushjump( L, jump );
             jmp = jump_getTarget( system_getIndex( l->point_id[j] ), sys );
-#ifdef DEBUGGING
+#if DEBUGGING
             if ( jmp == NULL )
                return NLUA_ERROR( L, _( "Jump is invalid" ) );
 #endif /* DEBUGGING */

@@ -595,7 +595,7 @@ int events_load( void )
    array_free( event_files );
    array_shrink( &event_data );
 
-#ifdef DEBUGGING
+#if DEBUGGING
    for ( int i = 0; i < array_size( event_data ); i++ ) {
       EventData *ed = &event_data[i];
       for ( int j = i + 1; j < array_size( event_data ); j++ )

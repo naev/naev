@@ -107,7 +107,7 @@ GLenum gl_stringToClamp( const char *s );
 GLenum gl_stringToBlendFunc( const char *s );
 GLenum gl_stringToBlendFactor( const char *s );
 void   gl_screenshot( const char *filename );
-#ifdef DEBUGGING
+#if DEBUGGING
 #define gl_debugGroupStart()                                                   \
    if ( gl_supportsDebug() ) {                                                 \
       glPushDebugGroup( GL_DEBUG_SOURCE_APPLICATION, 0, strlen( __func__ ),    \

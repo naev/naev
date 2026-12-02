@@ -2759,7 +2759,7 @@ static void weapon_free( Weapon *w )
    /* Free the Lua ref, if any. */
    luaL_unref( naevL, LUA_REGISTRYINDEX, w->lua_mem );
 
-#ifdef DEBUGGING
+#if DEBUGGING
    memset( w, 0, sizeof( Weapon ) );
 #endif /* DEBUGGING */
 }

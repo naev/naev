@@ -1032,7 +1032,7 @@ int hooks_runParamDeferred( const char *stack, const HookParam *param )
       for ( ; param[i].type != HOOK_PARAM_SENTINEL; i++ )
          hq->hparam[i] = param[i];
    }
-#ifdef DEBUGGING
+#if DEBUGGING
    if ( i >= HOOK_MAX_PARAM )
       WARN( _( "HOOK_MAX_PARAM is set too low (%d), need at least %d!" ),
             HOOK_MAX_PARAM, i );

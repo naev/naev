@@ -1143,7 +1143,7 @@ static int hookL_pilot( lua_State *L )
    else /* hook_type not valid */
       return NLUA_ERROR( L, _( "Invalid pilot hook type: '%s'" ), hook_type );
 
-#ifdef DEBUGGING
+#if DEBUGGING
    if ( ( type == PILOT_HOOK_CREATION ) && ( p != 0 ) )
       return NLUA_ERROR( L, _( "'creation' pilot hook can not be set on a "
                                "specific pilot, only globally." ) );

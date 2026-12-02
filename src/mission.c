@@ -882,7 +882,7 @@ static void mission_freeData( MissionData *mission )
    array_free( mission->tags );
 
    /* Clear the memory. */
-#ifdef DEBUGGING
+#if DEBUGGING
    memset( mission, 0, sizeof( MissionData ) );
 #endif /* DEBUGGING */
 }
@@ -1190,7 +1190,7 @@ int missions_load( void )
    array_free( mission_files );
    array_shrink( &mission_stack );
 
-#ifdef DEBUGGING
+#if DEBUGGING
    for ( int i = 0; i < array_size( mission_stack ); i++ ) {
       MissionData *md = &mission_stack[i];
       for ( int j = i + 1; j < array_size( mission_stack ); j++ )

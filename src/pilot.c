@@ -2168,7 +2168,7 @@ void pilot_render( Pilot *p )
    }
 
    /* Useful debug stuff below. */
-#ifdef DEBUGGING
+#if DEBUGGING
    if ( inbounds && debug_isFlag( DEBUG_MARK_COLLISION ) ) {
       static gl_vbo      *poly_vbo = NULL;
       GLfloat             data[1024];
@@ -3507,7 +3507,7 @@ static void pilot_init( Pilot *pilot, const Ship *ship, const char *name,
       dslot->u.ammo.deployed++;
 
    /* Safety check. */
-#ifdef DEBUGGING
+#if DEBUGGING
    if ( !pilot_isFlagRaw( flags, PILOT_NO_OUTFITS ) ) {
       char message[STRMAX_SHORT];
       int  notworthy =
@@ -4060,7 +4060,7 @@ void pilot_free( Pilot *p )
    /* Free messages. */
    luaL_unref( naevL, p->messages, LUA_REGISTRYINDEX );
 
-#ifdef DEBUGGING
+#if DEBUGGING
    memset( p, 0, sizeof( Pilot ) );
 #endif /* DEBUGGING */
 
@@ -4087,7 +4087,7 @@ static void pilot_erase( Pilot *p )
 void pilot_stackRemove( Pilot *p )
 {
    int i = pilot_getStackPos( p->id );
-#ifdef DEBUGGING
+#if DEBUGGING
    if ( i < 0 ) {
       WARN( _( "Trying to remove non-existent pilot '%s' from stack!" ),
             p->name );

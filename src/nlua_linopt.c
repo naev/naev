@@ -201,7 +201,7 @@ static int linoptL_new( lua_State *L )
    lp.nrows = luaL_checkinteger( L, 3 );
    max      = lua_toboolean( L, 4 );
 
-#ifdef DEBUGGING
+#if DEBUGGING
    if ( lp.ncols <= 0 )
       return NLUA_ERROR( L, _( "Number of columns in a linear optimization "
                                "problem must be greater than 0!" ) );

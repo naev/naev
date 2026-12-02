@@ -2837,7 +2837,7 @@ int system_addJump( StarSystem *sys, StarSystem *target )
 {
    JumpPoint *j;
 
-#ifdef DEBUGGING
+#if DEBUGGING
    for ( int i = 0; i < array_size( sys->jumps ); i++ ) {
       const JumpPoint *jp = &sys->jumps[i];
       if ( jp->targetid != target->id )
@@ -3447,7 +3447,7 @@ static int system_parseJumpPoint( const xmlNodePtr node, StarSystem *sys )
    }
    free( buf );
 
-#ifdef DEBUGGING
+#if DEBUGGING
    for ( int i = 0; i < array_size( sys->jumps ); i++ ) {
       const JumpPoint *jp = &sys->jumps[i];
       if ( jp->targetid != target->id )

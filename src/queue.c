@@ -43,7 +43,7 @@ Queue q_create( void )
    Queue q = malloc( sizeof( Queue_ ) );
 
    /* Check that we didn't get a NULL. */
-#ifdef DEBUGGING
+#if DEBUGGING
    if ( q == NULL ) {
       WARN( "q == NULL" );
       return NULL;
@@ -65,7 +65,7 @@ Queue q_create( void )
  */
 void q_destroy( Queue q )
 {
-#ifdef DEBUGGING
+#if DEBUGGING
    /* Check that we didn't get a NULL. */
    if ( q == NULL ) {
       WARN( "q == NULL" );
@@ -92,7 +92,7 @@ void q_enqueue( Queue q, void *data )
 {
    Node n;
 
-#ifdef DEBUGGING
+#if DEBUGGING
    /* Check that we didn't get a NULL. */
    if ( q == NULL ) {
       WARN( "q == NULL" );
@@ -124,7 +124,7 @@ void *q_dequeue( Queue q )
    void *d;
    Node  temp;
 
-#ifdef DEBUGGING
+#if DEBUGGING
    /* Check that we didn't get a NULL. */
    if ( q == NULL ) {
       WARN( "q == NULL" );
@@ -154,7 +154,7 @@ void *q_dequeue( Queue q )
  */
 int q_isEmpty( Queue q )
 {
-#ifdef DEBUGGING
+#if DEBUGGING
    /* Check that we didn't get a NULL. */
    if ( q == NULL ) {
       WARN( "q == NULL" );

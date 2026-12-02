@@ -67,7 +67,7 @@ static int gl_getGLInfo( void );
  *
  */
 
-#ifdef DEBUGGING
+#if DEBUGGING
 /**
  * @brief Checks and reports if there's been an error.
  */
