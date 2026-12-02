@@ -89,7 +89,7 @@ impl Gatherable {
          return false;
       }
       // Disabled pilots can pick up stuff
-      if f(naevc::PILOT_DISABLED) {
+      if f(naevc::PILOT_DISABLED) || f(naevc::PILOT_DISABLED_PERM) {
          return false;
       }
 
