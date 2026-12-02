@@ -261,10 +261,11 @@ static int mission_meetConditionals( const MissionData *misn )
    }
 
    /* Must meet previous mission requirements. */
-   if ( ( misn->avail.done != NULL ) &&
-        ( player_missionAlreadyDone( mission_getID( misn->avail.done ) ) ==
-          0 ) )
-      return 1;
+   if ( misn->avail.done != NULL ) {
+      int did = mission_getID( misn->avail.done );
+      if ( ( did < 0 ) || player_missionAlreadyDone( did ) == 0 )
+         return 1;
+   }
 
    return 0;
 }
