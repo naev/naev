@@ -181,6 +181,7 @@ static int mission_init( Mission *mission, const MissionData *misn, int genid,
                "Most likely Lua file has improper syntax, please check" ),
             misn->sourcefile, luaL_tolstring( naevL, -1, NULL ) );
       lua_pop( naevL, 2 );
+      mission_cleanup( mission );
       return -1;
    }
 
