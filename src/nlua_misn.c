@@ -256,8 +256,9 @@ int misn_runFunc( const Mission *misn, const char *func, int nargs, int nret )
    int isaccepted = misn->accepted;
 
    /* Set up and run function. */
-   env = misn->env;
-   ret = nlua_pcall( env, nargs, nret );
+   env          = misn->env;
+   ret          = nlua_pcall( env, nargs, nret );
+   int pcall_ok = ( ret == 0 );
 
    if ( ret != 0 ) { /* error has occurred */
       const char *err = luaL_tolstring( naevL, -1, NULL );
@@ -292,7 +293,8 @@ int misn_runFunc( const Mission *misn, const char *func, int nargs, int nret )
          break;
       }
       // Remove parameters
-      lua_pop( naevL, nret );
+      if ( pcall_ok )
+         lua_pop( naevL, nret );
    }
    /* Mission became accepted. */
    else if ( !isaccepted && cur_mission->accepted )
