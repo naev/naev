@@ -1589,6 +1589,7 @@ static int missions_parseActive( xmlNodePtr parent )
                      "ignoring." ),
                   buf );
             array_push_back( &player_missions_failed, strdup( buf ) );
+            free( misn );
             free( buf );
             continue;
          } else {
@@ -1597,6 +1598,7 @@ static int missions_parseActive( xmlNodePtr parent )
                         "- ignoring." ),
                      buf );
                array_push_back( &player_missions_failed, strdup( buf ) );
+               free( misn );
                free( buf );
                continue;
             }
@@ -1694,6 +1696,7 @@ static int missions_parseActive( xmlNodePtr parent )
             array_push_back( &player_missions_failed, strdup( data->name ) );
             failed = -1;
             mission_cleanup( misn );
+            free( misn );
          } else
             array_push_back( &player_missions, misn );
       }
