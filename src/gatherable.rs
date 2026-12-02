@@ -253,7 +253,7 @@ pub fn update(dt: f64) {
                continue;
             }
 
-            if (ps.vel() - g.vel).norm_squared() > GATHER_SPEED_RATIO * ps.speed() {
+            if (ps.vel() - g.vel).norm_squared() > (GATHER_SPEED_RATIO * ps.speed()).powf(2.0) {
                continue;
             }
 
