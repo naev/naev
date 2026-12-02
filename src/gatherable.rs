@@ -65,6 +65,19 @@ impl Gatherable {
       } else {
          ttl
       };
+      // Pick random sprite
+      let (sx, sy) = commodity
+         .with(|c| {
+            c.gfx_space.as_ref().map(|t| {
+               (
+                  crate::rng::range(0..t.sx as i32),
+                  crate::rng::range(0..t.sy as i32),
+               )
+            })
+         })
+         .ok()
+         .flatten()
+         .unwrap_or((0, 0));
       Self {
          commodity,
          pos,
@@ -72,8 +85,8 @@ impl Gatherable {
          ttl,
          quantity,
          player_only,
-         sx: 0,
-         sy: 0,
+         sx,
+         sy,
       }
    }
 
