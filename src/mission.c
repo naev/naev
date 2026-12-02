@@ -143,16 +143,16 @@ const MissionData *mission_getFromName( const char *name )
 static int mission_init( Mission *mission, const MissionData *misn, int genid,
                          int create, unsigned int *id )
 {
+   /* Always clear the mission, even if data has no chunk. */
+   memset( mission, 0, sizeof( Mission ) );
+   mission->env = NULL;
+
    if ( misn->chunk == LUA_NOREF ) {
       WARN(
          _( "Trying to initialize mission '%s' that has no loaded Lua chunk!" ),
          misn->name );
       return -1;
    }
-
-   /* clear the mission */
-   memset( mission, 0, sizeof( Mission ) );
-   mission->env = NULL;
 
    /* Create id if needed. */
    mission->id = ( genid ) ? mission_genID() : 0;
