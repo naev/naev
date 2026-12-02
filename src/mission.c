@@ -1640,11 +1640,11 @@ static int missions_parseActive( xmlNodePtr parent )
                if ( nitems == -1 )
                   continue;
                xmlr_attr_strd( cur, "title", title );
-               items = malloc( nitems * sizeof( char * ) );
+               items = calloc( nitems, sizeof( char * ) );
                nest  = cur->xmlChildrenNode;
                do {
                   if ( xml_isNode( nest, "msg" ) ) {
-                     if ( i > nitems ) {
+                     if ( i >= nitems ) {
                         WARN(
                            _( "Inconsistency with 'nitems' in save file." ) );
                         break;
