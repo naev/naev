@@ -268,4 +268,4 @@ embed-resource = "3.0"
 toml = { workspace = true }
 
 [dev-dependencies]
-approx = "0.5"
+approx = "0.7"

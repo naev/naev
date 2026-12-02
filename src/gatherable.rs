@@ -60,6 +60,24 @@ impl Gatherable {
       quantity: i32,
       player_only: bool,
    ) -> Self {
+      let ttl = if ttl < 0.0 {
+         crate::rng::rng::<f64>() * 10.0 + 50.0
+      } else {
+         ttl
+      };
+      // Pick random sprite
+      let (sx, sy) = commodity
+         .with(|c| {
+            c.gfx_space.as_ref().map(|t| {
+               (
+                  crate::rng::range(0..t.sx as i32),
+                  crate::rng::range(0..t.sy as i32),
+               )
+            })
+         })
+         .ok()
+         .flatten()
+         .unwrap_or((0, 0));
       Self {
          commodity,
          pos,
@@ -67,8 +85,8 @@ impl Gatherable {
          ttl,
          quantity,
          player_only,
-         sx: 0,
-         sy: 0,
+         sx,
+         sy,
       }
    }
 
@@ -84,7 +102,7 @@ impl Gatherable {
          return false;
       }
       // Disabled pilots can pick up stuff
-      if f(naevc::PILOT_DISABLED) {
+      if f(naevc::PILOT_DISABLED) || f(naevc::PILOT_DISABLED_PERM) {
          return false;
       }
 
@@ -106,7 +124,7 @@ impl Gatherable {
                )
                .unwrap_or_else(|e| {
                   warn_err!(e);
-                  "broken  message".to_string()
+                  "broken message".to_string()
                })
             });
             match msg {
@@ -248,7 +266,7 @@ pub fn update(dt: f64) {
                continue;
             }
 
-            if (ps.vel() - g.vel).norm_squared() > GATHER_SPEED_RATIO * ps.speed() {
+            if (ps.vel() - g.vel).norm_squared() > (GATHER_SPEED_RATIO * ps.speed()).powf(2.0) {
                continue;
             }
 
@@ -274,11 +292,6 @@ pub extern "C" fn gatherable_init(
    player_only: c_int,
 ) -> i64 {
    let com = CommodityRef::from_ffi(com);
-   let lifeleng = if lifeleng < 0.0 {
-      crate::rng::rng::<f64>() * 10.0 + 50.0
-   } else {
-      lifeleng
-   };
    let g = Gatherable::new(
       com,
       unsafe { *pos },
