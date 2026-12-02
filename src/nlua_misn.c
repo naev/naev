@@ -1005,7 +1005,11 @@ static int misn_osdGet( lua_State *L )
       lua_pushstring( L, items[i] );
       lua_rawseti( L, -2, i + 1 );
    }
-   lua_pushinteger( L, osd_getActive( cur_mission->osd ) );
+   int active = osd_getActive( cur_mission->osd );
+   if ( active < 0 )
+      lua_pushnil( L );
+   else
+      lua_pushinteger( L, active + 1 );
    return 3;
 }
 
