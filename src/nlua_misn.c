@@ -745,6 +745,8 @@ static int misn_cargoAdd( lua_State *L )
    /* Parameters. */
    cargo    = luaL_validcommodity( L, 1 );
    quantity = luaL_checkint( L, 2 );
+   if ( quantity < 0 )
+      NLUA_ERROR( L, _( "Cargo quantity must be positive." ) );
 
    cur_mission = misn_getFromLua( L );
 
