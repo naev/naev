@@ -919,12 +919,18 @@ int mission_compare( const void *arg1, const void *arg2 )
       return +1;
 
    /* Compare NPC. */
-   if ( ( m1->npc != NULL ) && ( m2->npc != NULL ) )
-      return strcmp( m1->npc, m2->npc );
+   if ( ( m1->npc != NULL ) && ( m2->npc != NULL ) ) {
+      int ret = strcmp( m1->npc, m2->npc );
+      if ( ret != 0 )
+         return ret;
+   }
 
    /* Compare title. */
-   if ( ( m1->title != NULL ) && ( m2->title != NULL ) )
-      return strcmp( m1->title, m2->title );
+   if ( ( m1->title != NULL ) && ( m2->title != NULL ) ) {
+      int ret = strcmp( m1->title, m2->title );
+      if ( ret != 0 )
+         return ret;
+   }
 
    /* Tied. */
    return strcmp( m1->data->name, m2->data->name );
