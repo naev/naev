@@ -111,7 +111,7 @@ impl Gatherable {
                )
                .unwrap_or_else(|e| {
                   warn_err!(e);
-                  "broken  message".to_string()
+                  "broken message".to_string()
                })
             });
             match msg {
