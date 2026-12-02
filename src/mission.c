@@ -97,6 +97,11 @@ static unsigned int mission_genID( void )
  */
 int mission_getID( const char *name )
 {
+   if ( name == NULL ) {
+      WARN( _( "Mission '%s' not found in stack" ), "NULL" );
+      return -1;
+   }
+
    for ( int i = 0; i < array_size( mission_stack ); i++ )
       if ( strcmp( name, mission_stack[i].name ) == 0 )
          return i;
