@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.14.0-beta.1\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-11-29 21:25+0900\n"
+"POT-Creation-Date: 2026-12-02 21:08+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69645,7 +69645,7 @@ msgstr ""
 #. Must be ally to spawn from restricted spobs
 #. Only criminals take off from criminal places
 #. Avoid enemies nearby if spawnining guerrilla style
-#. Of course can't be exit only
+#. Can't use exit only from the other side
 #. Only guerrilla use hidden jumps
 #. Must have presence on the other side
 #. Only come in from "safe" places
@@ -124429,7 +124429,6 @@ msgstr ""
 #.
 #. <?xml version='1.0' encoding='utf8'?>
 #. <mission name="Mineral Request">
-#. <unique/>
 #. <priority>4</priority>
 #. <chance>350</chance>
 #. <location>Computer</location>
@@ -149755,7 +149754,7 @@ msgstr ""
 msgid "Event '%s' missing/invalid '%s' element"
 msgstr ""
 
-#: src/event.c src/mission.c
+#: src/event.c
 #, c-format
 msgid "Duplicate event '%s'!"
 msgstr ""
@@ -152550,6 +152549,11 @@ msgstr ""
 
 #: src/mission.c
 #, c-format
+msgid "Duplicate mission '%s'!"
+msgstr ""
+
+#: src/mission.c
+#, c-format
 msgid "Loaded %d Mission in %.3f s"
 msgid_plural "Loaded %d Missions in %.3f s"
 msgstr[0] ""
@@ -153115,6 +153119,10 @@ msgstr ""
 
 #: src/nlua_misn.c
 msgid "Mission already accepted!"
+msgstr ""
+
+#: src/nlua_misn.c
+msgid "Cargo quantity must be positive."
 msgstr ""
 
 #: src/nlua_misn.c
