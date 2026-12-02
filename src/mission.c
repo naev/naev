@@ -426,13 +426,21 @@ static const char *mission_markerTarget( const MissionMarker *m )
    case SYSMARKER_COMPUTER:
    case SYSMARKER_LOW:
    case SYSMARKER_HIGH:
-   case SYSMARKER_PLOT:
-      return system_getIndex( m->objid )->name;
+   case SYSMARKER_PLOT: {
+      const StarSystem *sys = system_getIndex( m->objid );
+      if ( sys != NULL )
+         return sys->name;
+      return NULL;
+   }
    case SPOBMARKER_COMPUTER:
    case SPOBMARKER_LOW:
    case SPOBMARKER_HIGH:
-   case SPOBMARKER_PLOT:
-      return spob_getIndex( m->objid )->name;
+   case SPOBMARKER_PLOT: {
+      const Spob *spb = spob_getIndex( m->objid );
+      if ( spb != NULL )
+         return spb->name;
+      return NULL;
+   }
    default:
       WARN( _( "Unknown marker type." ) );
       return NULL;
