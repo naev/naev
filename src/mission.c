@@ -329,6 +329,8 @@ void missions_run( MissionAvailability loc, FactionRef faction, const Spob *pnt,
       if ( !mission_meetReq( misn, faction, pnt, sys ) )
          continue;
 
+      if ( misn->avail.chance == 0 )
+         continue;
       chance = (double)( misn->avail.chance % 100 ) / 100.;
       if ( chance == 0. ) /* We want to consider 100 -> 100% not 0% */
          chance = 1.;
