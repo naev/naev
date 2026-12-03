@@ -32,6 +32,9 @@ pub struct Constants {
    pub pilot_disabled_armour: f32,
    pub pilot_hit_neutrals: bool,
    pub pilot_reverse_thrust: f32,
+   pub gather_distance: f32,
+   pub gather_distance2: f32,
+   pub gather_speed_ratio: f32,
    pub camera_angle: f32,
    pub sell_ship_modifier: f32,
    pub sell_outfit_modifier: f32,
@@ -108,6 +111,9 @@ impl Constants {
       let pilot_disabled_armour = get_f32(&tbl, "PILOT_DISABLED_ARMOUR", 0.1);
       let pilot_hit_neutrals = get_bool(&tbl, "PILOT_HIT_NEUTRALS", false);
       let pilot_reverse_thrust = get_f32(&tbl, "PILOT_REVERSE_THRUST", 0.4);
+      let gather_distance = get_f32(&tbl, "GATHER_DISTANCE", 2.0);
+      let gather_distance2 = gather_distance * gather_distance;
+      let gather_speed_ratio = get_f32(&tbl, "GATHER_SPEED_RATIO", 0.5);
       let camera_angle = get_f32(&tbl, "CAMERA_ANGLE", std::f32::consts::FRAC_PI_4);
       let sell_ship_modifier = get_f32(&tbl, "SELL_SHIP_MODIFIER", 1.0);
       let sell_outfit_modifier = get_f32(&tbl, "SELL_OUTFIT_MODIFIER", 1.0);
@@ -177,6 +183,9 @@ impl Constants {
          pilot_disabled_armour,
          pilot_hit_neutrals,
          pilot_reverse_thrust,
+         gather_distance,
+         gather_distance2,
+         gather_speed_ratio,
          camera_angle,
          sell_ship_modifier,
          sell_outfit_modifier,
@@ -224,6 +233,9 @@ impl Constants {
          pilot_disabled_armour: 0.1,
          pilot_hit_neutrals: false,
          pilot_reverse_thrust: 0.4,
+         gather_distance: 30.0,
+         gather_distance2: 30.0 * 30.0,
+         gather_speed_ratio: 0.5,
          camera_angle: std::f32::consts::FRAC_PI_4,
          sell_ship_modifier: 1.0,
          sell_outfit_modifier: 1.0,

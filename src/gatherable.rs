@@ -5,6 +5,7 @@ use crate::player;
 use formatx::formatx;
 use gettext::{gettext, ngettext};
 use helpers::ReferenceC;
+use naev_core::constants::CTS;
 use nalgebra::Vector2;
 use nlog::{warn, warn_err};
 use portable_atomic::AtomicF64;
@@ -13,9 +14,6 @@ use std::sync::atomic::Ordering;
 use std::sync::{LazyLock, Mutex};
 use tracing::instrument;
 
-const GATHER_DIST: f64 = 30.0;
-const GATHER_DIST2: f64 = GATHER_DIST * GATHER_DIST;
-const GATHER_SPEED_RATIO: f64 = 0.5;
 const NOSCOOP_DELAY: f64 = 2.0;
 
 static NOSCOOP_TIMER: AtomicF64 = AtomicF64::new(0.0);
@@ -240,7 +238,7 @@ pub fn update(dt: f64) {
 
       if g.player_only {
          if let Some(mut p) = pilot::player()
-            && (p.pos() - g.pos).norm_squared() <= GATHER_DIST2
+            && (p.pos() - g.pos).norm_squared() <= CTS.gather_distance2 as f64
          {
             return !g.gather_pilot(&mut p);
          }
@@ -249,7 +247,7 @@ pub fn update(dt: f64) {
 
       let x = g.pos.x.round() as i32;
       let y = g.pos.y.round() as i32;
-      let r = GATHER_DIST as i32;
+      let r = CTS.gather_distance.ceil() as i32;
       let s = unsafe {
          naevc::pilot_collideQueryIL(query, x - r, y - r, x + r, y + r);
          naevc::il_size(query)
@@ -262,11 +260,13 @@ pub fn update(dt: f64) {
                continue;
             }
 
-            if (ps.pos() - g.pos).norm_squared() > GATHER_DIST2 {
+            if (ps.pos() - g.pos).norm_squared() > CTS.gather_distance2 as f64 {
                continue;
             }
 
-            if (ps.vel() - g.vel).norm_squared() > (GATHER_SPEED_RATIO * ps.speed()).powf(2.0) {
+            if (ps.vel() - g.vel).norm_squared()
+               > (CTS.gather_speed_ratio as f64 * ps.speed()).powf(2.0)
+            {
                continue;
             }
 

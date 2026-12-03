@@ -32,6 +32,9 @@ local constants = {
    PILOT_HIT_NEUTRALS   = false, -- Stray shots will hit neutral ships
    PILOT_REVERSE_THRUST = 0.4, -- Ratio of normal accel to apply when reversing.
 
+   GATHER_DISTANCE      = 30.0, -- Distance at which the pilot can gather things
+   GATHER_SPEED_RATIO   = 0.5, -- Relative ratio of speed necessary to be able to gather
+
    CAMERA_ANGLE         = math.pi/4, -- Camera angle, math.pi/2 would be overhead, math.pi/4 is isometric
 
    SELL_SHIP_MODIFIER   = 1, -- Amount of the full price you can get back when selling a ship

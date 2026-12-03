@@ -101,6 +101,8 @@
          time
        - `SELL_SHIP_MODIFIER` and `SELL_OUTFIT_MODIFIER` to control how much of
          a discount things are sold with
+       - `GATHER_DISTANCE` and `GATHER_SPEED_RATIO` to control how pilots
+         gather things in space
    * Tech groups can have conditional elements and the likes
    * All player visible resources now have a separate user-facing display name
    * Audio should try to switch devices when disconnected or default playback
