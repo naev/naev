@@ -1089,13 +1089,13 @@ pub fn update(dt: f64) {
 
       // Update debris
       if unsafe { naevc::space_isSimulation() == 0 } {
-         let cam = camera::CAMERA.read().unwrap();
-         let dpos = cam.der.cast::<f32>();
          let (screen_w, screen_h) = {
             let dims = renderer::Context::get().dimensions.read().unwrap();
             (dims.view_width, dims.view_height)
          };
          let dt = dt as f32;
+         let cam = camera::CAMERA.read().unwrap();
+         let dpos = cam.der.cast::<f32>();
          for d in DEBRIS.lock().unwrap().iter_mut() {
             d.update(dt, dpos, screen_w, screen_h, &cam);
          }
@@ -1107,7 +1107,6 @@ pub fn update(dt: f64) {
 pub fn render() {
    if let Some(cur_system) = crate::system::cur() {
       let ctx = renderer::Context::get();
-      let cam = camera::CAMERA.read().unwrap();
       for ast in cur_system.asteroids() {
          // Test to see if field is in range, or skip if not
          match ctx.game_to_screen_coords_inrange(
@@ -1128,6 +1127,7 @@ pub fn render() {
       }
 
       // Render the debris
+      let cam = camera::CAMERA.read().unwrap();
       let cam_pos = cam.pos() - ctx.dimensions.read().unwrap().view() * 0.5;
       for d in DEBRIS.lock().unwrap().iter().filter(|d| d.height < 1.0) {
          if let Err(e) = d.render(ctx, cam_pos) {
