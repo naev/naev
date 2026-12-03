@@ -72,6 +72,7 @@ pub static CAMERA: LazyLock<RwLock<Camera>> = LazyLock::new(|| {
    SCREEN_TO_GAME.store(1. / angle_sin, Ordering::Relaxed);
    RwLock::new(Camera {
       zoom: 1.0,
+      zoom_target: 1.0,
       zoom_speed: unsafe { naevc::conf.zoom_speed } as f32,
       ..Default::default()
    })
