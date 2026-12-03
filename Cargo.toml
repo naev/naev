@@ -69,6 +69,7 @@ edition = "2024"
 # 1.88 iced 0.14.0
 # 1.89 symphonia-adapter-libopus
 # 1.93 vec::into_raw_parts
+# 1.95 AtomicU32::try_update
 rust-version = "1.89"                         # Note this has to be set in meson.build too!
 description = "Naev: Sea of Darkness"
 homepage = "https://naev.org/"
