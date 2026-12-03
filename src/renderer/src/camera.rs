@@ -138,13 +138,11 @@ impl Camera {
    }
 
    fn update_fly(&mut self, pos: Vector2<f32>, dt: f32) {
-      let max = self.fly_speed * dt;
+      let max = self.fly_speed.max(0.) * dt;
       let k = 25. * dt;
       let mut der = (pos - self.pos) * k;
-      if der.x * der.x + der.y * der.y > max * max {
-         let a = der.y.atan2(der.x);
-         let r = max;
-         der = Vector2::<f32>::new(r * a.cos(), r * a.sin());
+      if der.norm_squared() > max * max {
+         der = der.normalize() * max;
       }
       self.pos += der;
 
