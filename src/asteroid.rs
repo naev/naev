@@ -110,7 +110,8 @@ impl GfxType {
    }
 
    pub fn radius(&self) -> f32 {
-      self.texture().sw * 0.5
+      let tex = self.texture();
+      tex.sw.max(tex.sh) * 0.5
    }
 
    pub fn draw(
@@ -715,7 +716,7 @@ impl Asteroid {
             let eoff = self.pos() - Vector2::new(ex.pos.x, ex.pos.y);
             let ed2 = eoff.norm_squared();
             if ed2 <= ex.radius * ex.radius {
-               let ed = ed2.sqrt();
+               let ed = ed2.sqrt() + 1e-6; // avoid divide by zero
                self.solid.vel.x += anchor.accel * dt * eoff.x / ed;
                self.solid.vel.y += anchor.accel * dt * eoff.y / ed;
                setvel = true;
@@ -2208,8 +2209,8 @@ pub extern "C" fn asteroids_inField(p: *const naevc::vec2) -> c_int {
 
 #[unsafe(no_mangle)]
 pub extern "C" fn asttype_getName(name: *const c_char) -> *const naevc::AsteroidType {
-   let s = unsafe { CStr::from_ptr(name).to_str().unwrap() };
-   match Type::get_r(s) {
+   let s = unsafe { CStr::from_ptr(name).to_string_lossy() };
+   match Type::get_r(&s) {
       Ok(t) => Arc::as_ptr(&t) as *const naevc::AsteroidType,
       Err(e) => {
          warn_err!(e);
