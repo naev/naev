@@ -89,7 +89,7 @@ gltf = { git = "https://github.com/gltf-rs/gltf.git", rev = "50d65229477fe5f785c
 
 [workspace.dependencies]
 naevc = { path = "naevc" }
-sdl3 = "0.22"
+sdl3 = "0.23"
 anyhow = "1.0"
 audio = { path = "src/audio" }
 naev_core = { path = "src/core" }
