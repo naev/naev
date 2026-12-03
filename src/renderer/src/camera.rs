@@ -335,22 +335,16 @@ impl Camera {
 
    pub fn coords_to_screen(&self, coords: Coords) -> Vector2<f32> {
       match coords {
-         Coords::Screen(_) => coords,
-         Coords::Game(v) => {
-            Coords::Screen(self.game_to_screen_coords(v.cast::<f32>()).cast::<f32>())
-         }
+         Coords::Screen(v) => v,
+         Coords::Game(v) => self.game_to_screen_coords(v),
       }
-      .to_vector()
    }
 
    pub fn coords_to_game(&self, coords: Coords) -> Vector2<f32> {
       match coords {
-         Coords::Screen(v) => {
-            Coords::Screen(self.screen_to_game_coords(v.cast::<f32>()).cast::<f32>())
-         }
-         Coords::Game(_) => coords,
+         Coords::Screen(v) => self.screen_to_game_coords(v),
+         Coords::Game(v) => v,
       }
-      .to_vector()
    }
 
    /// Converts from in-game coordinates to screen coordinates
