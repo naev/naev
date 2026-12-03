@@ -461,17 +461,13 @@ impl Input {
          }
          sdl::event::Event::KeyDown {
             scancode, keymod, ..
-         } => {
-            if let Some(scancode) = scancode {
-               Some(Input::Keypress(Keypress {
-                  scancode: *scancode,
-                  keymod: *keymod,
-                  press: false,
-               }))
-            } else {
-               None
-            }
-         }
+         } => scancode.as_ref().map(|scancode| {
+            Input::Keypress(Keypress {
+               scancode: *scancode,
+               keymod: *keymod,
+               press: false,
+            })
+         }),
          _ => None,
       }
    }

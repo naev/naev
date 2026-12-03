@@ -1444,7 +1444,7 @@ impl UserData for LuaAsteroid {
          "setState",
          |_, this, state: BorrowedStr| -> mlua::Result<()> {
             this.with_mut(|a| {
-               Ok(a.state = match &*state {
+               a.state = match &*state {
                   "FG" => State::Fg,
                   "XB" => State::Xb,
                   "BX" => State::Bx,
@@ -1459,9 +1459,9 @@ impl UserData for LuaAsteroid {
                         s
                      )));
                   }
-               })
-            })??;
-            Ok(())
+               };
+               Ok(())
+            })?
          },
       );
 
@@ -1920,7 +1920,7 @@ pub extern "C" fn asteroids_renderOverlay() {
 
 #[unsafe(no_mangle)]
 pub extern "C" fn astgroup_getAll() -> *const *const TypeGroup {
-   let vec: Vec<*const TypeGroup> = GROUPS.iter().map(|(_, v)| v as *const TypeGroup).collect();
+   let vec: Vec<*const TypeGroup> = GROUPS.values().map(|v| v as *const TypeGroup).collect();
    array::Array::new(vec).into_ptr()
 }
 
