@@ -314,12 +314,9 @@ impl Camera {
       vel *= dir;
       bias += vel;
 
-      /* Limit bias. */
-      if bias.norm_squared() > diag2 * 0.5 {
-         let a = bias.y.atan2(bias.x);
-         let r = diag2.sqrt() * 0.5;
-         bias.x = r * a.cos();
-         bias.y = r * a.sin();
+      // Limit bias.
+      if bias.norm_squared() > diag2 * 0.25 {
+         bias = bias.normalize() * diag2.sqrt() * 0.5;
       }
 
       /* Set up the target. */
