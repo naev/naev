@@ -243,21 +243,18 @@ impl Camera {
          } else if target.is_null() {
             znear
          } else {
-            let mut pos = Vector2::<f32>::new(0.0, 0.0);
             let target_pos = unsafe {
                Vector2::<f32>::new((*target).solid.pos.x as f32, (*target).solid.pos.y as f32)
             };
             let follow_pos = unsafe {
                Vector2::<f32>::new((*follow).solid.pos.x as f32, (*follow).solid.pos.y as f32)
             };
-            pos += target_pos - follow_pos;
+            let pos = target_pos - follow_pos;
 
             /* Get distance ratio. */
             let size: f32 = unsafe { (*(*target).ship).size } as f32;
-            let w: f32 = screen_w;
-            let h: f32 = screen_h;
-            let dx = (w * 0.5) / (pos.x.abs() + 2. * size);
-            let dy = (h * 0.5) / (pos.y.abs() + 2. * size);
+            let dx = (screen_w * 0.5) / (pos.x.abs() + 2. * size);
+            let dy = (screen_h * 0.5) / (pos.y.abs() + 2. * size);
             dx.min(dy)
          }
       };
