@@ -362,6 +362,7 @@ impl Type {
             "Asteroid Type '{}' has armour_max below armour_min",
             at.name
          );
+         at.armour_max = at.armour_min;
       }
       if at.scanned_msg.is_empty() {
          warn!(
@@ -2122,6 +2123,10 @@ pub extern "C-unwind" fn asteroid_hit(
    mine_bonus: f64,
 ) {
    let a = unsafe { &mut *a };
+   // Only have foreground asteroids take damage
+   if a.state != State::Fg {
+      return;
+   }
    let dmg = unsafe { &*dmg };
    let absorb = 0.99f64.powf((a.atype.absorb - dmg.penetration).max(0.0));
    let mut darmour = 0.0f64;
