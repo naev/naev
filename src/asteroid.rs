@@ -48,8 +48,12 @@ fn get_inner(field: &naevc::AsteroidAnchor) -> &AnchorInner {
    unsafe { &*(field.inner as *const AnchorInner) }
 }
 
-fn get_inner_mut(field: &naevc::AsteroidAnchor) -> &mut AnchorInner {
+fn get_inner_mut(field: &mut naevc::AsteroidAnchor) -> &mut AnchorInner {
    unsafe { &mut *(field.inner as *mut AnchorInner) }
+}
+
+fn get_inner_ptr_mut(field: &mut naevc::AsteroidAnchor) -> *mut AnchorInner {
+   field.inner as *mut AnchorInner
 }
 
 #[derive(Debug)]
@@ -1034,7 +1038,9 @@ pub fn update(dt: f64) {
    if let Some(cur_system) = crate::system::cur_mut() {
       let (asteroids, astexcludes) = cur_system.asteroids_full_mut();
       for ast in asteroids {
-         let inner = get_inner_mut(ast);
+         // Work around for aliasing rules until we can get this solved out in Rust
+         let inner_ptr = get_inner_ptr_mut(ast);
+         let inner = unsafe { &mut *inner_ptr };
 
          // Get asteroid exclusions that matter
          let astex = astexcludes.iter().filter(|ex| {
@@ -1176,8 +1182,8 @@ impl LuaAsteroid {
    where
       F: Fn(&mut Asteroid) -> R,
    {
-      if let Some(cur_system) = crate::system::cur()
-         && let Some(field) = cur_system.asteroids().get(self.parent)
+      if let Some(cur_system) = crate::system::cur_mut()
+         && let Some(field) = cur_system.asteroids_mut().get_mut(self.parent)
       {
          let inner = get_inner_mut(field);
          if let Some(ast) = inner.asteroids.get_mut(self.id) {
@@ -1789,8 +1795,6 @@ pub extern "C" fn asteroids_init() {
                bvh: Bvh::default(),
             })) as *mut naevc::AsteroidInner;
          }
-         let inner = get_inner_mut(ast);
-
          // Grab unique debris graphics
          {
             let groups = unsafe { array::array_as_slice(ast.groups) };
@@ -1817,26 +1821,33 @@ pub extern "C" fn asteroids_init() {
          }
 
          // Add asteroids to the anchor
-         inner.asteroids.clear();
-         for _ in 0..ast.nmax {
-            if let Some(mut a) = Asteroid::try_new(ast, true) {
-               let r = rng::<f32>();
-               if r < 0.6 {
-                  a.state = State::Fg;
-               } else if r < 0.8 {
-                  a.state = State::Xb;
-               } else if r < 0.9 {
-                  a.state = State::Bx;
-               } else {
-                  a.state = State::Xx;
-               }
-               a.timer_max = 30.0 * rng::<f64>();
-               a.timer = a.timer_max;
-               inner.asteroids.insert_with_key(|k| {
-                  a.id = k;
+         let new_ast = (0..ast.nmax)
+            .filter_map(|_| {
+               Asteroid::try_new(ast, true).map(|mut a| {
+                  let r = rng::<f32>();
+                  if r < 0.6 {
+                     a.state = State::Fg;
+                  } else if r < 0.8 {
+                     a.state = State::Xb;
+                  } else if r < 0.9 {
+                     a.state = State::Bx;
+                  } else {
+                     a.state = State::Xx;
+                  }
+                  a.timer_max = 30.0 * rng::<f64>();
+                  a.timer = a.timer_max;
                   a
-               });
-            }
+               })
+            })
+            .collect::<Vec<Asteroid>>();
+
+         let inner = get_inner_mut(ast);
+         inner.asteroids.clear();
+         for mut a in new_ast.into_iter() {
+            inner.asteroids.insert_with_key(|k| {
+               a.id = k;
+               a
+            });
          }
          inner.update_bvh();
 
