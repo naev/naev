@@ -84,9 +84,13 @@ impl Camera {
 
    /// Handles updating the camera at every frame
    pub fn update(&mut self, dt: f32) {
-      let der = self.pos;
-      let old = self.old;
+      let prev = self.pos;
       let mut p: *mut naevc::Pilot = std::ptr::null_mut();
+
+      self.der = self.pos - prev;
+      if dt > 1e-6 {
+         self.vel = self.der / dt;
+      }
 
       if self.fly {
          match self.follow_pilot {
@@ -122,7 +126,7 @@ impl Camera {
       }
 
       if p.is_null() {
-         audio::AUDIO.update_listener(self.pos.cast(), ((old - self.pos) * dt).cast());
+         audio::AUDIO.update_listener(self.pos.cast(), self.vel.cast());
       } else {
          unsafe {
             audio::AUDIO.update_listener(
@@ -130,14 +134,6 @@ impl Camera {
                Vector2::new((*p).solid.vel.x as f32, (*p).solid.vel.y as f32),
             );
          }
-      }
-
-      self.der.x = self.pos.x - der.x;
-      self.der.y = self.pos.y - der.y;
-
-      if dt > 1e-6 {
-         self.vel.x = self.der.x / dt;
-         self.vel.y = self.der.y / dt;
       }
    }
 
