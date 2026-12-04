@@ -81,6 +81,7 @@ jobs:
         run: |
           cp -r source/utils/ci/itch source/utils/ci/steam source/utils/ci/berg build/dist/
           mv build/dist/naev-*.tar.xz build/dist/source.tar.xz
+          cp source/Changelog.md build/dist/
           # The tarball carries the version xtask stamped it with.
           tar -xJOf build/dist/source.tar.xz --wildcards '*/dat/VERSION' > build/dist/VERSION
 
