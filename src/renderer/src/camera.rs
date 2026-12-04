@@ -88,11 +88,6 @@ impl Camera {
       let prev = self.pos;
       let mut p: *mut naevc::Pilot = std::ptr::null_mut();
 
-      self.der = self.pos - prev;
-      if dt > 1e-6 {
-         self.vel = self.der / dt;
-      }
-
       if self.fly {
          match self.follow_pilot {
             Some(plt) => {
@@ -126,6 +121,13 @@ impl Camera {
          self.update_manual_zoom(dt);
       }
 
+      // Update derivative and compute velocity
+      self.der = self.pos - prev;
+      if dt > 1e-6 {
+         self.vel = self.der / dt;
+      }
+
+      // Update audio if applicable
       if p.is_null() {
          audio::AUDIO.update_listener(self.pos.cast(), self.vel.cast());
       } else {
