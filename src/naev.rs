@@ -8,7 +8,7 @@ use nlog::{debug, debugx, info, infox, warn, warn_err};
 use sdl3 as sdl;
 use std::ffi::CString;
 use std::os::raw::{c_char, c_int, c_uint}; // Re-export for outter rust shenanigans
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use tracing::instrument;
 
 #[link(name = "naev")]
@@ -88,20 +88,69 @@ pub extern "C" fn naev_restart() -> c_int {
    }
 }
 
+/// What the binary was started to do.
+enum Mode {
+   Game,
+   /// Load the game data, run a Lua script with the game's API, and exit.
+   Script {
+      path: PathBuf,
+      code: Vec<u8>,
+      args: Vec<String>,
+   },
+}
+
+impl Mode {
+   /// Splits the command line at `--lua FILE` or `--lua=FILE`. The game reads the options before
+   /// it, and the script gets everything after. The script is read now, so a wrong path fails
+   /// before the data loads.
+   fn from_args(mut args: Vec<String>) -> Result<(Mode, Vec<String>)> {
+      let Some(at) = args
+         .iter()
+         .position(|arg| arg == "--lua" || arg.starts_with("--lua="))
+      else {
+         return Ok((Mode::Game, args));
+      };
+      let mut rest = args.split_off(at).into_iter();
+      let flag = rest.next().unwrap_or_default();
+      let path = match flag.strip_prefix("--lua=") {
+         Some(path) => path.to_string(),
+         None => rest.next().unwrap_or_default(),
+      };
+      if path.is_empty() {
+         anyhow::bail!("--lua needs the path of a Lua script");
+      }
+      let code = fs::read(&path)?;
+      let mode = Mode::Script {
+         path: path.into(),
+         code,
+         args: rest.collect(),
+      };
+      Ok((mode, args))
+   }
+
+   fn script(&self) -> bool {
+      matches!(self, Mode::Script { .. })
+   }
+}
+
 /// Entry Point
 pub fn naev() -> Result<()> {
+   let (mode, args) = Mode::from_args(std::env::args().collect())?;
+
    // Hack for plugin manager mode
-   if std::env::args().skip(1).any(|a| a == "--pluginmanager") {
+   if args.iter().skip(1).any(|a| a == "--pluginmanager") {
       setup_logging()?;
-      let _ = setup_conf_and_ndata()?;
+      let _ = setup_conf_and_ndata(&args, false)?;
       unsafe {
          naevc::gettext_setLanguage(naevc::conf.language); /* now that we can find translations */
       }
       return pluginmgr_gui::open();
    }
 
-   match naevmain() {
+   match naevmain(&mode, &args) {
       Ok(_) => Ok(()),
+      // A script runs without anyone to read a message box.
+      Err(e) if mode.script() => Err(e),
       Err(e) => {
          sdl::messagebox::show_simple_message_box(
             sdl::messagebox::MessageBoxFlag::ERROR,
@@ -141,7 +190,10 @@ fn setup_logging() -> Result<()> {
    Ok(())
 }
 
-fn setup_conf_and_ndata() -> Result<(PathBuf, Option<nlog::WorkerGuard>)> {
+fn setup_conf_and_ndata(
+   args: &[String],
+   script: bool,
+) -> Result<(PathBuf, Option<nlog::WorkerGuard>)> {
    unsafe {
       naevc::conf_setDefaults(); /* set the default config values. */
       /*
@@ -166,10 +218,9 @@ fn setup_conf_and_ndata() -> Result<(PathBuf, Option<nlog::WorkerGuard>)> {
    };
 
    // Load up the argv and argc for the C main.
-   let args: Vec<String> = std::env::args().collect();
    let mut cargs = vec![];
    for a in args {
-      cargs.push(CString::new(a).unwrap())
+      cargs.push(CString::new(a.as_str()).unwrap())
    }
    let mut argv = cargs.into_iter().map(|s| s.into_raw()).collect::<Vec<_>>();
    argv.shrink_to_fit();
@@ -177,6 +228,11 @@ fn setup_conf_and_ndata() -> Result<(PathBuf, Option<nlog::WorkerGuard>)> {
    unsafe {
       let cconf_file_path = CString::new(conf_file_path.to_string_lossy().to_string()).unwrap();
       naevc::conf_loadConfig(cconf_file_path.as_ptr()); /* Lua to parse the configuration file */
+      // A script's defaults sit between the configuration and the command line, so options can
+      // still change them for the run.
+      if script {
+         naevc::conf_setScriptDefaults();
+      }
       naevc::conf_parseCLI(argv.len() as c_int, argv.as_mut_ptr()); /* parse CLI arguments */
    }
 
@@ -191,7 +247,7 @@ fn setup_conf_and_ndata() -> Result<(PathBuf, Option<nlog::WorkerGuard>)> {
    Ok((conf_file_path, guard))
 }
 
-fn naevmain() -> Result<()> {
+fn naevmain(mode: &Mode, args: &[String]) -> Result<()> {
    // Workarounds
    if cfg!(target_os = "linux") {
       // Set AMD_DEBUG environment variable before initializing OpenGL to
@@ -228,6 +284,10 @@ fn naevmain() -> Result<()> {
          warn_err!(e);
       }
    }
+   // A script reads no events, so SDL mustn't turn Ctrl+C and SIGTERM into quit events.
+   if mode.script() {
+      sdl::hint::set("SDL_NO_SIGNAL_HANDLERS", "1");
+   }
    let sdlctx = sdl::init()?;
    let start = std::time::Instant::now();
 
@@ -249,7 +309,7 @@ fn naevmain() -> Result<()> {
       naevc::input_init(); /* input has to be initialized for config to work. */
    }
 
-   let (conf_file_path, guard) = setup_conf_and_ndata()?;
+   let (conf_file_path, guard) = setup_conf_and_ndata(args, mode.script())?;
 
    // Print the version after logging is working
    info!("{}", *nlog::version::VERSION_HUMAN);
@@ -262,7 +322,9 @@ fn naevmain() -> Result<()> {
       }
    }
 
-   if ndata::physfs::exists(STARTUP_CRASH_FILE) {
+   // A script exits before the game would clear the marker, and nobody is there to answer the
+   // prompt it leads to.
+   if !mode.script() && ndata::physfs::exists(STARTUP_CRASH_FILE) {
       let plugins = match pluginmgr::local_plugins_dir() {
          Ok(path) => match pluginmgr::discover_local_plugins(path) {
             Ok(mut local) => {
@@ -320,7 +382,9 @@ fn naevmain() -> Result<()> {
          }
       }
    }
-   let _ = ndata::physfs::File::open(STARTUP_CRASH_FILE, ndata::physfs::Mode::Write);
+   if !mode.script() {
+      let _ = ndata::physfs::File::open(STARTUP_CRASH_FILE, ndata::physfs::Mode::Write);
+   }
 
    // Plugin initialization before checking the data for consistency
    plugin::mount()?;
@@ -383,7 +447,7 @@ fn naevmain() -> Result<()> {
    }
 
    // Set up OpenGL.
-   let context = renderer::Context::new(sdlvid)?;
+   let context = renderer::Context::new(sdlvid, mode.script())?;
 
    unsafe {
       if naevc::gl_init() != 0 {
@@ -465,7 +529,22 @@ fn naevmain() -> Result<()> {
 
       // Unload load screen.
       naevc::loadscreen_unload();
+   }
 
+   if let Mode::Script { path, code, args } = mode {
+      // The error goes to the log as a warning, which also keeps the log file.
+      let ran = run_script(path, code, args).inspect_err(|e| warn_err!(e));
+      unsafe {
+         naevc::naev_main_cleanup();
+      }
+      nlog::close_file(guard);
+      if ran.is_err() {
+         std::process::exit(1);
+      }
+      return Ok(());
+   }
+
+   unsafe {
       // Joystick
       if naevc::conf.joystick_ind >= 0 || !naevc::conf.joystick_nam.is_null() {
          if naevc::joystick_init() != 0 {
@@ -539,12 +618,55 @@ fn naevmain() -> Result<()> {
    }
 
    unsafe {
+      naevc::conf_saveConfig(naevc::ndata_configFile());
       naevc::naev_main_cleanup();
    }
 
    nlog::close_file(guard);
 
    Ok(())
+}
+
+/// Runs a Lua script with the game's API and the data loaded. Like Lua's own interpreter, it
+/// gives the script `io` for real files, and its arguments in `arg` and `...`.
+fn run_script(path: &Path, code: &[u8], args: &[String]) -> Result<()> {
+   let lua = &nlua::NLUA;
+   let mut env = lua.environment_new("naevlua")?;
+   env.load_standard(lua)?;
+   // No toolkit: its windows would wait for input behind the hidden window.
+   let loaded = unsafe {
+      let raw = &mut env as *mut nlua::LuaEnv as *mut naevc::nlua_env;
+      naevc::nlua_loadBackground(raw) | naevc::nlua_loadCamera(raw) | naevc::nlua_loadMusic(raw)
+   };
+   if loaded != 0 {
+      anyhow::bail!("unable to load the libraries for the script");
+   }
+
+   // The game keeps io out of its environments, but Lua loaded it all the same.
+   let libraries: mlua::Table = lua.lua.named_registry_value("_LOADED")?;
+   env.set("io", libraries.get::<mlua::Table>("io")?)?;
+
+   let arg = lua.lua.create_table()?;
+   arg.raw_set(0, path.to_string_lossy())?;
+   for (i, value) in args.iter().enumerate() {
+      arg.raw_set(i + 1, value.as_str())?;
+   }
+   env.set("arg", arg)?;
+
+   let script = (lua.lua.load(code))
+      .set_name(format!("@{}", path.display()))
+      .into_function()?;
+   let args: mlua::Variadic<&str> = args.iter().map(String::as_str).collect();
+   // The C side finds the running script's environment here, as it does under nlua_pcall.
+   let previous = unsafe { naevc::__NLUA_CURENV };
+   unsafe {
+      naevc::__NLUA_CURENV = &env as *const nlua::LuaEnv as *const naevc::nlua_env;
+   }
+   let ran = env.call::<()>(lua, &script, args);
+   unsafe {
+      naevc::__NLUA_CURENV = previous;
+   }
+   Ok(ran?)
 }
 
 /// Small wrapper to handle loading

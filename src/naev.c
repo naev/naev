@@ -243,9 +243,6 @@ int naev_main_events( void )
 
 int naev_main_cleanup( void )
 {
-   /* Save configuration. */
-   conf_saveConfig( ndata_configFile() );
-
    /* data unloading */
    unload_all();
 

@@ -113,6 +113,8 @@ static void print_usage( void )
    LOG( _( "   -X, --scale           defines the scale factor" ) );
    LOG(
       _( "   --devmode             enables dev mode perks like the editors" ) );
+   LOG( _( "   --lua FILE [ARGS]     load the data, run a Lua script with the "
+           "game's API and exit; arguments after FILE go to the script" ) );
    LOG( _( "   -h, --help            display this message and exit" ) );
    LOG( _( "   -v, --version         print the version and exit" ) );
 }
@@ -581,6 +583,17 @@ int conf_loadConfig( const char *file )
 
    lua_close( L );
    return 0;
+}
+
+/**
+ * @brief Sets what a Lua script run changes from the configuration, before the
+ * command line can change it again.
+ */
+void conf_setScriptDefaults( void )
+{
+   conf.nosound = 1;
+   free( conf.language );
+   conf.language = strdup( "en" );
 }
 
 /*

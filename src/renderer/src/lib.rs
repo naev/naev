@@ -473,6 +473,7 @@ impl Context {
       gl_attr: &sdl::video::gl_attr::GLAttr,
       major: u8,
       minor: u8,
+      hidden: bool,
    ) -> Result<(sdl::video::Window, sdl::video::GLContext)> {
       let (width, height, resizable, fullscreen) = unsafe {
          (
@@ -499,7 +500,9 @@ impl Context {
       if resizable {
          wdwbuild.resizable();
       }
-      if fullscreen {
+      if hidden {
+         wdwbuild.hidden();
+      } else if fullscreen {
          wdwbuild.fullscreen();
       }
       let mut window = wdwbuild
@@ -570,7 +573,8 @@ impl Context {
       Ok((window, gl_context))
    }
 
-   pub fn new(sdlvid: sdl::VideoSubsystem) -> Result<&'static Self> {
+   /// Creates the window and its OpenGL context, hidden for runs that only need the context.
+   pub fn new(sdlvid: sdl::VideoSubsystem, hidden: bool) -> Result<&'static Self> {
       let (minimize, fsaa, vsync) = unsafe {
          (
             naevc::conf.minimize != 0,
@@ -598,7 +602,7 @@ impl Context {
       // Try older versions in order
       let gl_backup = || -> Result<(sdl::video::Window, sdl::video::GLContext)> {
          for (major, minor) in [(4, 5), (4, 4), (4, 3), (4, 2), (4, 1), (4, 0), (3, 3)] {
-            match Self::create_context(&sdlvid, &gl_attr, major, minor) {
+            match Self::create_context(&sdlvid, &gl_attr, major, minor, hidden) {
                Ok(v) => {
                   warn!("Falling back to OpenGL {major}.{minor} context!");
                   return Ok(v);
@@ -609,7 +613,7 @@ impl Context {
          anyhow::bail!("Failed to create OpenGL context!")
       };
       let (window, gl_context) = {
-         match Self::create_context(&sdlvid, &gl_attr, 4, 6) {
+         match Self::create_context(&sdlvid, &gl_attr, 4, 6, hidden) {
             Ok(v) => v,
             _ => gl_backup()?,
          }
