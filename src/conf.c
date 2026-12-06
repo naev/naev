@@ -106,6 +106,8 @@ static void print_usage( void )
    LOG( _( "   -S, --sound           forces sound" ) );
    LOG( _( "   -m f, --mvol f        sets the music volume to f" ) );
    LOG( _( "   -s f, --svol f        sets the sound volume to f" ) );
+   LOG( _(
+      "   --language LANG       use the language LANG, such as de or pt_BR" ) );
    LOG( _( "   -d, --datapath        adds a new datapath to be mounted (i.e., "
            "appends it to the search path for game assets)" ) );
    LOG( _( "   -X, --scale           defines the scale factor" ) );
@@ -605,6 +607,7 @@ int conf_parseCLI( int argc, char **argv )
       { "help", no_argument, 0, 'h' },
       { "version", no_argument, 0, 'v' },
       { "exitmainmenu", no_argument, 0, '\e' },
+      { "language", required_argument, 0, 'L' },
       { NULL, 0, 0, 0 } };
    int option_index = 1;
    int c            = 0;
@@ -652,6 +655,10 @@ int conf_parseCLI( int argc, char **argv )
          break;
       case 's':
          conf.sound = atof( optarg );
+         break;
+      case 'L':
+         free( conf.language );
+         conf.language = strdup( optarg );
          break;
       case 'N':
          free( conf.ndata );
