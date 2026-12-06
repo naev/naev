@@ -234,9 +234,17 @@ local out = ""
 end
 
 --[[--
-Parse document
+Gives a page as Markdown, with its lines translated and its Lua run, as the naevpedia shows it.
+
+It is the naevpedia's own Markdown, which can hold widget tags, colour codes and links to other pages.
+An inline expression that fails leaves its error in the text, in red, as it does in game.
+
+   @tparam string filename The page, such as "lore/history".
+   @treturn boolean Whether the page loaded and its Lua ran.
+   @treturn string The Markdown, or the error in red.
+   @treturn table The page's metadata, which also holds the environment its Lua ran in.
 --]]
-local function loaddoc( filename )
+function naevpedia.markdown( filename )
    local meta = {}
 
    -- Load the file
@@ -304,9 +312,17 @@ local function loaddoc( filename )
 
    -- Process inline Lua
    local str, tbl = lua_escape( dat )
-   dat = lua_unescape( str, tbl, meta._G )
+   return success, lua_unescape( str, tbl, meta._G ), meta
+end
 
-   -- Finally parse the remaining text as markdown
+--[[--
+Parse document
+--]]
+local function loaddoc( filename )
+   local success, dat, meta = naevpedia.markdown( filename )
+   if not success then
+      return success, dat, meta
+   end
    return success, cmark.parse_string( dat, cmark.OPT_DEFAULT ), meta
 end
 
@@ -320,6 +336,27 @@ local function test_cond( meta )
       return false
    end
    return retval
+end
+
+--[[--
+Lists every page, sorted by name.
+
+   @treturn table The pages, each with its `name` (such as "lore/history"), `title`, `category`, `parent` (nil at the top), `priority`, and whether its condition shows it right now (`visible`).
+--]]
+function naevpedia.entries()
+   local list = {}
+   for name, meta in pairs( nc._naevpedia ) do
+      table.insert( list, {
+         name     = name,
+         title    = meta.title or meta.name,
+         category = meta.category,
+         parent   = meta.parent,
+         priority = meta.priority or 5,
+         visible  = test_cond( meta ) and true or false,
+      } )
+   end
+   table.sort( list, function( a, b ) return a.name < b.name end )
+   return list
 end
 
 
