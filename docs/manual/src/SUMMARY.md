@@ -12,6 +12,7 @@
    - [Engine Constants](./plugins/constants.md)
    - [Tips and Tricks](./plugins/tips.md)
    - [Extending Naev](./plugins/extending_naev.md)
+- [Running Scripts](./scripts.md)
 - [Missions and Events](./misn/overview.md)
    - [Getting Started](./misn/starting.md)
    - [Basics](./misn/basics/overview.md)
