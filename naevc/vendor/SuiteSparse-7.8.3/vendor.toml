@@ -31,3 +31,12 @@ include = [
 # Leaves out the CHOLMOD modules that need METIS, CAMD and BLAS, and the timer
 # that needs OpenMP or clock_gettime.
 defines = ["NCAMD", "NPARTITION", "NSUPERNODAL", "NTIMER"]
+
+# Distributions ship CXSparse, whose cs.h maps CSparse's names onto its own.
+[[system.pkg-config]]
+name = "CHOLMOD"
+min = "5.0"
+
+[[system.pkg-config]]
+name = "CXSparse"
+min = "4.0"

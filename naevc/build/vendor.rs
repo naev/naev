@@ -44,12 +44,10 @@ impl Mode {
 #[derive(serde::Deserialize)]
 #[serde(untagged)]
 enum System {
-   /// Found through pkg-config, from version min, and below `below` where a newer one breaks.
+   /// Packages pkg-config has to find, all of them.
    PkgConfig {
       #[serde(rename = "pkg-config")]
-      name: String,
-      min: String,
-      below: Option<String>,
+      packages: Vec<Package>,
    },
    /// For a library with no pkg-config file: its header, the preprocessor check its version
    /// macros have to pass, and the library to link.
@@ -60,17 +58,40 @@ enum System {
    },
 }
 
+/// A pkg-config package from version min, and below `below` where a newer one breaks.
+#[derive(serde::Deserialize)]
+struct Package {
+   name: String,
+   min: String,
+   below: Option<String>,
+}
+
+impl Package {
+   fn probe(&self, cargo_metadata: bool) -> Option<pkg_config::Library> {
+      let mut config = pkg_config::Config::new();
+      match &self.below {
+         Some(below) => config.range_version(self.min.as_str()..below.as_str()),
+         None => config.atleast_version(&self.min),
+      };
+      config.cargo_metadata(cargo_metadata).probe(&self.name).ok()
+   }
+}
+
 impl System {
    /// The include dirs the system copy needs, or None without a suitable one.
    fn probe(&self, library: &str) -> Option<Vec<PathBuf>> {
       match self {
-         System::PkgConfig { name, min, below } => {
-            let mut config = pkg_config::Config::new();
-            match below {
-               Some(below) => config.range_version(min.as_str()..below.as_str()),
-               None => config.atleast_version(min),
-            };
-            config.probe(name).ok().map(|lib| lib.include_paths)
+         // Quietly first, so a partial match links nothing.
+         System::PkgConfig { packages } => {
+            if !packages
+               .iter()
+               .all(|package| package.probe(false).is_some())
+            {
+               return None;
+            }
+            let found: Option<Vec<_>> =
+               packages.iter().map(|package| package.probe(true)).collect();
+            found.map(|libs| libs.into_iter().flat_map(|lib| lib.include_paths).collect())
          }
          System::Header {
             header,

@@ -28,6 +28,6 @@ defines = [
 [build.link]
 windows = ["winmm", "ws2_32"]
 
-[system]
-pkg-config = "libenet"
+[[system.pkg-config]]
+name = "libenet"
 min = "1.3"

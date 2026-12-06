@@ -19,6 +19,6 @@ export = ["include"]
 # Upstream's CMake build uses C99.
 std = "c99"
 
-[system]
-pkg-config = "libcmark"
+[[system.pkg-config]]
+name = "libcmark"
 min = "0.31"
