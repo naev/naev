@@ -532,6 +532,13 @@ fn naevmain(mode: &Mode, args: &[String]) -> Result<()> {
    }
 
    if let Mode::Script { path, code, args } = mode {
+      // Set up as the main menu does, without a save's changes.
+      unsafe {
+         if naevc::safelanes_calculated() == 0 {
+            naevc::safelanes_recalculate();
+         }
+         naevc::space_init(naevc::start_system(), 0);
+      }
       // The error goes to the log as a warning, which also keeps the log file.
       let ran = run_script(path, code, args).inspect_err(|e| warn_err!(e));
       unsafe {
