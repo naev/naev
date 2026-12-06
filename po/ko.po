@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ofenthource\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-11-21 20:42+0900\n"
+"POT-Creation-Date: 2026-12-02 21:08+0900\n"
 "PO-Revision-Date: 2026-06-07 05:50+0000\n"
 "Last-Translator: daemul72 <daemul72@noreply.codeberg.org>\n"
 "Language-Team: Korean <https://translate.codeberg.org/projects/naev/naev/ko/"
@@ -214,6 +214,15 @@ msgstr "화물 댐퍼"
 #. All intrinsics
 msgid "Cargo Sacs"
 msgstr "화물 주머니"
+
+#. Carrier tree
+#. For carriers (please contain your surprise). More specifically, Soromid ships that have fighter bays.
+#. Requires carrier slot for tiers 3+.
+msgid "Carrier Pheromones I"
+msgstr ""
+
+msgid "Carrier Pheromones II"
+msgstr ""
 
 msgid "Catalytic Energy Drill"
 msgstr "촉매 에너지 드릴"
@@ -431,8 +440,14 @@ msgstr "건틀릿 슈프림"
 msgid "Gauss Gun"
 msgstr "가우스 건"
 
+msgid "Gestational Hypermetabolism"
+msgstr ""
+
 msgid "Goatee Marker"
 msgstr "염소수염 마커"
+
+msgid "Godmother Optimization"
+msgstr ""
 
 msgid "Gorgon Lancelot Bay"
 msgstr ""
@@ -833,6 +848,12 @@ msgstr "자연 치유 I"
 
 msgid "Natural Healing II"
 msgstr "자연 치유 II"
+
+msgid "Naviumnal Brigand Bay"
+msgstr ""
+
+msgid "Naviumnal Reaver Bay"
+msgstr ""
 
 msgid "Nebula Resistant Coating"
 msgstr "성운 저항 코팅"
@@ -1610,6 +1631,9 @@ msgstr "고다드"
 
 msgid "Goddard Merchantman"
 msgstr "고다드 상선"
+
+msgid "Godmother"
+msgstr ""
 
 msgid "Hawking"
 msgstr "호킹"
@@ -12240,18 +12264,9 @@ msgstr ""
 "생체함의 아드레날린샘 기관은 원시 에너지에서 막대한 양의 아드레날린을 생성할 "
 "수 있어, 함선의 기동성을 일시적으로 강화합니다."
 
-#. Carrier tree
-#. For carriers (please contain your surprise). More specifically, Soromid ships that have fighter bays.
-#. Requires carrier slot for tiers 3+.
-msgid "Carrier Pheromones I"
-msgstr ""
-
 msgid ""
 "A heady mix of nanobots and chemicals that increases the capabilities of "
 "fightercraft."
-msgstr ""
-
-msgid "Carrier Pheromones II"
 msgstr ""
 
 msgid ""
@@ -12305,17 +12320,11 @@ msgstr ""
 "마지막으로 장갑 피해를 받은 뒤 7초 동안 활성화되며, 30초 재사용 대기시간으로 "
 "수동 전환할 수도 있습니다."
 
-msgid "Gestational Hypermetabolism"
-msgstr ""
-
 msgid ""
 "A careful adjustment of the ship's metabolism, driving it to replace lost "
 "fighters much faster. Fighters produced at this higher speed of existence "
 "experience some trickle-down effects, significantly enhancing their movement "
 "speed."
-msgstr ""
-
-msgid "Naviumnal Brigand Bay"
 msgstr ""
 
 msgid "N. Brigand Bay"
@@ -12328,9 +12337,6 @@ msgid ""
 "A severe distension of the ship's regular fighter bays. While it only "
 "carries two Soromid Brigands, it has no adverse effects on the ship's "
 "fighter capacity, giving an extra edge to any interceptor wing."
-msgstr ""
-
-msgid "Naviumnal Reaver Bay"
 msgstr ""
 
 msgid "N. Reaver Bay"
@@ -13450,9 +13456,6 @@ msgstr ""
 "는 데 초점을 둡니다. 함선별로 이루어져야 하는 포괄적이고 심층적인 최적화이"
 "며, 전문 기술자들이 모든 것을 최대 효율에 맞춰 조정합니다. 서비스 특성상 각 "
 "함선에는 하나만 적용할 수 있습니다."
-
-msgid "Godmother Optimization"
-msgstr ""
 
 msgid ""
 "This fighter has been retooled by a Godmother ship, greatly increasing its "
@@ -17113,9 +17116,6 @@ msgstr ""
 "기에 이르렀다. 화물 운송에 이런 함선을 고르는 선장이 많지는 않지만, 상당한 수"
 "의 중고 고다드가 'Merchantman' 변형으로 재구성되어 재판매될 정도로는 흔합니"
 "다."
-
-msgid "Godmother"
-msgstr ""
 
 msgid ""
 "While carriers have never been popular in the Dvaered fleet, that hasn't "
@@ -62084,19 +62084,6 @@ msgctxt "save_updater"
 msgid "You captured this ship in the"
 msgstr ""
 
-#. Runs on saves older than 0.13.0
-#. TODO stuff we want to add before the release
-#. 1. Ships autodisabling at low health
-#. 2. More talk on slots
-#. 3. No heat
-#. 4. Detection changes?
-#. Newly added diff
-#. Lost was set as static before 0.13.0-alpha.9
-#. Mark data matrices known if the player has any
-#. Updates if ships have multiple gauntlet intrinsics set
-#. Cost
-#. Updates if ships had core outfits replaced
-#. Add outfit
 #. Do update tutorial, have to handle older versions here
 msgid "Suddenly, a hologram materializes in front of you."
 msgstr "갑자기 홀로그램이 당신 앞에 모습을 드러냅니다."
@@ -62409,6 +62396,35 @@ msgstr ""
 "들자면 자동항법 개선, 음악 재시작 감소, 다중 백업, 로그형 레이더, 진정한 등"
 "각 카메라 등이 있습니다... 업데이트를 즐겨 주시길 바랍니다!\""
 
+#. 0.14.0 changes
+msgid ""
+"\"Absorption mechanics have been significantly reworked and are no longer "
+"percent values, making it much harder for ships to nullify all incoming "
+"damage. This has lead to significant tweaks so that penetration plays a more "
+"important role.\""
+msgstr ""
+
+msgid ""
+"\"Faction reputation has been improved so that independent systems remember "
+"local standings, and most factions don't start attacking right away when you "
+"reach negative values. Furthermore, reputation increases logarithmically, so "
+"it takes slightly more effort to gain reputation the more you have.\""
+msgstr ""
+
+msgid ""
+"\"How ships are captured has been changed to no longer require free flee "
+"points, however, you will have to tow the ship back for repairs. Repairs "
+"also no longer have to be done immediately on landing, and you can capture "
+"more than one ship at once, as long as you can survive towing them.\""
+msgstr ""
+
+msgid ""
+"\"Other changes include ships now only start decreasing stress {stress} "
+"seconds of not receiving disable damage, accessibility option to disable "
+"screen shaking, balancing tweaks, weapon knock back and recoil rework, lots "
+"of new content, and much more!\""
+msgstr ""
+
 msgid ""
 "\"With that said, would you like me to provide small, in-game advice as you "
 "do things throughout the game? Some might refer to things you are already "
@@ -62448,6 +62464,20 @@ msgstr ""
 "{infokey}로 열 수 있는 #o정보#0 창의 '#o함선 AI#0' 버튼을 클릭하여 저에게 직"
 "접 문의할 수 있다는 것을 기억하세요. 자, 모험하러 갑시다!\""
 
+#. Runs on saves older than 0.13.0
+#. TODO stuff we want to add before the release
+#. 1. Ships autodisabling at low health
+#. 2. More talk on slots
+#. 3. No heat
+#. 4. Detection changes?
+#. Newly added diff
+#. Lost was set as static before 0.13.0-alpha.9
+#. Mark data matrices known if the player has any
+#. Updates if ships have multiple gauntlet intrinsics set
+#. Cost
+#. Updates if ships had core outfits replaced
+#. Add outfit
+#. Pass as table
 #. Runs on saves older than 0.12.0
 #. Have to apply diff to lower pirates if necessary
 #. Player may have not met the proteron but have positive standing due to bugs in how the reputation worked
@@ -63309,7 +63339,7 @@ msgstr "현상금 사냥꾼"
 #. Must be ally to spawn from restricted spobs
 #. Only criminals take off from criminal places
 #. Avoid enemies nearby if spawnining guerrilla style
-#. Of course can't be exit only
+#. Can't use exit only from the other side
 #. Only guerrilla use hidden jumps
 #. Must have presence on the other side
 #. Only come in from "safe" places
@@ -71570,6 +71600,13 @@ msgstr "크림슨 건틀릿 터미널"
 
 #. Land is unified for all types of combat
 #. TODO only give emblems from bosses or special clears?
+#. Register button
+msgid "Abandon Gauntlet"
+msgstr ""
+
+msgid "Are you sure you want to abandon the Crimson Gauntlet?"
+msgstr ""
+
 #. See if we start the event
 #. Accept mission
 #. We try to claim if possible, but it's not a failure if we can't
@@ -71593,6 +71630,7 @@ msgstr "다른 상대들을 모두 쓰러뜨려라!"
 
 #. take off and enter the ring!
 #. Wave meta-information
+#. Abort is only triggered from the info menu atm
 #. Cancel abort and close window
 #. Clears pilots include the player's escorts
 #.
@@ -80435,13 +80473,10 @@ msgstr ""
 
 msgid ""
 "\"While we were trying to take hold of the hangar, Zuri grabbed a bunch of "
-"weapons and charged basically charged through the ship. When we found her in "
-"the bridge, she had somehow managed to single-handedly cross the entire ship "
-"and capture it by herself!\""
+"weapons and basically charged through the ship. When we found her in the "
+"bridge, she had somehow managed to single-handedly cross the entire ship and "
+"capture it by herself!\""
 msgstr ""
-"\"우리가 격납고를 장악하려고 애쓰는 동안, 주리는 무기를 잔뜩 집어 들고 함선 "
-"전체를, 말 그대로 돌파해 버렸어. 우리가 함교에서 그녀를 발견했을 때는, 어떻"
-"게 했는지 혼자서 함선 전체를 가로질러 점령해 버린 뒤였지!\""
 
 msgid ""
 "\"Of course, she had nearly blown herself into two, and was riddled with "
@@ -100252,12 +100287,21 @@ msgstr "보상: "
 msgid "Endless Riches!"
 msgstr "끝없는 부!"
 
+msgid "Abandon Race"
+msgstr ""
+
+msgid "Are you sure you wish to abandon the race?"
+msgstr ""
+
 #. Be kind and round down
 #. Nobody likes to lose by a little bit, so if the player fails by MARGIN,
 #. we actually just pretend they did it OK
 #. Update best time if applicable
 msgid " This is your new best time!"
 msgstr " 이것은 당신의 새로운 최고 기록입니다!"
+
+msgid "You abandoned the race!"
+msgstr ""
 
 msgid ""
 "You finished the race in {elapsed} and beat the goal time of {goal} "
@@ -120346,7 +120390,6 @@ msgstr ""
 #.
 #. <?xml version='1.0' encoding='utf8'?>
 #. <mission name="Mineral Request">
-#. <unique/>
 #. <priority>4</priority>
 #. <chance>350</chance>
 #. <location>Computer</location>
@@ -134671,6 +134714,12 @@ msgstr "이단자"
 #. Don't remove or it'll mess cargo
 #. Stop and play different music
 #. TODO sound
+msgid "Abandon Trial"
+msgstr ""
+
+msgid "Are you sure you wish to abandon the trial?"
+msgstr ""
+
 #. Restore the escorts
 #. Don't remove or it'll mess cargo
 #. Played backwards from entering
@@ -135216,7 +135265,6 @@ msgstr "'{pilot}'에 코어 '{outfit}'을(를) 장착할 수 없습니다!"
 #. Check to see if it is in the similar list
 #. Each slot adds a number of variables equivalent to the number of
 #. potential outfits, but only one constraint
-#. Sort by type to apply limits
 #. Nothing to optimize
 #. We have to add additional constraints (spaceworthy, limits)
 #. Check CPU, energy regen, mass, negative energy regen
@@ -136479,7 +136527,7 @@ msgstr "formation.keys의 크기가 formation.names의 크기와 일치하지 �
 #. @tparam Pilot p Pilot to compute travel time for.
 #. @tparam System src_sys System to calculate distance from. If nil, current system.
 #. @tparam System dst_sys or nil Target system to calculate distance to. If omitted, use src_sys.
-#. @tparam Vec2|Spob _src_pos Position to calculate distance from. If the argument is a spob, taking off time is accounted for. If nil, current pilot position.
+#. @tparam Vec2|Spob src_pos Position to calculate distance from. If the argument is a spob, taking off time is accounted for. If nil, current pilot position.
 #. @tparam Vec2|Spob|nil dst_pos Target position to calculate distance to. If target is nil, just aim system entry point. If target is a spob, braking time is accounted for.
 #. @treturn Time The in-game time needed for this travel.
 #. --
@@ -140213,7 +140261,7 @@ msgstr "회상"
 #. Image Generators
 #. --
 #. Gets a random portrait fitting for a specific faction.
-#. @tparam fct Faction fct Faction to get images for.
+#. @tparam Faction fct Faction to get images for.
 #. @treturn string Path of the VN image.
 #. @treturn string Path of the portrait image.
 #. --
@@ -141283,6 +141331,7 @@ msgstr "\"허가 거부. 루아단 우주는 당신에게 출입 금지입니다
 #.
 #. Handes how to parse and display time.
 #. --
+#. to_string zero-pads these fields to 4 digits, and only 4 digits read back as the same value.
 #, lua-format
 msgid "%d stu"
 msgstr "%d stu"
@@ -143038,11 +143087,11 @@ msgstr "#gLua 콘솔에 오신 것을 환영합니다!"
 msgid "Lua Console"
 msgstr "Lua 콘솔"
 
-msgid "{:04} s"
-msgstr "{:04} s"
+msgid "{} stu"
+msgstr ""
 
-msgid "{p}.{s:04} p"
-msgstr "{p}.{s:04} p"
+msgid "{p}.{s:04} stp"
+msgstr ""
 
 msgid "UST {c}:{p:04}.{s:04}"
 msgstr "UST {c}:{p:04}.{s:04}"
@@ -146740,6 +146789,10 @@ msgid "Mission '%s' missing/invalid '%s' element"
 msgstr "임무 '%s'에 '%s' 요소가 없거나 잘못되었습니다"
 
 #, c-format
+msgid "Duplicate mission '%s'!"
+msgstr ""
+
+#, c-format
 msgid "Loaded %d Mission in %.3f s"
 msgid_plural "Loaded %d Missions in %.3f s"
 msgstr[0] "%d개 임무를 %.3f초 만에 불러왔습니다"
@@ -147214,6 +147267,9 @@ msgstr "임무에 ID '%d'의 표식이 없습니다"
 msgid "Mission already accepted!"
 msgstr "이미 수락한 임무!"
 
+msgid "Cargo quantity must be positive."
+msgstr ""
+
 msgid "Can't create an OSD on an unaccepted mission!"
 msgstr "수락하지 않은 임무에는 OSD를 생성할 수 없습니다!"
 
@@ -147461,6 +147517,10 @@ msgstr "성계 '%s'가 존재하지 않습니다."
 #, c-format
 msgid "Failed to unregister info button with id '%d'!"
 msgstr "ID '%d'의 정보 버튼 등록 해제에 실패했습니다!"
+
+#, c-format
+msgid "Failed to unregister menu button with id '%d'!"
+msgstr ""
 
 msgid "Unable to save when not landed and land spob is not specified!"
 msgstr "착륙하지 않았고 착륙 거점이 지정되지 않았을 때는 저장할 수 없습니다!"
@@ -149346,8 +149406,8 @@ msgid "Refreshing remote repositories"
 msgstr "원격 저장소 새로고침 중"
 
 msgctxt "plugins"
-msgid "Refreshing local and remote repositories"
-msgstr "로컬 및 원격 저장소 새로 고침 중"
+msgid "Refreshing local repositories"
+msgstr ""
 
 msgctxt "plugins"
 msgid "Refreshing"
@@ -151090,6 +151150,26 @@ msgstr " 피질 "
 
 msgid " Cerebrum "
 msgstr " 대뇌 "
+
+#~ msgid ""
+#~ "\"While we were trying to take hold of the hangar, Zuri grabbed a bunch "
+#~ "of weapons and charged basically charged through the ship. When we found "
+#~ "her in the bridge, she had somehow managed to single-handedly cross the "
+#~ "entire ship and capture it by herself!\""
+#~ msgstr ""
+#~ "\"우리가 격납고를 장악하려고 애쓰는 동안, 주리는 무기를 잔뜩 집어 들고 함"
+#~ "선 전체를, 말 그대로 돌파해 버렸어. 우리가 함교에서 그녀를 발견했을 때는, "
+#~ "어떻게 했는지 혼자서 함선 전체를 가로질러 점령해 버린 뒤였지!\""
+
+#~ msgid "{:04} s"
+#~ msgstr "{:04} s"
+
+#~ msgid "{p}.{s:04} p"
+#~ msgstr "{p}.{s:04} p"
+
+#~ msgctxt "plugins"
+#~ msgid "Refreshing local and remote repositories"
+#~ msgstr "로컬 및 원격 저장소 새로 고침 중"
 
 #~ msgid "You are needed for a special job"
 #~ msgstr "특별한 일에 당신이 필요합니다"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.10.0-alpha.1\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-11-21 20:42+0900\n"
+"POT-Creation-Date: 2026-12-02 21:08+0900\n"
 "PO-Revision-Date: 2026-10-08 18:27+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/naev/naev/es/"
@@ -214,6 +214,15 @@ msgstr "Amortiguador de carga"
 #. All intrinsics
 msgid "Cargo Sacs"
 msgstr "Sacos de Carga"
+
+#. Carrier tree
+#. For carriers (please contain your surprise). More specifically, Soromid ships that have fighter bays.
+#. Requires carrier slot for tiers 3+.
+msgid "Carrier Pheromones I"
+msgstr ""
+
+msgid "Carrier Pheromones II"
+msgstr ""
 
 msgid "Catalytic Energy Drill"
 msgstr "Taladro de Energía Catalítica"
@@ -436,8 +445,14 @@ msgstr "Guantelete Supremo"
 msgid "Gauss Gun"
 msgstr "Cañon Gauss"
 
+msgid "Gestational Hypermetabolism"
+msgstr ""
+
 msgid "Goatee Marker"
 msgstr "Rotulador de Perillas"
+
+msgid "Godmother Optimization"
+msgstr ""
 
 msgid "Gorgon Lancelot Bay"
 msgstr ""
@@ -838,6 +853,12 @@ msgstr "Curación Natural I"
 
 msgid "Natural Healing II"
 msgstr "Curación Natural II"
+
+msgid "Naviumnal Brigand Bay"
+msgstr ""
+
+msgid "Naviumnal Reaver Bay"
+msgstr ""
 
 msgid "Nebula Resistant Coating"
 msgstr "Recubrimiento Resistente a Nebulosa"
@@ -1608,6 +1629,9 @@ msgstr "Diosa"
 
 msgid "Goddard Merchantman"
 msgstr "Mercante Goddard"
+
+msgid "Godmother"
+msgstr ""
 
 msgid "Hawking"
 msgstr "Halcones"
@@ -11634,18 +11658,9 @@ msgstr ""
 "inmensas cantidades de adrenalina a partir de energía sin procesar, lo que "
 "permite que la nave tenga temporalmente un movimiento aumentado."
 
-#. Carrier tree
-#. For carriers (please contain your surprise). More specifically, Soromid ships that have fighter bays.
-#. Requires carrier slot for tiers 3+.
-msgid "Carrier Pheromones I"
-msgstr ""
-
 msgid ""
 "A heady mix of nanobots and chemicals that increases the capabilities of "
 "fightercraft."
-msgstr ""
-
-msgid "Carrier Pheromones II"
 msgstr ""
 
 msgid ""
@@ -11706,17 +11721,11 @@ msgstr ""
 "Activo durante 7 segundos desde la última vez que se dañó el blindaje, o "
 "puede activarse manualmente con un enfriamiento de 30 segundos."
 
-msgid "Gestational Hypermetabolism"
-msgstr ""
-
 msgid ""
 "A careful adjustment of the ship's metabolism, driving it to replace lost "
 "fighters much faster. Fighters produced at this higher speed of existence "
 "experience some trickle-down effects, significantly enhancing their movement "
 "speed."
-msgstr ""
-
-msgid "Naviumnal Brigand Bay"
 msgstr ""
 
 msgid "N. Brigand Bay"
@@ -11729,9 +11738,6 @@ msgid ""
 "A severe distension of the ship's regular fighter bays. While it only "
 "carries two Soromid Brigands, it has no adverse effects on the ship's "
 "fighter capacity, giving an extra edge to any interceptor wing."
-msgstr ""
-
-msgid "Naviumnal Reaver Bay"
 msgstr ""
 
 msgid "N. Reaver Bay"
@@ -12846,9 +12852,6 @@ msgstr ""
 "optimización exhaustiva y en profundidad que debe realizarse por buque, con "
 "técnicos especializados que afinan todo para obtener la máxima eficacia. "
 "Debido a la naturaleza del servicio, sólo puede aplicarse uno por buque."
-
-msgid "Godmother Optimization"
-msgstr ""
 
 msgid ""
 "This fighter has been retooled by a Godmother ship, greatly increasing its "
@@ -16699,9 +16702,6 @@ msgid ""
 "standardization of the reconfiguration. Although not many captains choose a "
 "ship like this for freight, they are common enough that a large amount of "
 "second hand Goddards are reconfigured and re-sold as 'Merchantman' variants."
-msgstr ""
-
-msgid "Godmother"
 msgstr ""
 
 msgid ""
@@ -63839,19 +63839,6 @@ msgctxt "save_updater"
 msgid "You captured this ship in the"
 msgstr ""
 
-#. Runs on saves older than 0.13.0
-#. TODO stuff we want to add before the release
-#. 1. Ships autodisabling at low health
-#. 2. More talk on slots
-#. 3. No heat
-#. 4. Detection changes?
-#. Newly added diff
-#. Lost was set as static before 0.13.0-alpha.9
-#. Mark data matrices known if the player has any
-#. Updates if ships have multiple gauntlet intrinsics set
-#. Cost
-#. Updates if ships had core outfits replaced
-#. Add outfit
 #. Do update tutorial, have to handle older versions here
 msgid "Suddenly, a hologram materializes in front of you."
 msgstr "De repente, un holograma se materializa frente a ti."
@@ -64144,6 +64131,35 @@ msgid ""
 "camera, ... I hope you enjoy the update!\""
 msgstr ""
 
+#. 0.14.0 changes
+msgid ""
+"\"Absorption mechanics have been significantly reworked and are no longer "
+"percent values, making it much harder for ships to nullify all incoming "
+"damage. This has lead to significant tweaks so that penetration plays a more "
+"important role.\""
+msgstr ""
+
+msgid ""
+"\"Faction reputation has been improved so that independent systems remember "
+"local standings, and most factions don't start attacking right away when you "
+"reach negative values. Furthermore, reputation increases logarithmically, so "
+"it takes slightly more effort to gain reputation the more you have.\""
+msgstr ""
+
+msgid ""
+"\"How ships are captured has been changed to no longer require free flee "
+"points, however, you will have to tow the ship back for repairs. Repairs "
+"also no longer have to be done immediately on landing, and you can capture "
+"more than one ship at once, as long as you can survive towing them.\""
+msgstr ""
+
+msgid ""
+"\"Other changes include ships now only start decreasing stress {stress} "
+"seconds of not receiving disable damage, accessibility option to disable "
+"screen shaking, balancing tweaks, weapon knock back and recoil rework, lots "
+"of new content, and much more!\""
+msgstr ""
+
 msgid ""
 "\"With that said, would you like me to provide small, in-game advice as you "
 "do things throughout the game? Some might refer to things you are already "
@@ -64189,6 +64205,20 @@ msgstr ""
 "haciendo clic en el botón '#oNave IA#0' del menú #oInformación#0 que puedes "
 "abrir con {infokey}. Ahora, ¡vamos de aventuras!\""
 
+#. Runs on saves older than 0.13.0
+#. TODO stuff we want to add before the release
+#. 1. Ships autodisabling at low health
+#. 2. More talk on slots
+#. 3. No heat
+#. 4. Detection changes?
+#. Newly added diff
+#. Lost was set as static before 0.13.0-alpha.9
+#. Mark data matrices known if the player has any
+#. Updates if ships have multiple gauntlet intrinsics set
+#. Cost
+#. Updates if ships had core outfits replaced
+#. Add outfit
+#. Pass as table
 #. Runs on saves older than 0.12.0
 #. Have to apply diff to lower pirates if necessary
 #. Player may have not met the proteron but have positive standing due to bugs in how the reputation worked
@@ -64997,7 +65027,7 @@ msgstr "Cazador de Recompensas"
 #. Must be ally to spawn from restricted spobs
 #. Only criminals take off from criminal places
 #. Avoid enemies nearby if spawnining guerrilla style
-#. Of course can't be exit only
+#. Can't use exit only from the other side
 #. Only guerrilla use hidden jumps
 #. Must have presence on the other side
 #. Only come in from "safe" places
@@ -73516,6 +73546,13 @@ msgstr "Terminal del Guantelete Carmesí"
 
 #. Land is unified for all types of combat
 #. TODO only give emblems from bosses or special clears?
+#. Register button
+msgid "Abandon Gauntlet"
+msgstr ""
+
+msgid "Are you sure you want to abandon the Crimson Gauntlet?"
+msgstr ""
+
 #. See if we start the event
 #. Accept mission
 #. We try to claim if possible, but it's not a failure if we can't
@@ -73539,6 +73576,7 @@ msgstr "¡Derrota a todos los demás adversarios!"
 
 #. take off and enter the ring!
 #. Wave meta-information
+#. Abort is only triggered from the info menu atm
 #. Cancel abort and close window
 #. Clears pilots include the player's escorts
 #.
@@ -82724,14 +82762,10 @@ msgstr ""
 
 msgid ""
 "\"While we were trying to take hold of the hangar, Zuri grabbed a bunch of "
-"weapons and charged basically charged through the ship. When we found her in "
-"the bridge, she had somehow managed to single-handedly cross the entire ship "
-"and capture it by herself!\""
+"weapons and basically charged through the ship. When we found her in the "
+"bridge, she had somehow managed to single-handedly cross the entire ship and "
+"capture it by herself!\""
 msgstr ""
-"\"Mientras intentábamos apoderarnos del hangar, Zuri cogió un montón de "
-"armas y se lanzó básicamente a la carga por toda la nave. Cuando la "
-"encontramos en el puente, ¡de alguna manera se las había arreglado sola para "
-"cruzar toda la nave y capturarla ella sola!\""
 
 msgid ""
 "\"Of course, she had nearly blown herself into two, and was riddled with "
@@ -103432,6 +103466,12 @@ msgstr "Recompensa: "
 msgid "Endless Riches!"
 msgstr "¡Riquezas Sin Fin!"
 
+msgid "Abandon Race"
+msgstr ""
+
+msgid "Are you sure you wish to abandon the race?"
+msgstr ""
+
 #. Be kind and round down
 #. Nobody likes to lose by a little bit, so if the player fails by MARGIN,
 #. we actually just pretend they did it OK
@@ -103439,6 +103479,9 @@ msgstr "¡Riquezas Sin Fin!"
 #, fuzzy
 msgid " This is your new best time!"
 msgstr "¡Esta es la última oportunidad de rendirte!"
+
+msgid "You abandoned the race!"
+msgstr ""
 
 #, fuzzy
 msgid ""
@@ -123894,7 +123937,6 @@ msgstr ""
 #.
 #. <?xml version='1.0' encoding='utf8'?>
 #. <mission name="Mineral Request">
-#. <unique/>
 #. <priority>4</priority>
 #. <chance>350</chance>
 #. <location>Computer</location>
@@ -138902,6 +138944,12 @@ msgstr "Hereje"
 #. Don't remove or it'll mess cargo
 #. Stop and play different music
 #. TODO sound
+msgid "Abandon Trial"
+msgstr ""
+
+msgid "Are you sure you wish to abandon the trial?"
+msgstr ""
+
 #. Restore the escorts
 #. Don't remove or it'll mess cargo
 #. Played backwards from entering
@@ -139452,7 +139500,6 @@ msgstr "¡No se ha podido equipar el núcleo '%s' en '%s'!"
 #. Check to see if it is in the similar list
 #. Each slot adds a number of variables equivalent to the number of
 #. potential outfits, but only one constraint
-#. Sort by type to apply limits
 #. Nothing to optimize
 #. We have to add additional constraints (spaceworthy, limits)
 #. Check CPU, energy regen, mass, negative energy regen
@@ -140730,7 +140777,7 @@ msgstr "¡El tamaño de formation.keys no coincide con el de formation.names!"
 #. @tparam Pilot p Pilot to compute travel time for.
 #. @tparam System src_sys System to calculate distance from. If nil, current system.
 #. @tparam System dst_sys or nil Target system to calculate distance to. If omitted, use src_sys.
-#. @tparam Vec2|Spob _src_pos Position to calculate distance from. If the argument is a spob, taking off time is accounted for. If nil, current pilot position.
+#. @tparam Vec2|Spob src_pos Position to calculate distance from. If the argument is a spob, taking off time is accounted for. If nil, current pilot position.
 #. @tparam Vec2|Spob|nil dst_pos Target position to calculate distance to. If target is nil, just aim system entry point. If target is a spob, braking time is accounted for.
 #. @treturn Time The in-game time needed for this travel.
 #. --
@@ -144481,7 +144528,7 @@ msgstr "Destello"
 #. Image Generators
 #. --
 #. Gets a random portrait fitting for a specific faction.
-#. @tparam fct Faction fct Faction to get images for.
+#. @tparam Faction fct Faction to get images for.
 #. @treturn string Path of the VN image.
 #. @treturn string Path of the portrait image.
 #. --
@@ -145590,6 +145637,7 @@ msgstr "\"Permiso denegado. El espacio de Ruadan está prohibido para ti.\""
 #.
 #. Handes how to parse and display time.
 #. --
+#. to_string zero-pads these fields to 4 digits, and only 4 digits read back as the same value.
 #, lua-format
 msgid "%d stu"
 msgstr ""
@@ -147378,10 +147426,10 @@ msgstr "#g¡Bienvenido a la consola Lua!"
 msgid "Lua Console"
 msgstr "Consola Lua"
 
-msgid "{:04} s"
+msgid "{} stu"
 msgstr ""
 
-msgid "{p}.{s:04} p"
+msgid "{p}.{s:04} stp"
 msgstr ""
 
 msgid "UST {c}:{p:04}.{s:04}"
@@ -151145,6 +151193,10 @@ msgid "Mission '%s' missing/invalid '%s' element"
 msgstr "Misión '%s' falta/elemento '%s' inválido"
 
 #, c-format
+msgid "Duplicate mission '%s'!"
+msgstr ""
+
+#, c-format
 msgid "Loaded %d Mission in %.3f s"
 msgid_plural "Loaded %d Missions in %.3f s"
 msgstr[0] "Misión %d cargada en %.3f s"
@@ -151647,6 +151699,9 @@ msgstr "La misión no tiene un marcador con id '%d'"
 msgid "Mission already accepted!"
 msgstr "¡Misión ya aceptada!"
 
+msgid "Cargo quantity must be positive."
+msgstr ""
+
 msgid "Can't create an OSD on an unaccepted mission!"
 msgstr "¡No se puede crear un OSD en una misión no aceptada!"
 
@@ -151901,6 +151956,10 @@ msgstr "El sistema '%s' no existe."
 #, c-format
 msgid "Failed to unregister info button with id '%d'!"
 msgstr "¡Fallo al desregistrar el botón de información con el id '%d'!"
+
+#, c-format
+msgid "Failed to unregister menu button with id '%d'!"
+msgstr ""
 
 msgid "Unable to save when not landed and land spob is not specified!"
 msgstr ""
@@ -153847,7 +153906,7 @@ msgid "Refreshing remote repositories"
 msgstr ""
 
 msgctxt "plugins"
-msgid "Refreshing local and remote repositories"
+msgid "Refreshing local repositories"
 msgstr ""
 
 msgctxt "plugins"
@@ -155675,6 +155734,17 @@ msgstr "Cortex Laevis I"
 #, fuzzy
 msgid " Cerebrum "
 msgstr "Cerebro Laevum I"
+
+#~ msgid ""
+#~ "\"While we were trying to take hold of the hangar, Zuri grabbed a bunch "
+#~ "of weapons and charged basically charged through the ship. When we found "
+#~ "her in the bridge, she had somehow managed to single-handedly cross the "
+#~ "entire ship and capture it by herself!\""
+#~ msgstr ""
+#~ "\"Mientras intentábamos apoderarnos del hangar, Zuri cogió un montón de "
+#~ "armas y se lanzó básicamente a la carga por toda la nave. Cuando la "
+#~ "encontramos en el puente, ¡de alguna manera se las había arreglado sola "
+#~ "para cruzar toda la nave y capturarla ella sola!\""
 
 #~ msgid "You are needed for a special job"
 #~ msgstr "Se le necesita para un trabajo especial"
