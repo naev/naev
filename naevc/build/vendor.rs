@@ -2,7 +2,6 @@ use std::{
    collections::{HashMap, HashSet},
    env, fs,
    path::{Path, PathBuf},
-   process::Command,
 };
 
 #[derive(serde::Deserialize)]
@@ -82,34 +81,12 @@ impl System {
    }
 }
 
-/// Compiles and links a program against the header and library, so a missing, unlinkable or
-/// out-of-range copy fails it.
+/// Whether the header passes `check` and the library links.
 fn header_probe(library: &str, header: &str, check: &str, link: &str) -> bool {
-   let out_dir = PathBuf::from(env::var("OUT_DIR").expect("cargo sets OUT_DIR"));
-   let probe_dir = out_dir.join("vendor-probe");
-   let src = probe_dir.join(format!("{library}.c"));
    let program = format!(
       "#include <{header}>\n#if !({check})\n#error out of range\n#endif\nint main(void) {{ return 0; }}\n"
    );
-   if fs::create_dir_all(&probe_dir).is_err() || fs::write(&src, program).is_err() {
-      return false;
-   }
-   let Ok(compiler) = cc::Build::new()
-      .warnings(false)
-      .cargo_metadata(false)
-      .cargo_warnings(false)
-      .try_get_compiler()
-   else {
-      return false;
-   };
-   Command::new(compiler.path())
-      .args(compiler.args())
-      .arg(&src)
-      .arg(format!("-l{link}"))
-      .arg("-o")
-      .arg(probe_dir.join(library))
-      .output()
-      .is_ok_and(|out| out.status.success())
+   crate::deps::links(library, &program, link)
 }
 
 // The [build] table of a library's vendor.toml. [upstream] only records provenance.

@@ -104,37 +104,58 @@ fn optional(name: &str) -> Option<Vec<PathBuf>> {
       .map(|lib| lib.include_paths)
 }
 
-/// Drives the compiler by hand, since `cc::Build` has no link step.
 fn has_library(name: &str) -> bool {
+   links(name, "int main(void) { return 0; }\n", name)
+}
+
+/// Links `program` against `library` with LDFLAGS, whose -L dirs then go to the final link.
+pub fn links(name: &str, program: &str, library: &str) -> bool {
+   println!("cargo:rerun-if-env-changed=LDFLAGS");
+   let ldflags = std::env::var("LDFLAGS").unwrap_or_default();
    let out_dir = PathBuf::from(std::env::var("OUT_DIR").expect("cargo sets OUT_DIR"));
    let probe_dir = out_dir.join("libprobe");
-   let _ = std::fs::create_dir_all(&probe_dir);
-   let src = probe_dir.join(format!("probe_{name}.c"));
-   if std::fs::write(&src, "int main(void) { return 0; }\n").is_err() {
+   let src = probe_dir.join(format!("{name}.c"));
+   if std::fs::create_dir_all(&probe_dir).is_err() || std::fs::write(&src, program).is_err() {
       return false;
    }
-
-   let mut cc = cc::Build::new();
-   cc.file(&src)
-      .out_dir(&probe_dir)
+   let Ok(compiler) = cc::Build::new()
       .warnings(false)
       .cargo_metadata(false)
       .cargo_warnings(false)
-      .cargo_output(false);
-   let Ok(compiler) = cc.try_get_compiler() else {
+      .cargo_output(false)
+      .try_get_compiler()
+   else {
       return false;
    };
-
-   let exe = probe_dir.join(format!("probe_{name}"));
-   std::process::Command::new(compiler.path())
+   let linked = std::process::Command::new(compiler.path())
       .args(compiler.args())
       .arg(&src)
-      .arg(format!("-l{name}"))
+      .args(ldflags.split_whitespace())
+      .arg(format!("-l{library}"))
       .arg("-o")
-      .arg(&exe)
+      .arg(probe_dir.join(name))
       .output()
-      .map(|out| out.status.success())
-      .unwrap_or(false)
+      .is_ok_and(|out| out.status.success());
+   if linked {
+      for dir in library_dirs(&ldflags) {
+         println!("cargo:rustc-link-search=native={dir}");
+      }
+   }
+   linked
+}
+
+/// The -L dirs in linker flags.
+fn library_dirs(flags: &str) -> Vec<&str> {
+   let mut words = flags.split_whitespace();
+   let mut dirs = Vec::new();
+   while let Some(word) = words.next() {
+      match word.strip_prefix("-L") {
+         Some("") => dirs.extend(words.next()),
+         Some(dir) => dirs.push(dir),
+         None => {}
+      }
+   }
+   dirs
 }
 
 fn missing(name: &str, what: &str) -> ! {
