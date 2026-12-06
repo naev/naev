@@ -44,12 +44,12 @@ impl Mode {
 #[derive(serde::Deserialize)]
 #[serde(untagged)]
 enum System {
-   /// Found through pkg-config, from version min up to but not including below.
+   /// Found through pkg-config, from version min, and below `below` where a newer one breaks.
    PkgConfig {
       #[serde(rename = "pkg-config")]
       name: String,
       min: String,
-      below: String,
+      below: Option<String>,
    },
    /// For a library with no pkg-config file: its header, the preprocessor check its version
    /// macros have to pass, and the library to link.
@@ -64,11 +64,14 @@ impl System {
    /// The include dirs the system copy needs, or None without a suitable one.
    fn probe(&self, library: &str) -> Option<Vec<PathBuf>> {
       match self {
-         System::PkgConfig { name, min, below } => pkg_config::Config::new()
-            .range_version(min.as_str()..below.as_str())
-            .probe(name)
-            .ok()
-            .map(|lib| lib.include_paths),
+         System::PkgConfig { name, min, below } => {
+            let mut config = pkg_config::Config::new();
+            match below {
+               Some(below) => config.range_version(min.as_str()..below.as_str()),
+               None => config.atleast_version(min),
+            };
+            config.probe(name).ok().map(|lib| lib.include_paths)
+         }
          System::Header {
             header,
             check,

@@ -22,4 +22,3 @@ std = "c99"
 [system]
 pkg-config = "libcmark"
 min = "0.31"
-below = "0.32"
