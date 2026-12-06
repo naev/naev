@@ -75,7 +75,7 @@ local function lua_unescape( str, tbl, env )
       local c, cerror = loadstring( v )
       if not c then
          warn( cerror )
-         sout = "#r" .. c .. "#0"
+         sout = "#r" .. cerror .. "#0"
       else
          setfenv( c, env ) -- Use the same environment used for the Lua
          local succ, result_or_err = pcall( c )
@@ -83,7 +83,8 @@ local function lua_unescape( str, tbl, env )
             sout = tostring(result_or_err)
          else
             warn( result_or_err )
-            sout = "#r" .. result_or_err .. "#0"
+            -- Errors raised in Rust are userdata, which only tostring turns into text.
+            sout = "#r" .. tostring(result_or_err) .. "#0"
          end
       end
 
@@ -227,7 +228,7 @@ local out = ""
          print(string.format("%03d: %s",k,v))
       end
       warn( result_or_err )
-      return "#r"..result_or_err.."#0"
+      return false, "#r"..tostring(result_or_err).."#0"
    end
    return success, result_or_err
 end
