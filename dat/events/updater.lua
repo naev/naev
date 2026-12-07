@@ -180,9 +180,9 @@ Many of the new features come with small tutorials in form of missions. I will n
       sai(_([["Absorption mechanics have been significantly reworked and are no longer percent values, making it much harder for ships to nullify all incoming damage. This has lead to significant tweaks so that penetration plays a more important role."]]))
       sai(_([["Faction reputation has been improved so that independent systems remember local standings, and most factions don't start attacking right away when you reach negative values. Furthermore, reputation increases logarithmically, so it takes slightly more effort to gain reputation the more you have."]]))
       if player.chapter() ~= "0" then
-         sai(_([["How ships are captured has been changed to no longer require free flee points, however, you will have to tow the ship back for repairs. Repairs also no longer have to be done immediately on landing, and you can capture more than one ship at once, as long as you can survive towing them."]]))
+         sai(_([["How ships are captured has been changed to no longer require free fleet points; however, you will have to tow the ship back for repairs. Repairs also no longer have to be done immediately on landing, and you can capture more than one ship at once, as long as you can survive towing them."]]))
       end
-      sai(fmt.f(_([["Other changes include ships now only start decreasing stress {stress} seconds of not receiving disable damage, accessibility option to disable screen shaking, balancing tweaks, weapon knock back and recoil rework, lots of new content, and much more!"]]), {
+      sai(fmt.f(_([["Other changes include ships now only start decreasing stress after {stress} seconds of not receiving disable damage, an accessibility option to disable screen shaking, balancing tweaks, a weapon knock back and recoil rework, lots of new content, and much more!"]]), {
          stress = CTS.PILOT_STRESS_RECOVERY_TIME,
       } ))
    end
