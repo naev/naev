@@ -431,6 +431,36 @@ impl UserData for Problem {
             (z, cols, rows).into_lua_multi(lua)
          },
       );
+      /*@
+       * @brief Writes an optimization problem to a file for debugging purposes.
+       *
+       *    @luatparam LinOpt lp Linear program to write.
+       *    @luatparam string fname Path to write the program to.
+       *    @luatparam[opt=false] boolean glpk_format Whether to write the program in
+       * GLPK format instead of MPS format.
+       * @luafunc write_problem
+       */
+      methods.add_method(
+         "write_problem",
+         |_, this, (path, format): (BorrowedStr, bool)| -> mlua::Result<bool> {
+            let write_dir = ndata::physfs::get_write_dir();
+            let path = format!("{}/{path}", write_dir.to_string_lossy());
+            let cpath = CString::new(path).unwrap();
+            let ret = if format {
+               unsafe { naevc::glp_write_prob(this.prob, 0, cpath.as_ptr()) }
+            } else {
+               unsafe {
+                  naevc::glp_write_mps(
+                     this.prob,
+                     naevc::GLP_MPS_FILE as i32,
+                     std::ptr::null(),
+                     cpath.as_ptr(),
+                  )
+               }
+            };
+            Ok(ret == 0)
+         },
+      );
    }
 }
 
