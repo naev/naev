@@ -490,7 +490,7 @@ What do you do?]])
 
    vn.label("outfitter_box")
    vn.na(_([[You almost feel as if the box is staring back at you as you look it down. Although it seems small and like you could pick it up, you feel like you have to stick your hand in it, although you cannot explain why.]]))
-   vn.na(_([[As your anxiety builds up, you grab tho box and slowly stick your arm into it. It feels, weirdly fuzzy, but at the same time as if some sort of pressure was clamping down on your hand.]]))
+   vn.na(_([[As your anxiety builds up, you grab the box and slowly stick your arm into it. It feels, weirdly fuzzy, but at the same time as if some sort of pressure was clamping down on your hand.]]))
    vn.na(_([[You get the impression that your arm is extending infinitely into the abyss when suddenly you feel something bump into your fingers. You quickly snatch it and pull it out of the box.]]))
    vn.na(_([[You gasp for breath as you realize you must have forgotten to breathe during the whole ordeal. Looking down at what you pulled out of the box, it looks like it is a cardkey to open some door.]]))
    vn.func( function () cardkey = true end )
