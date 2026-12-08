@@ -18,7 +18,7 @@ function cargo.add( p )
    local ncargo
    local r = rnd.rnd()
    local cf = p:cargoFree()
-   if r < 0.6 or cf<50 then
+   if r < 0.6 or cf < 50 then
       ncargo = 1
    elseif r < 0.85 or cf < 200 then
       ncargo = 2
