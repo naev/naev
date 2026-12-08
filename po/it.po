@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.10.0-alpha.1\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-12-02 21:08+0900\n"
+"POT-Creation-Date: 2026-12-08 20:01+0900\n"
 "PO-Revision-Date: 2023-04-10 00:50+0000\n"
 "Last-Translator: Davide Prina <Davide.Prina@tuta.io>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/naev/naev/it/>\n"
@@ -35777,6 +35777,8 @@ msgstr ""
 #. Armour rate at which the ship is disabled (was 0 before 0.13.0)
 #. Stray shots will hit neutral ships
 #. Ratio of normal accel to apply when reversing.
+#. Distance at which the pilot can gather things
+#. Relative ratio of speed necessary to be able to gather
 #. Camera angle, math.pi/2 would be overhead, math.pi/4 is isometric
 #. Amount of the full price you can get back when selling a ship
 #. Same but for outfits
@@ -53422,17 +53424,17 @@ msgid ""
 msgstr ""
 
 msgid ""
-"\"How ships are captured has been changed to no longer require free flee "
-"points, however, you will have to tow the ship back for repairs. Repairs "
+"\"How ships are captured has been changed to no longer require free fleet "
+"points; however, you will have to tow the ship back for repairs. Repairs "
 "also no longer have to be done immediately on landing, and you can capture "
 "more than one ship at once, as long as you can survive towing them.\""
 msgstr ""
 
 msgid ""
-"\"Other changes include ships now only start decreasing stress {stress} "
-"seconds of not receiving disable damage, accessibility option to disable "
-"screen shaking, balancing tweaks, weapon knock back and recoil rework, lots "
-"of new content, and much more!\""
+"\"Other changes include ships now only start decreasing stress after "
+"{stress} seconds of not receiving disable damage, an accessibility option to "
+"disable screen shaking, balancing tweaks, a weapon knock back and recoil "
+"rework, lots of new content, and much more!\""
 msgstr ""
 
 msgid ""
@@ -77075,9 +77077,10 @@ msgstr ""
 #. <chapter>[^0]</chapter>
 #. <cond>
 #. local scur = spob.cur()
+#. local sfct = scur:faction()
 #. if system.get("Straight Row"):jumpDist( system.cur() ) &gt; 8 then
 #. return false
-#. elseif not scur:faction():tags().generic then
+#. elseif not sfct or not sfct:tags().generic then
 #. return false
 #. end
 #. local maxsize = player.pilot():ship():size()
@@ -116065,6 +116068,7 @@ msgstr ""
 #. Creates an extra empty one
 #. Here we process only the <%= ... %> tags
 #. Use the same environment used for the Lua
+#. Errors raised in Rust are userdata, which only tostring turns into text.
 #. --
 #. Pulls out the metadata header of the naevpedia file.
 #. --
@@ -116086,7 +116090,15 @@ msgstr ""
 #. Show line by line breakdown of script
 #. Show line by line breakdown of script
 #. --
-#. Parse document
+#. Gives a page as Markdown, with its lines translated and its Lua run, as the naevpedia shows it.
+#.
+#. It is the naevpedia's own Markdown, which can hold widget tags, colour codes and links to other pages.
+#. An inline expression that fails leaves its error in the text, in red, as it does in game.
+#.
+#. @tparam string filename The page, such as "lore/history".
+#. @treturn boolean Whether the page loaded and its Lua ran.
+#. @treturn string The Markdown, or the error in red.
+#. @treturn table The page's metadata, which also holds the environment its Lua ran in.
 #. --
 #. Load the file
 #, fuzzy
@@ -116114,7 +116126,14 @@ msgstr ""
 #. Right now it'll try to translate them, but shouldn't find strings, so it *should* work though
 #. Preprocess Lua
 #. Process inline Lua
-#. Finally parse the remaining text as markdown
+#. --
+#. Parse document
+#. --
+#. --
+#. Lists every page, sorted by name.
+#.
+#. @treturn table The pages, each with its `name` (such as "lore/history"), `title`, `category`, `parent` (nil at the top), `priority`, and whether its condition shows it right now (`visible`).
+#. --
 #. --
 #. Sets up the naevpedia. Meant to be used through naevpedia.open or naevpedia,vn.
 #. --
@@ -121033,6 +121052,9 @@ msgstr ""
 msgid "   -s f, --svol f        sets the sound volume to f"
 msgstr ""
 
+msgid "   --language LANG       use the language LANG, such as de or pt_BR"
+msgstr ""
+
 msgid ""
 "   -d, --datapath        adds a new datapath to be mounted (i.e., appends it "
 "to the search path for game assets)"
@@ -121042,6 +121064,11 @@ msgid "   -X, --scale           defines the scale factor"
 msgstr ""
 
 msgid "   --devmode             enables dev mode perks like the editors"
+msgstr ""
+
+msgid ""
+"   --lua FILE [ARGS]     load the data, run a Lua script with the game's API "
+"and exit; arguments after FILE go to the script"
 msgstr ""
 
 msgid "   -h, --help            display this message and exit"
