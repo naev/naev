@@ -7,7 +7,7 @@
  <chapter>[^0]</chapter>
  <cond>
    local scur = spob.cur()
-   local sfct = spob:faction()
+   local sfct = scur:faction()
    if system.get("Straight Row"):jumpDist( system.cur() ) &gt; 8 then
       return false
    elseif not sfct or not sfct:tags().generic then
