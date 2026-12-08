@@ -61,6 +61,7 @@
    * 4 new ships
    * 26 new outfits
    * 3 new ship variants
+   * New carrier skills for bioships
    * Groove
    * Many more unique pilots
 
