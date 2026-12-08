@@ -7,9 +7,10 @@
  <chapter>[^0]</chapter>
  <cond>
    local scur = spob.cur()
+   local sfct = spob:faction()
    if system.get("Straight Row"):jumpDist( system.cur() ) &gt; 8 then
       return false
-   elseif not scur:faction():tags().generic then
+   elseif not sfct or not sfct:tags().generic then
       return false
    end
    local maxsize = player.pilot():ship():size()
