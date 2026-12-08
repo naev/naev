@@ -1,3 +1,10 @@
+## v0.14.0-beta.2 (unreleased)
+
+   * antivirus: made conditional check more robust
+   * bounty_zalek_hijacked: fixed some warnings about not enough cargo space
+   * Spellcheck and translation updates
+
+
 ## v0.14.0-beta.1
 
  ### Gameplay
