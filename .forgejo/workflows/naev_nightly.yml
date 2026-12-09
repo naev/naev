@@ -680,12 +680,13 @@ jobs:
       - name: Trigger Website Build
         if: ${{ matrix.releasetype == 'codeberg' }}
         run: |
+          commit=$(echo "${{ github.sha }}" | cut -c1-10)
           curl -X POST \
             -H "Authorization: token ${{ secrets.WEBSITE_TOKEN }}" \
             -H "Accept: application/json" \
             -H "Content-Type: application/json" \
             "https://codeberg.org/api/v1/repos/naev/naev-website/actions/workflows/website_build.yml/dispatches" \
-            -d '{"ref": "main"}'
+            -d "{\"ref\": \"main\", \"inputs\": {\"reason\": \"Naev nightly released ($commit)\"}}"
 
       - name: Build and Upload itch.io Release
         if: ${{ matrix.releasetype == 'itch' }}

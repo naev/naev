@@ -761,7 +761,7 @@ jobs:
             -H "Accept: application/json" \
             -H "Content-Type: application/json" \
             "https://codeberg.org/api/v1/repos/naev/naev-website/actions/workflows/website_build.yml/dispatches" \
-            -d '{"ref": "main"}'
+            -d '{"ref": "main", "inputs": {"reason": "Naev ${{ github.ref_name }} released"}}'
 
       - name: Build and Upload itch.io Release
         if: ${{ matrix.releasetype == 'itch' }}
