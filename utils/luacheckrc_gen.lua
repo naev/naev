@@ -339,6 +339,7 @@ stds.diff = {
    read_globals = {
       diff = {
          fields = {
+            active = {},
             apply = {},
             remove = {},
             isApplied = {},

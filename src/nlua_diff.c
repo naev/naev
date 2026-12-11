@@ -13,20 +13,20 @@
 
 #include "nlua_diff.h"
 
+#include "array.h"
 #include "unidiff.h"
 
 /* diffs */
+static int diffL_active( lua_State *L );
 static int diffL_apply( lua_State *L );
 static int diffL_remove( lua_State *L );
 static int diffL_isapplied( lua_State *L );
 static int diffL_newDynamic( lua_State *L );
 
 static const luaL_Reg diffL_methods[] = {
-   { "apply", diffL_apply },
-   { "remove", diffL_remove },
-   { "isApplied", diffL_isapplied },
-   { "newDynamic", diffL_newDynamic },
-   { 0, 0 } }; /**< Unidiff Lua methods. */
+   { "active", diffL_active },         { "apply", diffL_apply },
+   { "remove", diffL_remove },         { "isApplied", diffL_isapplied },
+   { "newDynamic", diffL_newDynamic }, { 0, 0 } }; /**< Unidiff Lua methods. */
 
 /**
  * @brief Loads the diff Lua library.
@@ -52,6 +52,24 @@ int nlua_loadDiff( nlua_env *env )
  *
  * @luamod diff
  */
+/**
+ * @brief Lists active unidiffs.
+ *
+ *    @luatreturn table An ordered table containing all the names of the active
+ * diffs.
+ * @luafunc active
+ */
+static int diffL_active( lua_State *L )
+{
+   UniDiffData_t **diffs = diff_active();
+   lua_newtable( L );
+   for ( int i = 0; i < array_size( diffs ); i++ ) {
+      lua_pushstring( L, diffs[i]->name );
+      lua_rawseti( L, -2, i + 1 );
+   }
+   array_free( diffs );
+   return 1;
+}
 /**
  * @brief Applies a diff by name.
  *

@@ -641,6 +641,15 @@ int diff_isApplied( const char *name )
    return 0;
 }
 
+UniDiffData_t **diff_active( void )
+{
+   UniDiffData_t **diffs = array_create( UniDiffData_t * );
+   for ( int i = 0; i < array_size( diff_stack ); i++ ) {
+      array_push_back( &diffs, diff_stack[i].data );
+   }
+   return diffs;
+}
+
 /**
  * @brief Gets a diff by name.
  *

@@ -191,6 +191,7 @@ typedef struct UniDiffData_ {
 int  diff_init( void );
 void diff_exit( void );
 NONNULL( 1 ) int diff_isApplied( const char *name );
+UniDiffData_t **diff_active( void );
 NONNULL( 1 ) int diff_apply( const char *name );
 NONNULL( 1 ) void diff_remove( const char *name );
 int  diff_addDynamicDiff( const UniDiffData_t *diff );
