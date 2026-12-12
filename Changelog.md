@@ -2,6 +2,7 @@
 
    * antivirus: made conditional check more robust
    * bounty_zalek_hijacked: fixed some warnings about not enough cargo space
+   * Replaced some placeholder graphics
    * Spellcheck and translation updates
 
 
