@@ -1520,6 +1520,7 @@ double pilot_hit( Pilot *p, const Solid *w, const Pilot *pshooter,
       // TODO knockback doesn't consider weapon velocity, maybe it should?
       double dir =
          atan2( p->solid.pos.y - w->pos.y, p->solid.pos.x - w->pos.x );
+      // TODO make it so same position nothing happens maybe?
       vec2_padd( &p->solid.vel, dmg->knockback / p->solid.mass, dir );
    }
 
@@ -1777,6 +1778,10 @@ void pilot_explode( double x, double y, double radius, const Damage *dmg,
    for ( int i = 0; i < il_size( qt ); i++ ) {
       Pilot *p = pilot_stack[il_get( qt, i, 0 )];
       double rx, ry, dist;
+
+      // Ignore exploded pilots so it doesn't affect themselves
+      if ( pilot_isFlag( p, PILOT_EXPLODED ) )
+         continue;
 
       /* Calculate a bit. */
       rx   = p->solid.pos.x - x;
@@ -2598,25 +2603,27 @@ void pilot_update( Pilot *pilot, double dt )
                    ( pilot->ptimer < 0.200 ) ) {
             Damage dmg;
 
-            /* Damage from explosion. */
+            // Damage from explosion.
             a        = sqrt( pilot->solid.mass );
             dmg.type = dtype_get( "explosion_splash" );
             dmg.damage =
                MAX( 0., 2. * ( a * ( 1. + sqrt( pilot->fuel + 1. ) / 28. ) ) );
-            dmg.penetration = FULL_PENETRATION; /* Full penetration. */
+            dmg.penetration = FULL_PENETRATION; // Full penetration.
             dmg.disable     = 0.;
             dmg.knockback   = dmg.damage * 300.0;
+            pilot_setFlag( pilot, PILOT_EXPLODED );
             expl_explode( pilot->solid.pos.x, pilot->solid.pos.y,
                           pilot->solid.vel.x, pilot->solid.vel.y,
                           pilot->ship->size / 2. / PILOT_SIZE_APPROX + a, &dmg,
                           NULL, EXPL_MODE_SHIP );
+            pilot_runHook( pilot, PILOT_HOOK_EXPLODED );
+
+            // Add debris
             debris_add( pilot->solid.mass, pilot->ship->size / 2.,
                         pilot->solid.pos.x, pilot->solid.pos.y,
                         pilot->solid.vel.x, pilot->solid.vel.y );
-            pilot_setFlag( pilot, PILOT_EXPLODED );
-            pilot_runHook( pilot, PILOT_HOOK_EXPLODED );
 
-            /* We do a check here in case the pilot was regenerated. */
+            // We do a check here in case the pilot was regenerated.
             if ( pilot_isFlag( pilot, PILOT_EXPLODED ) ) {
                /* Release cargo */
                for ( int i = 0; i < array_size( pilot->commodities ); i++ )
