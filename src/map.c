@@ -1707,6 +1707,10 @@ static void map_renderMarkers( double x, double y, double zoom, double r,
       if ( !sys_isFlag( sys, SYSTEM_MARKED | SYSTEM_CMARKED | SYSTEM_PMARKED ) )
          continue;
 
+      // Skip hidden systems
+      if ( sys_isHidden( sys ) )
+         continue;
+
       /* Get the position. */
       tx = x + sys->pos.x * zoom;
       ty = y + sys->pos.y * zoom;
