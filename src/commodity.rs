@@ -397,7 +397,7 @@ pub fn load() -> Result<()> {
 
    // Check duplicates
    for name in data.iter().map(|(_, f)| &f.name).duplicates().unique() {
-      warn!("Faction '{name}' is duplicated!");
+      warn!("Commodity '{name}' is duplicated!");
    }
 
    // Some debug
