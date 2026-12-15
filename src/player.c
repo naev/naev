@@ -1807,7 +1807,8 @@ int player_land( int loud )
    player_soundPause();
    player.p->landing_delay = CTS.PILOT_LANDING_DELAY * player_dt_default();
    player.p->ptimer        = player.p->landing_delay;
-   pilot_setFlag( player.p, PILOT_LANDING );
+   if ( player.p->landing_delay > 0. )
+      pilot_setFlag( player.p, PILOT_LANDING );
    pilot_setAccel( player.p, 0. );
    pilot_setTurn( player.p, 0. );
 

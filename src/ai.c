@@ -2596,7 +2596,8 @@ static int aiL_land( lua_State *L )
       cur_pilot->landing_delay =
          CTS.PILOT_LANDING_DELAY * cur_pilot->ship->dt_default;
       cur_pilot->ptimer = cur_pilot->landing_delay;
-      pilot_setFlag( cur_pilot, PILOT_LANDING );
+      if ( cur_pilot->landing_delay > 0. )
+         pilot_setFlag( cur_pilot, PILOT_LANDING );
    } else {
       lua_rawgeti( naevL, LUA_REGISTRYINDEX, spob->lua_land ); /* f */
       lua_pushspob( naevL, spob_index( spob ) );
