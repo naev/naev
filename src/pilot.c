@@ -3097,6 +3097,7 @@ static void pilot_hyperspace( Pilot *p, double dt )
       if ( ( p->id == PLAYER_ID ) &&
            ( p->ptimer < sound_getLength( snd_hypPowUpJump ) ) &&
            ( p->timer[0] == -1. ) ) {
+         // TODO do not hardcode this value!!!
          p->timer[0] = -2.;
          player_soundPlay( snd_hypPowUpJump, 1 );
       }
