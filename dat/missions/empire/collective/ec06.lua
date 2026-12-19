@@ -40,6 +40,10 @@ local vn = require "vn"
 local misn_base = spob.get("Omega Enclave")
 local misn_target_sys1 = system.get("C-59")
 local misn_target_sys2 = system.get("C-28")
+local misn_clear_collective = {
+   system.get("Fortitude"),
+   system.get("Hades"),
+}
 local misn_final_sys = system.get("C-00")
 local fleetCpos = misn_final_sys:waypoints("ec06_starfire")
 
@@ -115,14 +119,15 @@ end
 
 -- Handles jumping to target system
 function jumpin ()
-   if system.cur() == misn_target_sys1 or system.cur() == misn_target_sys2 then
+   local csys = system.cur()
+   if csys == misn_target_sys1 or csys == misn_target_sys2 or inlist( misn_clear_collective, csys ) then
       -- Remove collective pilots in most dangerous systems
       pilot.clear()
       pilot.toggleSpawn(false)
    end
    if mem.misn_stage == 0 then
       -- Entering target system?
-      if system.cur() == misn_final_sys then
+      if csys == misn_final_sys then
          pilot.clear()
          pilot.toggleSpawn(false)
 
@@ -140,7 +145,7 @@ function jumpin ()
          fleetE = {}
          fleetC = {}
          droneC = {}
-         local fleetEpos = jump.get( system.cur(), mem.last_sys ):pos()
+         local fleetEpos = jump.get( csys, mem.last_sys ):pos()
          mem.deathsC = 0
 
          local emp_boss = pilot.add( "Empire Peacemaker", "Empire", mem.last_sys )
@@ -217,7 +222,7 @@ function jumpin ()
          misn.osdActive(1)
          mem.misn_stage = 0
       end
-   elseif mem.misn_stage == 1 and system.cur() ~= misn_final_sys then
+   elseif mem.misn_stage == 1 and csys ~= misn_final_sys then
       pilot.clear()
       pilot.toggleSpawn(false)
       mem.misn_stage = 0

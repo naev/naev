@@ -2,6 +2,7 @@
 
    * Fixed ship's own explosions knocking their debris off to the right
    * antivirus: made conditional check more robust
+   * ec06: clear hades and fortitude of hostiles too
    * bounty_zalek_hijacked: fixed some warnings about not enough cargo space
    * Replaced many placeholder graphics
    * Spellcheck and translation updates
