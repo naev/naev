@@ -117,7 +117,7 @@ function jumpout ()
    mem.last_sys = system.cur()
 end
 
-
+local addRefuelShip
 -- Handles jumping to target system
 function jumpin ()
    local csys = system.cur()
@@ -223,6 +223,11 @@ function jumpin ()
          misn.osdActive(1)
          mem.misn_stage = 0
       end
+
+   -- Add a refuel ship along the way for the system after the fight
+   elseif mem.misn_stage == 4 and mem.last_sys == mem.final_sys then
+      addRefuelShip()
+
    elseif mem.misn_stage == 1 and csys ~= misn_final_sys then
       pilot.clear()
       pilot.toggleSpawn(false)
@@ -255,8 +260,7 @@ function refuelBroadcast ()
    end
 end
 
-
-local function addRefuelShip ()
+function addRefuelShip ()
    -- Create the pilot
    refship = pilot.add( "Empire Rainmaker", "Empire", mem.last_sys, _("Fuel Tanker"), {ai="empire_refuel", naked=true} )
    equipopt.empire( refship, {fuel=1000} ) -- max fuel!
