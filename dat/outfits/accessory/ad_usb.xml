@@ -8,7 +8,7 @@
   <mass>0</mass>
   <price>1000000</price>
   <description>A module once used to infect ship systems with sophisticated malware. Not something to keep anywhere near a computer.</description>
-  <gfx_store>placeholder</gfx_store>
+  <gfx_store>ad-usb</gfx_store>
   <rarity>6</rarity>
  </general>
  <specific type="modification">

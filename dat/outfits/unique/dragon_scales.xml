@@ -9,7 +9,7 @@
   <priority>7</priority>
   <price>950000</price>
   <description>Scales from an ancient feral bioship that have been repurposed as a secondary hull layer. While they offer less overall armour, and barely any cargo space, the scales are harder and are seemingly able to regenerate from damage taken.</description>
-  <gfx_store>placeholder</gfx_store>
+  <gfx_store>dragon_scales</gfx_store>
  </general>
  <specific type="modification">
   <lua_inline>

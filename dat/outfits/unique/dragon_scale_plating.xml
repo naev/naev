@@ -9,7 +9,7 @@
   <priority>7</priority>
   <price>950000</price>
   <description>TODO</description>
-  <gfx_store>placeholder</gfx_store>
+  <gfx_store>dragon_scale_plating</gfx_store>
  </general>
  <specific type="modification">
   <lua_inline>

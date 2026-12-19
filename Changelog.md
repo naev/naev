@@ -3,7 +3,7 @@
    * Fixed ship's own explosions knocking their debris off to the right
    * antivirus: made conditional check more robust
    * bounty_zalek_hijacked: fixed some warnings about not enough cargo space
-   * Replaced some placeholder graphics
+   * Replaced many placeholder graphics
    * Spellcheck and translation updates
 
 

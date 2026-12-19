@@ -7,7 +7,7 @@
   <mass>15</mass>
   <price>125000</price>
   <description>A mix and match of the best scraps found from derelicts and abandoned facilities across the stars. They are jerry-rigged together to work surprisingly well, providing a diversity of bonuses to the equipping ship, although not excelling in any particular task.</description>
-  <gfx_store>placeholder</gfx_store>
+  <gfx_store>junker_pack</gfx_store>
  </general>
  <specific type="modification">
   <lua_inline>
