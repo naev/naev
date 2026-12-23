@@ -51,34 +51,46 @@ What do you want to do?]]))
       { _("Leave."), "leave" },
    }
 
+   -- List of difficulties
+   local DIFFICULTIES = {
+      N_("Extreme"),
+      N_("Challenging"),
+      N_("Hard"),
+      N_("Medium"),
+      N_("Easy"),
+      N_("Unspecified"),
+   }
+
    vn.label("difficulty")
    vn.na( function ()
+      local list = ""
+      for k,v in ipairs(DIFFICULTIES) do
+         local difficulty
+         if v==N_("Unspecified") then
+            difficulty = _("Unspecified (whatever is available)")
+         else
+            difficulty = _(v)
+         end
+         list = list..fmt.f(_("{k}. {v}"), {
+            k = k,
+            v = difficulty,
+         } ).."\n"
+      end
+
       -- TODO don't have them all available at the start
       return fmt.f(_([[Current bounty difficulty is {difficulty}. Rewards scale with difficulty. What difficulty do you want your bounties?
 
 {list}]]), {
-      list = _([[1. Easy
-2. Medium
-3. Hard
-4. Challenging
-5. Extreme
-6. Unspecified (whatever is available)]]),
-      difficulty = "#b".._(get_difficulty()).."#0",
-   } )
+         list = list,
+         difficulty = "#b".._(get_difficulty()).."#0",
+      } )
    end )
    vn.menu( function ()
       local opts = {
          { _("Nevermind."), "menu_prompt" },
       }
       local cur = get_difficulty()
-      for k,v in ipairs{
-         N_("Extreme"),
-         N_("Challenging"),
-         N_("Hard"),
-         N_("Medium"),
-         N_("Easy"),
-         N_("Unspecified"),
-      } do
+      for k,v in ipairs(DIFFICULTIES) do
          if v ~= cur then
             table.insert( opts, 1, {v, {k,v}} )
          end
