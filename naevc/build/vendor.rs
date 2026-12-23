@@ -113,7 +113,7 @@ fn header_probe(library: &str, header: &str, check: &str, link: &str) -> bool {
    crate::deps::links(library, &program, link)
 }
 
-// The [build] table of a library's vendor.toml. [upstream] only records provenance.
+// The [build] table of a library's vendor.toml. xtask takes the licences from [upstream].
 #[derive(serde::Deserialize)]
 struct Build {
    library: String,

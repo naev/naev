@@ -13,6 +13,7 @@ mod i18n;
 mod install;
 #[path = "../../extras/metadata.rs"]
 mod metadata;
+mod notices;
 mod package;
 mod progress;
 mod rule;
@@ -101,21 +102,27 @@ struct CargoMetadata {
 
 // Nothing in the environment carries cargo's target directory, so cargo has to be asked.
 fn cargo_metadata(root: &Path) -> Result<CargoMetadata> {
+   let output = cargo(root, &["metadata", "--no-deps", "--format-version", "1"])?;
+   serde_json::from_slice(&output).context("parsing the output of cargo metadata")
+}
+
+/// What a cargo command prints about the workspace at root.
+fn cargo(root: &Path, args: &[&str]) -> Result<Vec<u8>> {
    // Under a toolchain override the cargo on PATH isn't the one that invoked us.
    let cargo = std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into());
    let output = std::process::Command::new(cargo)
-      .args(["metadata", "--no-deps", "--format-version", "1"])
+      .args(args)
       .arg("--manifest-path")
       .arg(root.join("Cargo.toml"))
       .output()
-      .context("failed to run cargo metadata")?;
+      .with_context(|| format!("failed to run cargo {}", args.join(" ")))?;
    if !output.status.success() {
       bail!(
-         "cargo metadata failed with {}\n{}",
+         "cargo {} failed with {}\n{}",
+         args.join(" "),
          output.status,
          String::from_utf8_lossy(&output.stderr)
       );
    }
-
-   serde_json::from_slice(&output.stdout).context("parsing the output of cargo metadata")
+   Ok(output.stdout)
 }

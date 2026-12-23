@@ -7,7 +7,7 @@ use std::{
 use anyhow::{Context, Result, bail};
 use clap::{Args, ValueEnum};
 
-use crate::run::Platform;
+use crate::{notices, run::Platform};
 
 // Build files and generator inputs. The generated tree has its own AUTHORS and VERSION.
 const SKIP_FILES: &[&str] = &[
@@ -75,9 +75,9 @@ pub struct InstallArgs {
    #[arg(long)]
    ndata_path: Option<PathBuf>,
 
-   // Packages carry the vendored libraries, whatever the build machine has installed.
+   // Packages carry the vendored libraries and every licence, whatever the build machine has.
    #[arg(skip)]
-   vendored: bool,
+   packaged: bool,
 
    #[command(flatten)]
    build: crate::run::BuildArgs,
@@ -94,7 +94,7 @@ impl InstallArgs {
          bindir: DEFAULT_BINDIR.into(),
          datadir: DEFAULT_DATADIR.into(),
          ndata_path: None,
-         vendored: true,
+         packaged: true,
          build,
       }
    }
@@ -191,7 +191,7 @@ fn build_engine(root: &Path, args: &InstallArgs) -> Result<()> {
       .env("NAEV_PKGDATADIR", args.pkgdatadir())
       // Stamped as meson stamps its builds, so the installed game reports its commit.
       .env("NAEV_BUILD_VERSION", crate::version::current(root)?);
-   if args.vendored {
+   if args.packaged {
       cmd.env("NAEV_VENDOR", "always");
    }
    args.build.cargo_args(&mut cmd);
@@ -236,6 +236,8 @@ fn game(
    files += copy_tree(data_dir, &dat, &[], &[])?;
 
    let licenses = dat.join("LICENSE");
+   files += notices::write(root, args.build.target(), args.packaged, &licenses)?;
+
    // The macOS app and the Steam depots have no other copy.
    for name in ["gpl.txt", "LICENSE"] {
       copy(&root.join(name), &licenses.join(name), 0o644)?;
@@ -356,7 +358,7 @@ fn staged(destdir: Option<&Path>, prefix: &Path, rel: &Path) -> PathBuf {
    }
 }
 
-fn copy(from: &Path, to: &Path, mode: u32) -> Result<()> {
+pub(crate) fn copy(from: &Path, to: &Path, mode: u32) -> Result<()> {
    let parent = to.parent().context("every target has a directory")?;
    fs::create_dir_all(parent).with_context(|| format!("creating {}", parent.display()))?;
    fs::copy(from, to).with_context(|| format!("copying {}", from.display()))?;
