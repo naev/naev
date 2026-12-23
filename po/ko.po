@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ofenthource\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-12-12 18:56+0900\n"
+"POT-Creation-Date: 2026-12-23 11:17+0900\n"
 "PO-Revision-Date: 2026-06-07 05:50+0000\n"
 "Last-Translator: daemul72 <daemul72@noreply.codeberg.org>\n"
 "Language-Team: Korean <https://translate.codeberg.org/projects/naev/naev/ko/"
@@ -30653,14 +30653,8 @@ msgid ""
 "choice between a military career and study at the Socrates Academy "
 "Monastery, or focus on civilian applications by studying at Sinass. "
 "Additionally, Sinass provides most of the supplies needed by Sirius "
-"Monastery, ensuring the stability of thy system."
+"Monastery, ensuring the stability of the system."
 msgstr ""
-"Sinass는 모든 에셜론의 시리우스인이 살아가는 꽤 전형적인 민간 시리우스 세계지"
-"만, 최고의 민간 아카데미 몇 곳을 보유했다는 점에서 두드러진다. 고등 교육을 받"
-"은 시리우스인들은 군 경력을 택해 Socrates Academy Monastery에서 공부할지, 아"
-"니면 Sinass에서 민간 분야에 집중할지를 선택하는 경우가 많습니다. 또한 Sinass"
-"는 시리우스 Monastery에 필요한 보급품 대부분을 제공하여 이 성계의 안정을 보장"
-"합니다."
 
 msgid ""
 "This bar is divided into three sections. One is blue, one is green and the "
@@ -41376,6 +41370,7 @@ msgstr ""
 #. Event that triggrs a cutscene and the chapter 1 transitions.
 #. --
 #. Purposely exclude other hypergates
+#. Don't happen in volatile systems
 #. Set up some variables
 #. Compute some sort of progress value
 #. Would need 2000 ore delivered to trigger the change by this itself
@@ -57043,7 +57038,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"\"Looks like you have to ships lefts to repair.\"\n"
+"\"Looks like you have no to ships lefts to repair.\"\n"
 "\n"
 "They get up and leave the spaceport bar whistling to themselves."
 msgstr ""
@@ -61303,23 +61298,7 @@ msgstr ""
 msgid "Modify Bounty Difficulty"
 msgstr ""
 
-#. TODO don't have them all available at the start
-msgid ""
-"Current bounty difficulty is {difficulty}. Rewards scale with difficulty. "
-"What difficulty do you want your bounties?\n"
-"\n"
-"{list}"
-msgstr ""
-
-msgid ""
-"1. Easy\n"
-"2. Medium\n"
-"3. Hard\n"
-"4. Challenging\n"
-"5. Extreme\n"
-"6. Unspecified (whatever is available)"
-msgstr ""
-
+#. List of difficulties
 msgid "Extreme"
 msgstr ""
 
@@ -61335,6 +61314,20 @@ msgstr "중형"
 #. Start with easy bounties
 msgid "Easy"
 msgstr "쉬움"
+
+msgid "Unspecified (whatever is available)"
+msgstr ""
+
+msgid "{k}. {v}"
+msgstr ""
+
+#. TODO don't have them all available at the start
+msgid ""
+"Current bounty difficulty is {difficulty}. Rewards scale with difficulty. "
+"What difficulty do you want your bounties?\n"
+"\n"
+"{list}"
+msgstr ""
 
 msgid ""
 "Bounty difficulty set to {difficulty}.\n"
@@ -76289,6 +76282,7 @@ msgstr ""
 "모든 조종사에게 알린다. 여기는 임무 관제다! 공격 준비가 끝났다! 자유롭게 교전"
 "하라!"
 
+#. Add a refuel ship along the way for the system after the fight
 msgid ""
 "You receive a message signed by Commodore Keer:\n"
 "\"There is no room for cowards in the Empire's fleet.\"\n"
@@ -151175,6 +151169,22 @@ msgstr " 피질 "
 
 msgid " Cerebrum "
 msgstr " 대뇌 "
+
+#~ msgid ""
+#~ "Despite being a fairly typical civilian Sirius world where Sirii of all "
+#~ "echolons make their home, Sinass stands out for having some of the best "
+#~ "civilian academies. It is common for highly educated Sirii to make the "
+#~ "choice between a military career and study at the Socrates Academy "
+#~ "Monastery, or focus on civilian applications by studying at Sinass. "
+#~ "Additionally, Sinass provides most of the supplies needed by Sirius "
+#~ "Monastery, ensuring the stability of thy system."
+#~ msgstr ""
+#~ "Sinass는 모든 에셜론의 시리우스인이 살아가는 꽤 전형적인 민간 시리우스 세"
+#~ "계지만, 최고의 민간 아카데미 몇 곳을 보유했다는 점에서 두드러진다. 고등 교"
+#~ "육을 받은 시리우스인들은 군 경력을 택해 Socrates Academy Monastery에서 공"
+#~ "부할지, 아니면 Sinass에서 민간 분야에 집중할지를 선택하는 경우가 많습니"
+#~ "다. 또한 Sinass는 시리우스 Monastery에 필요한 보급품 대부분을 제공하여 이 "
+#~ "성계의 안정을 보장합니다."
 
 #~ msgid ""
 #~ "As your anxiety builds up, you grab tho box and slowly stick your arm "

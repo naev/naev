@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.10.0-alpha.1\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-12-12 18:56+0900\n"
+"POT-Creation-Date: 2026-12-23 11:17+0900\n"
 "PO-Revision-Date: 2026-10-08 18:27+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/naev/naev/es/"
@@ -31068,15 +31068,8 @@ msgid ""
 "choice between a military career and study at the Socrates Academy "
 "Monastery, or focus on civilian applications by studying at Sinass. "
 "Additionally, Sinass provides most of the supplies needed by Sirius "
-"Monastery, ensuring the stability of thy system."
+"Monastery, ensuring the stability of the system."
 msgstr ""
-"A pesar de ser un mundo Sirio civil bastante típico, donde Sirii de todos "
-"los escalafones hacen su hogar, Sinass destaca por tener algunas de las "
-"mejores academias civiles. Es habitual que los Sirii con estudios superiores "
-"elijan entre una carrera militar y estudiar en la Academia Monasterio de "
-"Sócrates, o centrarse en aplicaciones civiles estudiando en Sinass. Además, "
-"Sinass proporciona la mayoría de los suministros que necesita el Monasterio "
-"Sirio, garantizando la estabilidad de su sistema."
 
 msgid ""
 "This bar is divided into three sections. One is blue, one is green and the "
@@ -42231,6 +42224,7 @@ msgstr ""
 #. Event that triggrs a cutscene and the chapter 1 transitions.
 #. --
 #. Purposely exclude other hypergates
+#. Don't happen in volatile systems
 #. Set up some variables
 #. Compute some sort of progress value
 #. Would need 2000 ore delivered to trigger the change by this itself
@@ -58578,7 +58572,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"\"Looks like you have to ships lefts to repair.\"\n"
+"\"Looks like you have no to ships lefts to repair.\"\n"
 "\n"
 "They get up and leave the spaceport bar whistling to themselves."
 msgstr ""
@@ -62959,23 +62953,7 @@ msgstr ""
 msgid "Modify Bounty Difficulty"
 msgstr ""
 
-#. TODO don't have them all available at the start
-msgid ""
-"Current bounty difficulty is {difficulty}. Rewards scale with difficulty. "
-"What difficulty do you want your bounties?\n"
-"\n"
-"{list}"
-msgstr ""
-
-msgid ""
-"1. Easy\n"
-"2. Medium\n"
-"3. Hard\n"
-"4. Challenging\n"
-"5. Extreme\n"
-"6. Unspecified (whatever is available)"
-msgstr ""
-
+#. List of difficulties
 msgid "Extreme"
 msgstr ""
 
@@ -62991,6 +62969,20 @@ msgstr "Medio"
 #. Start with easy bounties
 msgid "Easy"
 msgstr "Fácil"
+
+msgid "Unspecified (whatever is available)"
+msgstr ""
+
+msgid "{k}. {v}"
+msgstr ""
+
+#. TODO don't have them all available at the start
+msgid ""
+"Current bounty difficulty is {difficulty}. Rewards scale with difficulty. "
+"What difficulty do you want your bounties?\n"
+"\n"
+"{list}"
+msgstr ""
 
 msgid ""
 "Bounty difficulty set to {difficulty}.\n"
@@ -78294,6 +78286,7 @@ msgstr ""
 "¡A todos los pilotos, este es el control de misión! ¡Estamos listos para "
 "comenzar nuestro ataque! ¡Ataquen a voluntad!"
 
+#. Add a refuel ship along the way for the system after the fight
 msgid ""
 "You receive a message signed by Commodore Keer:\n"
 "\"There is no room for cowards in the Empire's fleet.\"\n"
@@ -155758,6 +155751,23 @@ msgstr "Cortex Laevis I"
 #, fuzzy
 msgid " Cerebrum "
 msgstr "Cerebro Laevum I"
+
+#~ msgid ""
+#~ "Despite being a fairly typical civilian Sirius world where Sirii of all "
+#~ "echolons make their home, Sinass stands out for having some of the best "
+#~ "civilian academies. It is common for highly educated Sirii to make the "
+#~ "choice between a military career and study at the Socrates Academy "
+#~ "Monastery, or focus on civilian applications by studying at Sinass. "
+#~ "Additionally, Sinass provides most of the supplies needed by Sirius "
+#~ "Monastery, ensuring the stability of thy system."
+#~ msgstr ""
+#~ "A pesar de ser un mundo Sirio civil bastante típico, donde Sirii de todos "
+#~ "los escalafones hacen su hogar, Sinass destaca por tener algunas de las "
+#~ "mejores academias civiles. Es habitual que los Sirii con estudios "
+#~ "superiores elijan entre una carrera militar y estudiar en la Academia "
+#~ "Monasterio de Sócrates, o centrarse en aplicaciones civiles estudiando en "
+#~ "Sinass. Además, Sinass proporciona la mayoría de los suministros que "
+#~ "necesita el Monasterio Sirio, garantizando la estabilidad de su sistema."
 
 #~ msgid ""
 #~ "As your anxiety builds up, you grab tho box and slowly stick your arm "

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.12.0-beta.1\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-12-12 18:56+0900\n"
+"POT-Creation-Date: 2026-12-23 11:17+0900\n"
 "PO-Revision-Date: 2026-08-30 10:30+0000\n"
 "Last-Translator: piezoelement <piezoelement@noreply.codeberg.org>\n"
 "Language-Team: Russian <https://translate.codeberg.org/projects/naev/naev/ru/"
@@ -27352,7 +27352,7 @@ msgid ""
 "choice between a military career and study at the Socrates Academy "
 "Monastery, or focus on civilian applications by studying at Sinass. "
 "Additionally, Sinass provides most of the supplies needed by Sirius "
-"Monastery, ensuring the stability of thy system."
+"Monastery, ensuring the stability of the system."
 msgstr ""
 
 msgid ""
@@ -36999,6 +36999,7 @@ msgstr ""
 #. Event that triggrs a cutscene and the chapter 1 transitions.
 #. --
 #. Purposely exclude other hypergates
+#. Don't happen in volatile systems
 #. Set up some variables
 #. Compute some sort of progress value
 #. Would need 2000 ore delivered to trigger the change by this itself
@@ -50289,7 +50290,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"\"Looks like you have to ships lefts to repair.\"\n"
+"\"Looks like you have no to ships lefts to repair.\"\n"
 "\n"
 "They get up and leave the spaceport bar whistling to themselves."
 msgstr ""
@@ -53682,23 +53683,7 @@ msgstr ""
 msgid "Modify Bounty Difficulty"
 msgstr ""
 
-#. TODO don't have them all available at the start
-msgid ""
-"Current bounty difficulty is {difficulty}. Rewards scale with difficulty. "
-"What difficulty do you want your bounties?\n"
-"\n"
-"{list}"
-msgstr ""
-
-msgid ""
-"1. Easy\n"
-"2. Medium\n"
-"3. Hard\n"
-"4. Challenging\n"
-"5. Extreme\n"
-"6. Unspecified (whatever is available)"
-msgstr ""
-
+#. List of difficulties
 msgid "Extreme"
 msgstr ""
 
@@ -53713,6 +53698,20 @@ msgstr ""
 
 #. Start with easy bounties
 msgid "Easy"
+msgstr ""
+
+msgid "Unspecified (whatever is available)"
+msgstr ""
+
+msgid "{k}. {v}"
+msgstr ""
+
+#. TODO don't have them all available at the start
+msgid ""
+"Current bounty difficulty is {difficulty}. Rewards scale with difficulty. "
+"What difficulty do you want your bounties?\n"
+"\n"
+"{list}"
 msgstr ""
 
 msgid ""
@@ -66527,6 +66526,7 @@ msgid ""
 "Engage at will!"
 msgstr ""
 
+#. Add a refuel ship along the way for the system after the fight
 msgid ""
 "You receive a message signed by Commodore Keer:\n"
 "\"There is no room for cowards in the Empire's fleet.\"\n"
