@@ -45,6 +45,12 @@ local done = false
 function enter ()
    if done then return end
 
+   -- Don't happen in volatile systems
+   local _density, volatility = system.cur():nebula()
+   if volatility > 0 then
+      return
+   end
+
    -- Set up some variables
    local has_licence = diff.isApplied("heavy_combat_vessel_licence") or (player.outfitNum("Heavy Combat Vessel Licence") > 0)
    local traded_total = var.peek("hypconst_traded_total") or 0
