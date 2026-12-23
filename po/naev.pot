@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.14.0-beta.1\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-12-12 18:56+0900\n"
+"POT-Creation-Date: 2026-12-23 11:17+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36853,7 +36853,7 @@ msgid ""
 "choice between a military career and study at the Socrates Academy "
 "Monastery, or focus on civilian applications by studying at Sinass. "
 "Additionally, Sinass provides most of the supplies needed by Sirius "
-"Monastery, ensuring the stability of thy system."
+"Monastery, ensuring the stability of the system."
 msgstr ""
 
 #: dat/spob/sinass.xml
@@ -48092,6 +48092,7 @@ msgstr ""
 #. Event that triggrs a cutscene and the chapter 1 transitions.
 #. --
 #. Purposely exclude other hypergates
+#. Don't happen in volatile systems
 #. Set up some variables
 #. Compute some sort of progress value
 #. Would need 2000 ore delivered to trigger the change by this itself
@@ -63861,7 +63862,7 @@ msgstr ""
 
 #: dat/events/ship_repairs.lua
 msgid ""
-"\"Looks like you have to ships lefts to repair.\"\n"
+"\"Looks like you have no to ships lefts to repair.\"\n"
 "\n"
 "They get up and leave the spaceport bar whistling to themselves."
 msgstr ""
@@ -67763,25 +67764,7 @@ msgstr ""
 msgid "Modify Bounty Difficulty"
 msgstr ""
 
-#. TODO don't have them all available at the start
-#: dat/events/trader/astra_vigilis_terminal.lua
-msgid ""
-"Current bounty difficulty is {difficulty}. Rewards scale with difficulty. "
-"What difficulty do you want your bounties?\n"
-"\n"
-"{list}"
-msgstr ""
-
-#: dat/events/trader/astra_vigilis_terminal.lua
-msgid ""
-"1. Easy\n"
-"2. Medium\n"
-"3. Hard\n"
-"4. Challenging\n"
-"5. Extreme\n"
-"6. Unspecified (whatever is available)"
-msgstr ""
-
+#. List of difficulties
 #: dat/events/trader/astra_vigilis_terminal.lua
 msgid "Extreme"
 msgstr ""
@@ -67802,6 +67785,23 @@ msgstr ""
 #: dat/events/trader/astra_vigilis_terminal.lua dat/missions/neutral/race2.lua
 #: dat/missions/trader/astra_vigilis_join.lua
 msgid "Easy"
+msgstr ""
+
+#: dat/events/trader/astra_vigilis_terminal.lua
+msgid "Unspecified (whatever is available)"
+msgstr ""
+
+#: dat/events/trader/astra_vigilis_terminal.lua
+msgid "{k}. {v}"
+msgstr ""
+
+#. TODO don't have them all available at the start
+#: dat/events/trader/astra_vigilis_terminal.lua
+msgid ""
+"Current bounty difficulty is {difficulty}. Rewards scale with difficulty. "
+"What difficulty do you want your bounties?\n"
+"\n"
+"{list}"
 msgstr ""
 
 #: dat/events/trader/astra_vigilis_terminal.lua
@@ -82708,6 +82708,7 @@ msgid ""
 "Engage at will!"
 msgstr ""
 
+#. Add a refuel ship along the way for the system after the fight
 #: dat/missions/empire/collective/ec06.lua
 msgid ""
 "You receive a message signed by Commodore Keer:\n"
