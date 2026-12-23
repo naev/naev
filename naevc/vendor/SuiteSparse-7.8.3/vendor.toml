@@ -6,7 +6,14 @@
 project = "https://github.com/DrTimothyAldenDavis/SuiteSparse"
 release = "https://github.com/DrTimothyAldenDavis/SuiteSparse/releases/tag/v7.8.3"
 commit = "d3c4926d2c47fd6ae558e898bfc072ade210a2a1"
-license = "BSD-3-Clause, LGPL-2.1+ and GPL-2.0+ by package, in LICENSE.txt and */Doc/License.txt"
+license = "BSD-3-Clause, LGPL-2.1+ and GPL-2.0+ by package"
+license-files = [
+  "LICENSE.txt",
+  "AMD/Doc/License.txt",
+  "CHOLMOD/Doc/License.txt",
+  "COLAMD/Doc/License.txt",
+  "CSparse/Doc/License.txt",
+]
 
 [build]
 library = "suitesparse"

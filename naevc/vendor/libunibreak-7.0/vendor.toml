@@ -8,7 +8,8 @@ release = "https://github.com/adah1972/libunibreak/releases/tag/libunibreak_7_0"
 tarball = "https://github.com/adah1972/libunibreak/releases/download/libunibreak_7_0/libunibreak-7.0.tar.gz"
 sha256 = "8c9a6e121736cd0d5c890ae3ae96f3f4010a19aa040f1dbded833a62a87717d3"
 commit = "3ce4bfa3129ff3738046a44a6db533d2ce25af2b"
-license = "zlib, in LICENCE"
+license = "zlib"
+license-files = ["LICENCE"]
 
 [build]
 library = "unibreak"
