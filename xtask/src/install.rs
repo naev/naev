@@ -235,6 +235,13 @@ fn game(
    crate::data::generate(root, data_dir)?;
    files += copy_tree(data_dir, &dat, &[], &[])?;
 
+   let licenses = dat.join("LICENSE");
+   // The macOS app and the Steam depots have no other copy.
+   for name in ["gpl.txt", "LICENSE"] {
+      copy(&root.join(name), &licenses.join(name), 0o644)?;
+      files += 1;
+   }
+
    files += match args.build.platform() {
       Platform::FreeDesktop => freedesktop(root, datadir, &metadata.app_id, dest)?,
       Platform::MacOs => macos(root, &ndata, metadata, dest)?,
