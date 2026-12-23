@@ -4,6 +4,7 @@
   <size>large</size>
   <licence>Heavy Weapon</licence>
   <rarity>1</rarity>
+  <cond>require("buyrep")("Dvaered", 30)</cond>
   <mass>48</mass>
   <price>600000</price>
   <description>While the Railgun was devastating in its effects, it wasn't quite devastating enough for Dvaered High Command. They had their engineers enhance the weapon into a heavier, faster firing variant that isn't so much a gun as it is a miniature meteor shower generator.</description>
