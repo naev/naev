@@ -124,7 +124,7 @@ You have {amount}.]]), {
       end
       noshipsleft = true
    end )
-   npc(_([["Looks like you have to ships lefts to repair."
+   npc(_([["Looks like you have no to ships lefts to repair."
 
 They get up and leave the spaceport bar whistling to themselves.]]))
    vn.done()
