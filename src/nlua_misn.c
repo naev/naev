@@ -343,6 +343,8 @@ static int misn_setDesc( lua_State *L )
  *
  *    @luatparam string|number reward Description of the reward to use. Can pass
  * a number to signify a monetary reward, and allow for sorting.
+ *    @luatparam nil|number reward_value Secondary parameter when reward is a
+ * string to specifiy the equivalent monetary value to allow for sorting.
  * @luafunc setReward
  */
 static int misn_setReward( lua_State *L )
@@ -359,8 +361,9 @@ static int misn_setReward( lua_State *L )
       cur_mission->reward = strdup( buf );
    } else {
       const char *str           = luaL_checkstring( L, 1 );
+      int         reward_value  = luaL_optinteger( L, 2, 0 );
       cur_mission->reward       = strdup( str );
-      cur_mission->reward_value = 0;
+      cur_mission->reward_value = reward_value;
    }
    return 0;
 }
