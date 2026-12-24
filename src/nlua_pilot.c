@@ -2629,7 +2629,9 @@ static int pilotL_outfitsEquip( lua_State *L )
       lua_pop( L, 1 );
    }
    lua_pushboolean( L, !ret );
-   /* Calc stats at the end. */
+
+   // Calc stats at the end.
+   pilot_outfitLInitAll( p );
    pilot_calcStats( p );
    return 1;
 }
@@ -5282,27 +5284,35 @@ static int pilotL_cargoAdd( lua_State *L )
 
 static int pilotL_cargoRmHelper( lua_State *L, int jet )
 {
-   Pilot       *p;
-   int          quantity;
-   CommodityRef cargo = COMMODITY_NULL;
-
    /* Parse parameters. */
-   p = luaL_validpilot( L, 1 );
+   Pilot *p = luaL_validpilot( L, 1 );
 
    if ( lua_isstring( L, 2 ) ) {
       const char *str = lua_tostring( L, 2 );
 
       /* Check for special strings. */
       if ( strcmp( str, "all" ) == 0 ) {
-         quantity = pilot_cargoRmAll( p, 0 );
-         lua_pushnumber( L, quantity );
+         if ( jet ) {
+            int q = 0;
+            for ( int i = 0; i < array_size( cur_pilot->commodities ); i++ ) {
+               const PilotCommodity *com = &cur_pilot->commodities[i];
+               q += com->quantity;
+               pilot_cargoJet( cur_pilot, com->commodity, com->quantity, 1 );
+               // pilot_cargoJet( cur_pilot, com->commodity,
+               //       MIN( 1, com->quantity / (5. + 5.*RNGF())), 1 );
+            }
+            lua_pushnumber( L, q );
+         } else {
+            int q = pilot_cargoRmAll( p, 0 );
+            lua_pushnumber( L, q );
+         }
          return 1;
       }
    }
 
    /* No special string handling, just handle as a normal commodity. */
-   cargo    = luaL_validcommodity( L, 2 );
-   quantity = luaL_checknumber( L, 3 );
+   CommodityRef cargo    = luaL_validcommodity( L, 2 );
+   int          quantity = luaL_checknumber( L, 3 );
 
    if ( quantity < 0 )
       return NLUA_ERROR( L, _( "Quantity must be positive for pilot.cargoRm "
