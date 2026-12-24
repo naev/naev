@@ -910,11 +910,9 @@ static void equipment_renderOverlaySlots( double bx, double by, double bw,
    equipment_renderOverlayColumn( x, y, h, p->outfit_structure, mover, wgt );
    mover -= array_size( p->outfit_structure );
    x -= tw;
-   y = by + bh - ( h + 20 ) + ( h + 20 - h ) / 2;
    equipment_renderOverlayColumn( x, y, h, p->outfit_utility, mover, wgt );
    mover -= array_size( p->outfit_utility );
    x -= tw;
-   y = by + bh - ( h + 20 ) + ( h + 20 - h ) / 2;
    equipment_renderOverlayColumn( x, y, h, p->outfit_weapon, mover, wgt );
 
    /* Mouse must be over something. */
