@@ -494,9 +494,9 @@ static void outfits_genList( unsigned int wid )
 void outfits_update( unsigned int wid, const char *str )
 {
    (void)str;
-   int     i, active;
-   Outfit *outfit;
-   char    buf[STRMAX], lbl[STRMAX], buf_credits[ECON_CRED_STRLEN],
+   int           i, active;
+   const Outfit *outfit;
+   char          buf[STRMAX], lbl[STRMAX], buf_credits[ECON_CRED_STRLEN],
       buf_mass[ECON_MASS_STRLEN];
    const char *buf_price, *summary;
    credits_t   price;
@@ -734,8 +734,8 @@ int outfit_altText( char *buf, int n, const Outfit *o, const Pilot *plt,
                     PilotOutfitSlot *pos )
 {
    int p = outfit_getNameWithClass( o, buf, n );
-   p += scnprintf( &buf[p], n - p, "\n%s",
-                   pilot_outfitSummary( plt, o, 0, pos ) );
+   /*p +=*/scnprintf( &buf[p], n - p, "\n%s",
+                      pilot_outfitSummary( plt, o, 0, pos ) );
    return 0;
 }
 
