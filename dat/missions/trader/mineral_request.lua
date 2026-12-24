@@ -151,10 +151,11 @@ function create ()
       rarity=get_rarity(mem.mineral),
       mineral=mem.mineral,
    }) )
+   -- Sorted based on the base value, ignoring extra tonnage
    misn.setReward( fmt.f(_("{base} plus {extra} per tonne delivered"), {
       base = fmt.credits(mem.reward_base),
       extra = fmt.credits(mem.reward_tonne),
-   }) )
+   }), mem.reward_base )
    misn.markerAdd( mem.dest, "computer" )
 end
 
