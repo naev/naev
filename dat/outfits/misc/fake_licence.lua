@@ -14,6 +14,9 @@ function descextra ()
 end
 
 local function canbuy ()
+   if player.credits() < PRICE then
+      return string.format(_( "You need %s more." ), PRICE-player.credits() )
+   end
    local fct = faction.get("Independent")
    for k,sys in ipairs(system.getAll()) do
       if sys:reputation( fct ) < 0 then
@@ -24,7 +27,12 @@ local function canbuy ()
 end
 
 function price( _q )
-   return fmt.credits(PRICE), canbuy(), false
+   -- Don't colour the price text if have money
+   local credits = fmt.credits(PRICE)
+   if player.credits() >= PRICE then
+      credits = "#0"..credits
+   end
+   return credits, canbuy(), false
 end
 
 function buy( _q )
