@@ -117,7 +117,7 @@ You have {amount}.]]), {
          player.shipSwap( curship, true )
       end
    end )
-   vn.na(_([[You pay the heft sum, and watch via remote holo-vid how they do thorough repairs on your ships as you sip drinks idly in the bar. Eventually they come back covered in sweat after a job well down, and down a pitcher. Work hard, play hard you guess.]]))
+   vn.na(_([[You pay the hefty sum, and watch via remote holo-vid how they do thorough repairs on your ships as you sip drinks idly in the bar. Eventually they come back covered in sweat after a job well down, and down a pitcher. Work hard, play hard you guess.]]))
    vn.func( function ()
       if #repairable_ships() > 0 then
          return vn.jump("menu")
