@@ -4422,17 +4422,20 @@ static int player_parseEscorts( xmlNodePtr parent )
          continue;
       xmlr_attr_strd( node, "type", buf );
 
-      if ( strcmp( buf, "bay" ) == 0 ) {
+      if ( buf == NULL ) {
+         WARN( "Escort ship '%s' has no type!", name );
+         continue;
+      } else if ( strcmp( buf, "bay" ) == 0 ) {
          const Ship *s = player_tryGetShip( name );
          if ( s == NULL ) {
-            DEBUG( "Escort ship does not exist, skipping!" );
+            DEBUG( "Escort ship type '%s' does not exist, skipping!", name );
             continue;
          }
          escort_addList( player.p, s, ESCORT_TYPE_BAY, 0, 1 );
       } else if ( strcmp( buf, "fleet" ) == 0 ) {
          PlayerShip_t *ps = player_getPlayerShip( name );
          if ( ps == NULL ) {
-            WARN( "Escort ship not found, skipping!" );
+            WARN( "Escort ship '%s' not found, skipping!", name );
             continue;
          }
 
