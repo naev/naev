@@ -746,6 +746,7 @@ impl Asteroid {
       let forced = self.timer < 0.; // Forced by Lua or whatever
       self.timer -= dt;
       if self.timer < 0. {
+         let was_fg = self.state == State::Fg;
          match self.state {
             State::Fg => {
                if !forced
@@ -781,6 +782,11 @@ impl Asteroid {
             State::Xx => (),
          }
          self.state = State::next(self.state);
+
+         // Have to untarget if it changed away from Fg
+         if was_fg && self.state != State::Fg {
+            self.untarget();
+         }
       }
 
       if self.scanned {
@@ -929,6 +935,21 @@ impl Asteroid {
       self.state = State::BgToXx;
       self.timer = -1.0;
       self.timer_max = -1.0;
+      self.untarget();
+   }
+
+   /// Clears this asteroid from any pilot targeting it
+   fn untarget(&self) {
+      let (anchor, id) = (self.parent as i32, self.id.as_ffi());
+      for p in pilot::get_all() {
+         let p = p.0.as_ptr();
+         unsafe {
+            if (*p).nav_anchor == anchor && (*p).nav_asteroid == id {
+               (*p).nav_anchor = -1;
+               (*p).nav_asteroid = AsteroidRef::null().as_ffi();
+            }
+         }
+      }
    }
 }
 
@@ -1462,6 +1483,9 @@ impl UserData for LuaAsteroid {
                      )));
                   }
                };
+               if a.state != State::Fg {
+                  a.untarget();
+               }
                Ok(())
             })?
          },
