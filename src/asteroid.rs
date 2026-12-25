@@ -628,7 +628,7 @@ impl Asteroid {
          }
       }
 
-      if let Some(atype) = atype {
+      if let Some(atype) = atype.filter(|t| !t.gfx.is_empty()) {
          let armour = range(atype.armour_min..=atype.armour_max);
          let theta = std::f64::consts::TAU * rng::<f64>();
          let vmod = field.maxspeed * rng::<f64>();
@@ -648,14 +648,7 @@ impl Asteroid {
             unsafe { solid.assume_init() }
          };
          let spin = (1.0 - 2.0 * rng::<f64>()) * field.maxspin;
-         let gfx = {
-            let n = atype.gfx.len();
-            if n == 0 {
-               // TODO should we warn here?
-               return None;
-            }
-            atype.gfx[range(0..n)].clone()
-         };
+         let gfx = atype.gfx[range(0..atype.gfx.len())].clone();
 
          Some(Self {
             id: AsteroidRef::null(),
@@ -1379,22 +1372,21 @@ impl UserData for LuaAsteroid {
             fn get_from_pos(pos: Vector2<f64>) -> mlua::Result<Option<LuaAsteroid>> {
                Ok(if let Some(cur_system) = crate::system::cur() {
                   let fields = cur_system.asteroids();
-                  let l = fields.len();
-                  if l == 0 {
-                     return Ok(None);
-                  }
-                  let parent = range(0..l);
-                  let field = &fields[parent];
-                  let inner = get_inner(field);
-                  let id = inner
-                     .asteroids
-                     .iter()
-                     .filter(|&(_, a)| a.state == State::Fg)
-                     .map(|(k, a)| (k, (a.pos() - pos).norm_squared()))
-                     .min_by(|(_, a), (_, b)| {
-                        a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal)
-                     });
-                  id.map(|id| LuaAsteroid { parent, id: id.0 })
+                  fields
+                     .into_iter()
+                     .enumerate()
+                     .flat_map(|(parent, field)| {
+                        get_inner(field)
+                           .asteroids
+                           .iter()
+                           .filter(|&(_, a)| a.state == State::Fg)
+                           .map(move |(id, a)| {
+                              let d2 = (a.pos() - pos).norm_squared();
+                              (LuaAsteroid { parent, id }, d2)
+                           })
+                     })
+                     .min_by(|(_, a), (_, b)| a.total_cmp(b))
+                     .map(|(ast, _)| ast)
                } else {
                   None
                })
