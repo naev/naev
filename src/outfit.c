@@ -221,7 +221,7 @@ int outfit_gfxStoreLoad( Outfit *o )
    if ( outfit_gfxStoreLoaded( o ) || ( o->gfx_store_path == NULL ) )
       return 0;
 
-   /* Check for absolute pathe. */
+   /* Check for absolute path. */
    if ( o->gfx_store_path[0] == '/' )
       snprintf( filename, sizeof( filename ), "%s", o->gfx_store_path );
    else
@@ -3508,6 +3508,20 @@ static int outfit_parse( Outfit *temp, const char *file )
       // cppcheck-suppress nullPointerRedundantCheck
       WARN( _( "Outfit '%s' has unknown node '%s'" ), temp->name, node->name );
    } while ( xml_nextNode( node ) );
+
+#if DEBUGGING
+   if ( temp->gfx_store_path != NULL ) {
+      char filename[PATH_MAX];
+      if ( temp->gfx_store_path[0] == '/' )
+         snprintf( filename, sizeof( filename ), "%s", temp->gfx_store_path );
+      else
+         snprintf( filename, sizeof( filename ), OUTFIT_GFX_PATH "store/%s",
+                   temp->gfx_store_path );
+      if ( !gl_texExistsPath( filename ) )
+         WARN( "Can not find GFX '%s' for Outfit '%s'!", temp->gfx_store_path,
+               temp->name );
+   }
+#endif /* DEBUGGING */
 
 #define MELEMENT( o, s )                                                       \
    if ( o )                                                                    \
