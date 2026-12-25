@@ -4575,7 +4575,7 @@ static void player_parseShipSlot( xmlNodePtr node, Pilot *ship,
 
    /* Try to get slot by name. */
    if ( slotname != NULL )
-      pilot_getSlotByName( ship, slotname );
+      slot = pilot_getSlotByName( ship, slotname );
 
    /* Default to slot by ID otherwise. */
    if ( slot == NULL )
