@@ -2145,7 +2145,7 @@ void player_brokeHyperspace( void )
    gui_setNav();
    gui_setTarget();
    player_targetSpobSet( -1 );
-   player_targetAsteroidSet( -1, -1 );
+   player_targetAsteroidSet( -1, ASTEROID_NULL );
 
    /* calculates the time it takes, call before space_init */
    t = pilot_hyperspaceDelay( player.p );
@@ -2348,7 +2348,7 @@ void player_targetClear( void )
 {
    // If the asteroid target is invalid, we should first clear it
    if ( ( player.p->nav_asteroid != ASTEROID_NULL ) &&
-        ( ast_getField( player.p->nav_anchor, player.p->nav_asteroid ) !=
+        ( ast_getField( player.p->nav_anchor, player.p->nav_asteroid ) ==
           NULL ) ) {
       player.p->nav_anchor   = -1;
       player.p->nav_asteroid = ASTEROID_NULL;
@@ -2377,7 +2377,7 @@ void player_targetClearAll( void )
 {
    player_targetSpobSet( -1 );
    player_targetHyperspaceSet( -1, 0 );
-   player_targetAsteroidSet( -1, -1 );
+   player_targetAsteroidSet( -1, ASTEROID_NULL );
    player_targetSet( PLAYER_ID );
 }
 
