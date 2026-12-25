@@ -2036,8 +2036,8 @@ void pilot_render( Pilot *p )
             timeleft = e->timer;
             elapsed  = e->elapsed;
          } else if ( eiter->data == e->data ) {
-            timeleft = MAX( e->timer, eiter->timer );
-            elapsed  = MAX( e->elapsed, eiter->elapsed );
+            timeleft = MAX( timeleft, eiter->timer );
+            elapsed  = MAX( elapsed, eiter->elapsed );
          }
       }
 
@@ -3689,7 +3689,7 @@ Pilot *pilot_create( const Ship *ship, const char *name, FactionRef faction,
    /* Pilot creation hook. */
    pilot_runHook( p, PILOT_HOOK_CREATION );
 
-   /* Add to quadtree. */
+   // Add to quadtree. Guaranteed to be added last.
    pilot_addQuadtree( p, array_size( pilot_stack ) - 1 );
 
    NTracingZoneEnd( _ctx );
