@@ -331,7 +331,7 @@ void player_messageRaw( const char *str )
       /* Move pointer. */
       mesg_pointer = ( mesg_pointer + 1 ) % mesg_max;
       if ( mesg_viewpoint != -1 )
-         mesg_viewpoint++;
+         mesg_viewpoint = ( mesg_viewpoint + 1 ) % mesg_max;
       m = &mesg_stack[mesg_pointer];
 
       /* Add the new one */
@@ -963,8 +963,7 @@ static void gui_renderMessages( double dt )
    o  = 0;
    if ( mesg_viewpoint != -1 ) {
       /* Data. */
-      hs = h * (double)conf.mesg_visible / (double)mesg_max;
-      o  = mesg_pointer - mesg_viewpoint;
+      o = mesg_pointer - mesg_viewpoint;
       if ( o < 0 )
          o += mesg_max;
    }
@@ -1022,6 +1021,7 @@ static void gui_renderMessages( double dt )
       gl_renderRect( vx + gui_mesg_w - 10., vy, 10, h, &c );
 
       /* Inside. */
+      hs  = h * (double)conf.mesg_visible / (double)mesg_max;
       c.a = 0.5;
       gl_renderRect(
          vx + gui_mesg_w - 10.,
@@ -1911,7 +1911,7 @@ int gui_load( const char *name )
                "%s\n"
                "Most likely Lua file has improper syntax, please check" ),
             path, luaL_tolstring( naevL, -1, NULL ) );
-      lua_pop( naevL, 1 );
+      lua_pop( naevL, 2 );
       nlua_freeEnv( gui_env );
       gui_env = NULL;
       free( buf );
@@ -2164,9 +2164,10 @@ int gui_handleEvent( SDL_Event *evt )
          lua_pushnumber( naevL, x );
          lua_pushnumber( naevL, y );
          lua_pushboolean( naevL, ( evt->type == SDL_EVENT_MOUSE_BUTTON_DOWN ) );
-         gui_runFunc( "mouse_click", 4, 1 );
-         ret = lua_toboolean( naevL, -1 );
-         lua_pop( naevL, 1 );
+         if ( gui_runFunc( "mouse_click", 4, 1 ) == 0 ) {
+            ret = lua_toboolean( naevL, -1 );
+            lua_pop( naevL, 1 );
+         }
       }
       break;
 
