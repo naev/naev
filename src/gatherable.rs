@@ -14,9 +14,12 @@ use std::sync::atomic::Ordering;
 use std::sync::{LazyLock, Mutex};
 use tracing::instrument;
 
-const NOSCOOP_DELAY: f64 = 2.0;
-
-static NOSCOOP_TIMER: AtomicF64 = AtomicF64::new(0.0);
+/// Time between noscoop messages
+const NOSCOOP_MESSAGE_DELAY: f64 = 2.0;
+/// Message timer
+static NOSCOOP_MESSAGE_TIMER: AtomicF64 = AtomicF64::new(0.0);
+/// Time before it can be picked up
+const SCOOP_DELAY: f64 = 3.0;
 
 #[derive(Debug)]
 /// Represents somethnig floating in space that can be gathered
@@ -29,6 +32,8 @@ pub struct Gatherable {
    vel: Vector2<f64>,
    /// Time to live, will disappear when it's over
    ttl: f64,
+   /// Elapsed time
+   elapsed: f64,
    /// Amount that gets picked up
    quantity: i32,
    /// Whether or not only the player can gather it
@@ -81,6 +86,7 @@ impl Gatherable {
          pos,
          vel,
          ttl,
+         elapsed: 0.,
          quantity,
          player_only,
          sx,
@@ -142,8 +148,8 @@ impl Gatherable {
          }
 
          return true;
-      } else if isplayer && NOSCOOP_TIMER.load(Ordering::Relaxed) > NOSCOOP_DELAY {
-         NOSCOOP_TIMER.store(0.0, Ordering::Relaxed);
+      } else if isplayer && NOSCOOP_MESSAGE_TIMER.load(Ordering::Relaxed) > NOSCOOP_MESSAGE_DELAY {
+         NOSCOOP_MESSAGE_TIMER.store(0.0, Ordering::Relaxed);
          player::message(gettext(
             "Cannot gather material: no more cargo space available.",
          ));
@@ -222,8 +228,8 @@ pub fn render() {
 #[instrument]
 pub fn update(dt: f64) {
    // TODO fetch_add support, maybe use library?
-   let val = NOSCOOP_TIMER.load(Ordering::SeqCst);
-   NOSCOOP_TIMER.store(val + dt, Ordering::SeqCst);
+   let val = NOSCOOP_MESSAGE_TIMER.load(Ordering::SeqCst);
+   NOSCOOP_MESSAGE_TIMER.store(val + dt, Ordering::SeqCst);
 
    let pilot_stack = pilot::get_all_mut();
 
@@ -231,10 +237,16 @@ pub fn update(dt: f64) {
    let (data, query) = manager.split_borrow_mut();
    data.retain(|_, g| {
       g.ttl -= dt;
+      g.elapsed += dt;
       if g.ttl < 0.0 {
          return false;
       }
       g.pos += g.vel * dt;
+
+      // Only allow picking up after a delay
+      if g.elapsed < SCOOP_DELAY {
+         return true;
+      }
 
       if g.player_only {
          if let Some(mut p) = pilot::player()

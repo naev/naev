@@ -14,6 +14,7 @@
 
 #include "array.h"
 #include "commodity.h"
+#include "gatherable.h"
 #include "gui.h"
 #include "log.h"
 #include "rng.h"
@@ -435,28 +436,29 @@ int pilot_cargoRm( Pilot *pilot, CommodityRef cargo, int quantity )
  */
 int pilot_cargoJet( Pilot *p, CommodityRef cargo, int quantity, int simulate )
 {
-   int    n;
-   double px, py, bvx, bvy;
-
    if ( !simulate )
       quantity = pilot_cargoRmRaw( p, cargo, quantity, 0 );
 
-   n   = MAX( 1, RNG( (int)( quantity / 10 ), (int)( quantity / 5 ) ) );
-   px  = p->solid.pos.x;
-   py  = p->solid.pos.y;
-   bvx = p->solid.vel.x;
-   bvy = p->solid.vel.y;
-   for ( int i = 0; i < n; i++ ) {
-      int effect = spfx_get( "cargo" );
+   int n      = quantity;
+   int effect = spfx_get( "cargo" );
+   while ( n > 0 ) {
+      int q = MIN( n, RNG( 2, 4 ) );
 
-      /* Radial distribution gives much nicer results */
-      double r  = RNGF() * 25. - 12.5;
-      double a  = 2. * M_PI * RNGF();
-      double vx = bvx + r * cos( a );
-      double vy = bvy + r * sin( a );
+      // Radial distribution gives much nicer results.
+      double r = RNGF() * 25. - 12.5;
+      double a = 2. * M_PI * RNGF();
 
-      /* Add the cargo effect */
-      spfx_add( effect, px, py, vx, vy, SPFX_LAYER_BACK );
+      // Just give velocity
+      vec2 pos = p->solid.pos;
+      vec2 vel = p->solid.vel;
+      vel.x += r * cos( a );
+      vel.y += r * sin( a );
+
+      spfx_add( effect, pos.x, pos.y, vel.x, vel.y, SPFX_LAYER_BACK );
+      // TODO switch to a gatherable based thing in the future
+      // gatherable_init( cargo, &pos, &vel, -1., q, 1 );
+
+      n -= q;
    }
 
    return quantity;

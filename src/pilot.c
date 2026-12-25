@@ -2625,10 +2625,12 @@ void pilot_update( Pilot *pilot, double dt )
 
             // We do a check here in case the pilot was regenerated.
             if ( pilot_isFlag( pilot, PILOT_EXPLODED ) ) {
-               /* Release cargo */
+               // Release cargo, which is less than looted by a lot
                for ( int i = 0; i < array_size( pilot->commodities ); i++ )
                   pilot_cargoJet( pilot, pilot->commodities[i].commodity,
-                                  pilot->commodities[i].quantity, 1 );
+                                  MIN( 1, pilot->commodities[i].quantity /
+                                             ( 5. + 5. * RNGF() ) ),
+                                  1 );
             }
          }
          /* reset random explosion timer */
@@ -4068,7 +4070,7 @@ void pilot_free( Pilot *p )
    free( p->comm_msg );
 
    /* Free messages. */
-   luaL_unref( naevL, p->messages, LUA_REGISTRYINDEX );
+   luaL_unref( naevL, LUA_REGISTRYINDEX, p->messages );
 
 #if DEBUGGING
    memset( p, 0, sizeof( Pilot ) );
