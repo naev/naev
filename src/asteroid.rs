@@ -648,7 +648,14 @@ impl Asteroid {
             unsafe { solid.assume_init() }
          };
          let spin = (1.0 - 2.0 * rng::<f64>()) * field.maxspin;
-         let gfx = atype.gfx[range(0..atype.gfx.len())].clone();
+         let gfx = {
+            let n = atype.gfx.len();
+            if n == 0 {
+               // TODO should we warn here?
+               return None;
+            }
+            atype.gfx[range(0..n)].clone()
+         };
 
          Some(Self {
             id: AsteroidRef::null(),
