@@ -6,6 +6,7 @@
    * mineral_request: can be sorted based on the base payout
    * bounty_zalek_hijacked: fixed some warnings about not enough cargo space
    * Replaced many placeholder graphics
+   * Other minor bug fixes and changes
    * Spellcheck and translation updates
 
 
