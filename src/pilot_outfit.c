@@ -1418,18 +1418,19 @@ static void temp_cleanup( PilotTemp tmp, Pilot *p )
 /**
  * @brief Wrapper that does all the work for us.
  */
-static void pilot_outfitLRun( Pilot *p,
-                              void ( *const func )( const Pilot     *p,
-                                                    PilotOutfitSlot *po,
-                                                    const void      *data ),
-                              const void *data )
+static int pilot_outfitLRun( Pilot *p,
+                             void ( *const func )( const Pilot     *p,
+                                                   PilotOutfitSlot *po,
+                                                   const void      *data ),
+                             const void *data )
 {
    // Make sure it's valid
    if ( pilot_isFlag( p, PILOT_DELETE ) )
-      return;
+      return 0;
 
    /* If no ID, we'll hackily add a temporary pilot and undo the changes. */
-   PilotTemp tmp = temp_setup( p );
+   PilotTemp tmp      = temp_setup( p );
+   int       modified = pilotoutfit_modified;
 
    pilotoutfit_modified = 0;
    for ( int i = 0; i < array_size( p->outfits ); i++ ) {
@@ -1451,17 +1452,21 @@ static void pilot_outfitLRun( Pilot *p,
 
    /* Some clean up. */
    temp_cleanup( tmp, p );
+   int changed = pilotoutfit_modified;
 
    /* Outfit callbacks may have deleted the pilot. */
-   if ( pilot_isFlag( p, PILOT_DELETE ) )
-      return;
+   if ( pilot_isFlag( p, PILOT_DELETE ) ) {
+      pilotoutfit_modified = modified;
+      return 0;
+   }
 
    /* Recalculate if anything changed. */
-   if ( pilotoutfit_modified ) {
+   if ( changed ) {
       /* TODO pilot_calcStats can be called twice here. */
       pilot_weapSetUpdateOutfitState( p );
       pilot_calcStats( p );
    }
+   return changed;
 }
 static void outfitLRunWarning( const Pilot *p, const Outfit *o,
                                const char *name, const char *error )
@@ -2178,8 +2183,7 @@ static void outfitLOnstealth( const Pilot *pilot, PilotOutfitSlot *po,
  */
 int pilot_outfitLOnstealth( Pilot *pilot )
 {
-   pilot_outfitLRun( pilot, outfitLOnstealth, NULL );
-   return pilotoutfit_modified;
+   return pilot_outfitLRun( pilot, outfitLOnstealth, NULL );
 }
 
 static void outfitLOnscan( const Pilot *pilot, PilotOutfitSlot *po,
