@@ -982,7 +982,7 @@ double pilot_outfitRange( const Pilot *p, const Outfit *o, int falloff )
       double t_accel = ( speed_max - speed ) / accel;
       // Never reaches full speed
       if ( duration < t_accel )
-         return speed * duration + 0.5 * accel * accel * duration;
+         return speed * duration + 0.5 * accel * duration * duration;
 
       double d_accel  = speed * t_accel + 0.5 * accel * t_accel * t_accel;
       double d_cruise = speed_max * ( duration - t_accel );
