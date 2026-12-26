@@ -1757,6 +1757,7 @@ int pilot_outfitLRemove( Pilot *pilot, PilotOutfitSlot *po )
                          luaL_tolstring( naevL, -1, NULL ) );
       lua_pop( naevL, 2 );
       pilot_outfitLunmem( env, oldmem );
+      temp_cleanup( tmp, pilot );
       return -1;
    }
    pilot_outfitLunmem( env, oldmem );
