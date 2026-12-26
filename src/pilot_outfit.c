@@ -1719,6 +1719,7 @@ int pilot_outfitLAdd( Pilot *pilot, PilotOutfitSlot *po )
       outfitLRunWarning( pilot, o, "onadd", luaL_tolstring( naevL, -1, NULL ) );
       lua_pop( naevL, 2 );
       pilot_outfitLunmem( env, oldmem );
+      temp_cleanup( tmp, pilot );
       return -1;
    }
    pilot_outfitLunmem( env, oldmem );
