@@ -3737,8 +3737,9 @@ static int pilot_outfitAddSlot( Pilot *p, const Outfit *o, PilotOutfitSlot *s,
    if ( ret == 0 ) {
       pilot_outfitLInit( p, s );
 
-      /* Add ammo if needed. */
-      pilot_addAmmo( p, s, pilot_maxAmmoO( p, o ) );
+      /* Add ammo if needed, unless outfit removed itself. */
+      if ( s->outfit == o )
+         pilot_addAmmo( p, s, pilot_maxAmmoO( p, o ) );
    }
 
    /* Update GUI if necessary. */
