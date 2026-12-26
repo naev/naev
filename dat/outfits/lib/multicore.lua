@@ -276,7 +276,7 @@ function multicore.init( params, setfunc )
                tfs.append(p:shipMemory(), {"history"}, (sign==-1 and "u" or "") .. 'eq_' .. tostring(po:id()))
             end
             if secondary then
-               p:outfitMessageSlot("engines", "here", {id = id, sign = sign, t = mystats(po, sign)})
+               p:outfitMessageSlot("engines", "here", {id = id, sign = sign, t = mystats(po, sign), off = mem.off})
             else
                local sh = p:ship()
                sh = sh and sh:getSlots()
@@ -317,6 +317,7 @@ function multicore.init( params, setfunc )
 
    local init_old = init
    function init( p, po )
+      mem.gathered_data = nil -- rebuilt by equip() and pliz message
       equip(p, po, 1)
       if init_old then
          init_old(p, po)
@@ -335,7 +336,7 @@ function multicore.init( params, setfunc )
             tfs.append(p:shipMemory(), {"history"}, '>' .. msg .. '_' .. tostring(po:id()))
          end
          if msg == "pliz" then
-            p:outfitMessageSlot("engines", "here", {id = po:id(), sign = dat, t = mystats(po, dat)})
+            p:outfitMessageSlot("engines", "here", {id = po:id(), sign = dat, t = mystats(po, dat), off = mem.off})
          elseif is_secondary(po) then
             warn('message "'.. msg ..'" send to secondary (ignored)')
          elseif msg == "halt" then
@@ -347,6 +348,9 @@ function multicore.init( params, setfunc )
             return multiengines.engine_stats(mem.gathered_data, dat)
          elseif msg == "here" then
             multiengines.decl_engine_stats(mem.gathered_data, dat.id, dat.sign, dat.t)
+            if dat.sign ~= -1 then
+               multiengines.halt_n(mem.gathered_data, dat.id, dat.off == true)
+            end
          elseif msg == "done" then
             multiengines.refresh(mem.gathered_data, po, true)
             multicore.set(p, po)
@@ -420,6 +424,7 @@ function multicore.setworkingstatus( p, po, on )
       else
          off = not on
       end
+      mem.off = off
       p:outfitMessageSlot("engines", "halt", {id=id, off=off})
    end
 end
