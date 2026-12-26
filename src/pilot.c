@@ -3555,7 +3555,7 @@ static void pilot_init( Pilot *pilot, const Ship *ship, const char *name,
    if ( pilot_isFlagRaw( flags, PILOT_TAKEOFF ) ) {
       pilot->landing_delay = CTS.PILOT_TAKEOFF_DELAY * pilot->ship->dt_default;
       pilot->ptimer        = pilot->landing_delay;
-      if ( pilot->landing_delay > 0 )
+      if ( pilot->landing_delay <= 0. )
          pilot_rmFlag( pilot, PILOT_TAKEOFF );
    }
 
