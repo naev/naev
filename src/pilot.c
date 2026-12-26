@@ -1443,13 +1443,15 @@ double pilot_hit( Pilot *p, const Solid *w, const Pilot *pshooter,
       /* Leak some disabling damage through the remaining bit of shields. */
       ddis = disable * ( 1. - dmod ) *
              ( 0.5 + ( 0.5 - ( start / p->shield_max / 4. ) ) );
-      p->stress += ddis;
 
       /* Reduce stress as armour is eaten away. */
       // p->stress  *= (p->armour - dmod * damage_armour) / p->armour;
       tdarmour = dmod * damage_armour;
       p->armour -= tdarmour;
-      p->stress += dmod * disable;
+      ddis += dmod * disable;
+
+      // Increase stress
+      p->stress += ddis;
 
       /* Increment shield timer or time before shield regeneration kicks in. */
       if ( reset ) {
