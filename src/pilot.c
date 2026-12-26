@@ -2628,7 +2628,7 @@ void pilot_update( Pilot *pilot, double dt )
                // Release cargo, which is less than looted by a lot
                for ( int i = 0; i < array_size( pilot->commodities ); i++ )
                   pilot_cargoJet( pilot, pilot->commodities[i].commodity,
-                                  MIN( 1, pilot->commodities[i].quantity /
+                                  MAX( 1, pilot->commodities[i].quantity /
                                              ( 5. + 5. * RNGF() ) ),
                                   1 );
             }

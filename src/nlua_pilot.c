@@ -5299,7 +5299,7 @@ static int pilotL_cargoRmHelper( lua_State *L, int jet )
                q += com->quantity;
                pilot_cargoJet( cur_pilot, com->commodity, com->quantity, 1 );
                // pilot_cargoJet( cur_pilot, com->commodity,
-               //       MIN( 1, com->quantity / (5. + 5.*RNGF())), 1 );
+               //       MAX( 1, com->quantity / (5. + 5.*RNGF())), 1 );
             }
             lua_pushnumber( L, q );
          } else {
