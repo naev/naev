@@ -474,12 +474,8 @@ static void gui_renderTargetReticles( const SimpleShader *shd, double x,
  */
 static void gui_renderPilotTarget( void )
 {
-   Pilot          *p;
+   const Pilot    *p;
    const glColour *c;
-
-   /* Player is most likely dead. */
-   if ( gui_target_pilot == NULL )
-      return;
 
    /* Get the target. */
    if ( player.p->target != PLAYER_ID )
@@ -1221,8 +1217,8 @@ void gui_renderAsteroid( const Asteroid *a, double w, double h, double res,
    }
 
    /* Draw square. */
-   px = MAX( x - sx, -w );
-   py = MAX( y - sy, -h );
+   px = MAX( x, -w );
+   py = MAX( y, -h );
    r  = ( sx + sy ) / 2.0 + 1.5;
    if ( isfinite( render_radius ) &&
         pow2( x ) + pow2( y ) > pow2( render_radius - r ) ) {
