@@ -710,7 +710,7 @@ int pilot_reportSpaceworthy( const Pilot *p, char *buf, int bufSize )
       return ret;
 
    /* Buffer is full, lets write that there is more then what's copied */
-   if ( pos > bufSize - 1 ) {
+   if ( pos >= bufSize - 1 ) {
       buf[bufSize - 4] = '.';
       buf[bufSize - 3] = '.';
       buf[bufSize - 2] = '.';
