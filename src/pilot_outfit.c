@@ -249,11 +249,13 @@ int pilot_dock( Pilot *p, Pilot *target )
          break;
    }
    /* Not found as pilot's escorts. */
-   if ( i >= array_size( target->escorts ) )
+   if ( i >= array_size( target->escorts ) ) {
       WARN( _( "Docking pilot '%s' not found in pilot '%s's escort list!" ),
             target->name, p->name );
-   /* Remove escort pilot. */
-   escort_rmListIndex( target, i );
+   } else {
+      // Remove escort pilot.
+      escort_rmListIndex( target, i );
+   }
 
    /* Destroy the pilot. */
    pilot_delete( p );
