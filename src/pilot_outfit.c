@@ -1938,7 +1938,7 @@ static void outfitLOnhit( const Pilot *pilot, PilotOutfitSlot *po,
    lua_pushpilotoutfit( naevL, po );                              /* f, p, po */
    lua_pushnumber( naevL, odat->armour );  /* f, p, po, a */
    lua_pushnumber( naevL, odat->shield );  /* f, p, po, a, s */
-   lua_pushnumber( naevL, odat->shield );  /* f, p, po, a, s, d */
+   lua_pushnumber( naevL, odat->disable ); /* f, p, po, a, s, d */
    lua_pushpilot( naevL, odat->attacker ); /* f, p, po, a, s, d, attacker */
    lua_pushvector( naevL, *odat->pos );
    if ( nlua_pcall( env, 7, 0 ) ) { /* */
