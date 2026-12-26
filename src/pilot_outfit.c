@@ -2435,13 +2435,13 @@ static void outfitLOnkeydoubletap( const Pilot *pilot, PilotOutfitSlot *po,
       outfitLRunWarning( pilot, o, "keydoubletap",
                          luaL_tolstring( naevL, -1, NULL ) );
       lua_pop( naevL, 2 );
+   } else {
+      /* Broke stealth. */
+      if ( ( po->state == PILOT_OUTFIT_ON ) || lua_toboolean( naevL, -1 ) )
+         stealth_break = 1;
+      lua_pop( naevL, 1 );
    }
    pilot_outfitLunmem( env, oldmem );
-
-   /* Broke stealth. */
-   if ( ( po->state == PILOT_OUTFIT_ON ) || lua_toboolean( naevL, -1 ) )
-      stealth_break = 1;
-   lua_pop( naevL, 1 );
 }
 void pilot_outfitLOnkeydoubletap( Pilot *pilot, OutfitKey key )
 {
