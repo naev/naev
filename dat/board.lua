@@ -505,7 +505,7 @@ You will still have to escort the ship and land with it to perform the repairs t
 
    luatk.yesno( _("Capture Ship?"), capturemsg,
       function ()
-         luatk.msg(_([[Ship Taken Over]]),fmt.f(_([[You have taken over the {shp}. You will still have to escort the ship to an spaceport with refuelling capabilities to complete the capture and then pay the reparation fee of {amount}.]]),
+         luatk.msg(_([[Ship Taken Over]]),fmt.f(_([[You have taken over the {shp}. You will still have to escort the ship to an spaceport with refuelling capabilities to complete the capture and then pay the repair fee of {amount}.]]),
             {shp=board_plt:name(),amount=fmt.credits(cost)}))
 
          -- Faction hit
