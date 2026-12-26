@@ -2619,6 +2619,7 @@ static int pilotL_outfitsEquip( lua_State *L )
       if ( !lua_toboolean( L, -1 ) ) {
          if ( remove )
             ret |= pilot_rmOutfitRaw( p, p->outfits[i - 1] );
+         lua_pop( L, 1 );
          continue;
       }
 
