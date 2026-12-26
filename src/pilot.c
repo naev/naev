@@ -3489,9 +3489,6 @@ static void pilot_init( Pilot *pilot, const Ship *ship, const char *name,
       pilot_outfitLOutfitChange( pilot );
    }
 
-   /* Initialize outfits if applicable. */
-   pilot_outfitLInitAll( pilot );
-
    /* We must set the weapon auto in case some of the outfits had a default
     * weapon equipped. */
    // pilot_weaponAuto( pilot );
