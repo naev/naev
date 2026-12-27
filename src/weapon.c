@@ -1639,10 +1639,10 @@ static void weapon_hitExplode( Weapon *w, const Damage *dmg, double radius,
          wchit.w         = whit;
          wchit.explosion = 0;
          wchit.beam      = 0;
-         wchit.gfx       = outfit_gfx( w->outfit );
+         wchit.gfx       = outfit_gfx( whit->outfit );
          if ( wchit.gfx->tex != NULL ) {
-            wchit.polygon  = outfit_plg( w->outfit );
-            wchit.polyview = poly_view( wchit.polygon, w->solid.dir );
+            wchit.polygon  = outfit_plg( whit->outfit );
+            wchit.polyview = poly_view( wchit.polygon, whit->solid.dir );
             wchit.range =
                wchit.gfx->size; /* Range is set to size in this case. */
          } else {
