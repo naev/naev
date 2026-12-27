@@ -303,7 +303,7 @@ void pilot_weapSetUpdate( Pilot *p )
          int s = 0;
          for ( int j = 0; j < i; j++ ) {
             const PilotOutfitSlot *posj = p->outfits[j];
-            if ( posj->flags != PILOTOUTFIT_ISON )
+            if ( !( posj->flags & PILOTOUTFIT_ISON ) )
                continue;
             /* Found a match. */
             if ( posj->outfit == o ) {
