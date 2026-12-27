@@ -3091,9 +3091,8 @@ static void outfit_parseSMap( Outfit *temp, const xmlNodePtr parent )
                WARN( _( "Outfit '%s' has unknown node '%s'" ), temp->name,
                      cur->name );
          } while ( xml_nextNode( cur ) );
+         // TODO do we need this short_desc? Not used anywhere I think
       } else if ( xml_isNode( node, "short_desc" ) ) {
-         free( temp->summary_raw );
-         temp->summary_raw = calloc( OUTFIT_SHORTDESC_MAX, 1 );
          snprintf( temp->summary_raw, OUTFIT_SHORTDESC_MAX, "%s",
                    xml_get( node ) );
       } else if ( xml_isNode( node, "all" ) ) { /* Add everything to the map */
