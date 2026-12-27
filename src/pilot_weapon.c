@@ -327,21 +327,29 @@ void pilot_weapSetUpdate( Pilot *p )
       time = weapon_targetFlyTime( o, p, &wt );
 
       /* Only "inrange" outfits.
-       * XXX for simplicity we are using pilot position / velocity instead of
+       * TODO for simplicity we are using pilot position / velocity instead of
        * mount point, which might be a bit off. */
       if ( ( pos->flags & PILOTOUTFIT_INRANGE ) && !outfit_isFighterBay( o ) ) {
          /* Check range for different types. */
          if ( time <= 0. ) /* Beam will have a fly time of INFINITY in range, or
                               -1. otherwise. */
             continue;
-         // TODO fix this stuff to be consistent
-         else if ( outfit_isBolt( o ) ) {
-            if ( pilot_outfitRange( p, o, 0 ) / outfit_speed( o ) < time )
-               continue;
-         } else if ( outfit_isLauncher( o ) ) {
-            if ( outfit_launcherDuration( o ) * p->stats.launch_range *
-                    p->stats.weapon_range <
-                 time )
+         else if ( outfit_isBolt( o ) || outfit_isLauncher( o ) ) {
+            // Duplicated code in weapon_createMunition(), TODO simplify
+            double range_mod, speed_mod;
+            if ( outfit_isLauncher( o ) ) {
+               range_mod = p->stats.launch_range;
+               speed_mod = p->stats.launch_speed;
+            } else if ( outfit_isTurret( o ) ) {
+               range_mod = p->stats.tur_range;
+               speed_mod = p->stats.tur_speed;
+            } else {
+               range_mod = p->stats.fwd_range;
+               speed_mod = p->stats.fwd_speed;
+            }
+            range_mod *= p->stats.weapon_range;
+            speed_mod *= p->stats.weapon_speed;
+            if ( outfit_launcherDuration( o ) * range_mod / speed_mod < time )
                continue;
          }
 
