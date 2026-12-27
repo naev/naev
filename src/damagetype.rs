@@ -277,6 +277,7 @@ pub extern "C" fn dtype_calcDamage(
          unsafe { *darmour = dt.armour_mod * (*dmg).damage * absorb * mult }
       }
    } else {
+      warn!("damage type has invalid id {}!", unsafe{ (*dmg).type } );
       if !dshield.is_null() {
          unsafe {
             *dshield = 0.;
