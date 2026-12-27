@@ -3696,7 +3696,8 @@ int outfit_load( void )
                luaL_tolstring( naevL, -1, NULL ) );
          lua_pop( naevL, 2 );
          nlua_freeEnv( o->lua_env );
-         free( dat );
+         if ( o->lua_file != NULL )
+            free( dat );
          o->lua_env = NULL;
          continue;
       }
