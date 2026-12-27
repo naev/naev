@@ -1291,7 +1291,7 @@ static void weapon_updateCollide( Weapon *w, double dt )
             int             coll;
             WeaponHit       hit;
 
-            if ( ( ast == NULL ) || ast_state( a ) != ASTEROID_FG )
+            if ( ( a == NULL ) || ast_state( a ) != ASTEROID_FG )
                continue;
 
             CollPolyView *rpoly = ast_poly( a );
