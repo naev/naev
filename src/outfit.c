@@ -2903,9 +2903,9 @@ static void outfit_parseSAfterburner( Outfit *temp, const xmlNodePtr parent )
    size_t     l;
    xmlNodePtr node = parent->children;
 
-   /* must be >= 1. */
-   temp->u.afb.accel = 1.;
-   temp->u.afb.speed = 1.;
+   // Treated as increase, 0 means no increase
+   temp->u.afb.accel = 0.;
+   temp->u.afb.speed = 0.;
 
    do { /* parse the data */
       xml_onlyNodes( node );
