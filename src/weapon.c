@@ -1172,8 +1172,8 @@ static void weapon_updateCollide( Weapon *w, double dt )
       /* Determine quadtree location. */
       x  = round( w->solid.pos.x );
       y  = round( w->solid.pos.y );
-      px = x + round( w->solid.pre.x );
-      py = y + round( w->solid.pre.y );
+      px = round( w->solid.pre.x );
+      py = round( w->solid.pre.y );
       w2 = ceil( wc.range * 0.5 );
       h2 = ceil( wc.range * 0.5 );
       x1 = MIN( x, px ) - w2;
