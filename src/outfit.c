@@ -3123,7 +3123,7 @@ static void outfit_parseSMap( Outfit *temp, const xmlNodePtr parent )
    if ( o )                                                                    \
    WARN( _( "Outfit '%s' missing/invalid '%s' element" ), temp->name, s )
    /**< Define to help check for data errors. */
-   MELEMENT( temp->mass != 0., "cpu" );
+   MELEMENT( temp->mass != 0., "mass" );
    MELEMENT( temp->cpu != 0., "cpu" );
 #undef MELEMENT
 }
