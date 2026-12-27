@@ -622,6 +622,16 @@ const char *outfit_getPrice( const Outfit *outfit, unsigned int q,
    static char youhave[STRMAX_SHORT];
    static char cantbuyreason[STRMAX_SHORT];
    static char cantsellreason[STRMAX_SHORT];
+
+   // Initialize outputs
+   if ( player_has != NULL )
+      *player_has = NULL;
+   if ( reason_cantbuy != NULL )
+      *reason_cantbuy = NULL;
+   if ( reason_cantsell != NULL )
+      *reason_cantsell = NULL;
+
+   // Case no Lua
    if ( outfit->lua_price == LUA_NOREF ) {
       price2str( pricestr, outfit->price * q, player.p->credits, 2 );
       *price   = outfit->price * q;
@@ -631,30 +641,25 @@ const char *outfit_getPrice( const Outfit *outfit, unsigned int q,
          *player_has = NULL;
       return pricestr;
    }
-   const char *str;
 
+   // Deal with Lua
    lua_rawgeti( naevL, LUA_REGISTRYINDEX, outfit->lua_price );
    lua_pushinteger( naevL, q );
    if ( nlua_pcall( outfit->lua_env, 1, 4 ) ) { /* */
       WARN( _( "Outfit '%s' failed to run '%s':\n%s" ), outfit->name, "price",
             luaL_tolstring( naevL, -1, NULL ) );
-      *price   = 0;
-      *canbuy  = 0;
-      *cansell = 0;
-      if ( player_has != NULL )
-         *player_has = NULL;
-      if ( reason_cantbuy != NULL )
-         *reason_cantbuy = NULL;
-      if ( reason_cantsell != NULL )
-         *reason_cantsell = NULL;
+      pricestr[0] = '\0';
+      *price      = 0;
+      *canbuy     = 0;
+      *cansell    = 0;
       lua_pop( naevL, 2 );
       return pricestr;
    }
 
-   str      = luaL_checkstring( naevL, -4 );
-   *price   = 0;
-   *canbuy  = lua_isboolean( naevL, -3 ) && lua_toboolean( naevL, -3 );
-   *cansell = lua_isboolean( naevL, -2 ) && lua_toboolean( naevL, -2 );
+   const char *str = luaL_checkstring( naevL, -4 );
+   *price          = 0;
+   *canbuy         = lua_isboolean( naevL, -3 ) && lua_toboolean( naevL, -3 );
+   *cansell        = lua_isboolean( naevL, -2 ) && lua_toboolean( naevL, -2 );
    // Colour red if can't buy
    if ( !*canbuy )
       snprintf( pricestr, sizeof( pricestr ) - 1, "#r%s#0", str );
