@@ -4078,7 +4078,7 @@ static int os_printD( char *buffer, int i, double value, const t_os_stat *opts )
    if ( opts->hide_zero && fabs( value ) < 1e-2 )
       return i;
 
-   if ( value > 1. )
+   if ( fabs( value ) > 1. )
       precision = opts->precision;
    else
       precision = MAX( opts->precision, 2 );
