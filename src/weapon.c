@@ -1326,6 +1326,10 @@ static void weapon_updateCollide( Weapon *w, double dt )
          int             coll;
          WeaponHit       hit;
 
+         // Skip itself and anything already destroyed.
+         if ( ( whit == w ) || weapon_isFlag( whit, WEAPON_FLAG_DESTROYED ) )
+            continue;
+
          /* We can only hit ammo weapons, so no beams. */
          wchit.w         = whit;
          wchit.explosion = 0;
