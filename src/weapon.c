@@ -550,11 +550,11 @@ static void think_beam( Weapon *w, double dt )
    default:
       break;
    }
-   if ( slot->inrange && tpos == NULL )
+   if ( ( slot->flags & PILOTOUTFIT_INRANGE ) && tpos == NULL )
       turn_off = 1;
 
    /* Check the beam is still in range. */
-   if ( !turn_off && slot->inrange ) {
+   if ( !turn_off && ( slot->flags & PILOTOUTFIT_INRANGE ) ) {
       turn_off = 1;
       if ( vec2_dist( &p->solid.pos, tpos ) <=
            outfit_range( slot->outfit ) * w->range_mod )
