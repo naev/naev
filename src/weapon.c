@@ -2013,7 +2013,7 @@ int weapon_inArc( const Outfit *o, const Pilot *parent, const Target *target,
       case TARGET_PILOT: {
          const Pilot *pilot_target = pilot_get( target->u.id );
          if ( pilot_target == NULL )
-            return dir;
+            return 0;
          target_pos = &pilot_target->solid.pos;
       } break;
 
@@ -2030,13 +2030,13 @@ int weapon_inArc( const Outfit *o, const Pilot *parent, const Target *target,
       case TARGET_WEAPON: {
          const Weapon *wtarget = weapon_getID( target->u.id );
          if ( wtarget == NULL )
-            return dir;
+            return 0;
          target_pos = &wtarget->solid.pos;
       } break;
 
       // case TARGET_NONE:
       default:
-         return dir;
+         return 0;
       }
       x   = target_pos->x - pos->x;
       y   = target_pos->y - pos->y;
@@ -2081,7 +2081,7 @@ static double weapon_aimTurretAngle( const Outfit *outfit, const Pilot *parent,
          &cur_system->asteroids[target->u.ast.anchor];
       const Asteroid *ast = ast_get( field, target->u.ast.asteroid );
       if ( ast == NULL )
-         return 0.0;
+         return 0;
       const Solid *sol = ast_solid( ast );
       target_pos       = &sol->pos;
       target_vel       = &sol->vel;
