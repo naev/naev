@@ -276,5 +276,16 @@ pub extern "C" fn dtype_calcDamage(
          let mult = get_stat(dt.armour_stat, ss);
          unsafe { *darmour = dt.armour_mod * (*dmg).damage * absorb * mult }
       }
+   } else {
+      if !dshield.is_null() {
+         unsafe {
+            *dshield = 0.;
+         }
+      }
+      if !darmour.is_null() {
+         unsafe {
+            *darmour = 0.;
+         }
+      }
    }
 }
