@@ -3504,14 +3504,14 @@ static int outfit_parse( Outfit *temp, const char *file )
          else if ( outfit_isLicense( temp ) )
             outfit_parseSLicense( temp, node );
 
-         /* Sort stats. */
-         ss_sort( &temp->stats );
-
          continue;
       }
       // cppcheck-suppress nullPointerRedundantCheck
       WARN( _( "Outfit '%s' has unknown node '%s'" ), temp->name, node->name );
    } while ( xml_nextNode( node ) );
+
+   // Sort stats.
+   ss_sort( &temp->stats );
 
 #if DEBUGGING
    if ( temp->gfx_store_path != NULL ) {
