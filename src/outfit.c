@@ -3820,7 +3820,8 @@ int outfit_load( void )
    qsort( outfit_names, noutfits, sizeof( char * ), strsort );
    for ( int i = 0; i < ( noutfits - 1 ); i++ ) {
       start = i;
-      while ( strcmp( outfit_names[i], outfit_names[i + 1] ) == 0 )
+      while ( ( i + 1 < noutfits ) &&
+              strcmp( outfit_names[i], outfit_names[i + 1] ) == 0 )
          i++;
 
       if ( i == start )
