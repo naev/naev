@@ -1639,6 +1639,10 @@ static void weapon_hitExplode( Weapon *w, const Damage *dmg, double radius,
          vec2            crash[2];
          int             coll;
 
+         // Skip itself and anything already destroyed.
+         if ( ( whit == w ) || weapon_isFlag( whit, WEAPON_FLAG_DESTROYED ) )
+            continue;
+
          /* We can only hit ammo weapons, so no beams. */
          wchit.w         = whit;
          wchit.explosion = 0;
