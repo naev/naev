@@ -2680,7 +2680,7 @@ static void outfit_parseSMunition( Outfit *temp, const xmlNodePtr parent )
    if ( ( range > 0. ) && ( temp->u.mnt.duration > 0. ) )
       WARN( "Outfit '%s' has both 'range' and 'duration' specified!",
             temp->name );
-   if ( ( falloff > 0. ) && ( temp->u.mnt.falloff > 03 ) )
+   if ( ( falloff > 0. ) && ( temp->u.mnt.falloff > 0. ) )
       WARN( "Outfit '%s' has both 'falloff' and 'duration_falloff' specified!",
             temp->name );
 
@@ -2835,7 +2835,7 @@ static void outfit_parseSMunition( Outfit *temp, const xmlNodePtr parent )
                 temp->u.mnt.speed_max == 0,
              "speed_max" );
    MELEMENT( !outfit_isProp( temp, OUTFIT_PROP_SHOOT_DRY ) &&
-                temp->u.mnt.duration == 0,
+                temp->u.mnt.duration <= 0,
              "duration" );
    MELEMENT( temp->u.mnt.dmg.damage == 0, "damage" );
    /*MELEMENT(temp->u.mnt.energy==0.,"energy");*/
