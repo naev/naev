@@ -4071,9 +4071,8 @@ void outfit_free( void )
  */
 static int os_printD( char *buffer, int i, double value, const t_os_stat *opts )
 {
-   const int MAXLEN = OUTFIT_SHORTDESC_MAX - i;
-   int       precision;
-   char      buf[NUM2STRLEN];
+   int  precision;
+   char buf[NUM2STRLEN];
 
    if ( opts->hide_zero && fabs( value ) < 1e-2 )
       return i;
@@ -4083,9 +4082,9 @@ static int os_printD( char *buffer, int i, double value, const t_os_stat *opts )
    else
       precision = MAX( opts->precision, 2 );
 
-   i += scnprintf( buffer + i, MAXLEN, "\n" );
+   i += scnprintf( buffer + i, OUTFIT_SHORTDESC_MAX - i, "\n" );
    if ( opts->colour )
-      i += scnprintf( buffer + i, MAXLEN,
+      i += scnprintf( buffer + i, OUTFIT_SHORTDESC_MAX - i,
                       value > opts->colour_threshold   ? "#g"
                       : value < opts->colour_threshold ? "#r"
                                                        : "" );
@@ -4094,10 +4093,11 @@ static int os_printD( char *buffer, int i, double value, const t_os_stat *opts )
     * also specifies a space, and the TeX typesetting system encourages using
     * one. */
    num2str( buf, value, precision );
-   i += scnprintf( buffer + i, MAXLEN, p_( "outfitstats", "%s: %s %s" ),
-                   _( opts->name ), buf, opts->unit ? _( opts->unit ) : "" );
+   i += scnprintf( buffer + i, OUTFIT_SHORTDESC_MAX - i,
+                   p_( "outfitstats", "%s: %s %s" ), _( opts->name ), buf,
+                   opts->unit ? _( opts->unit ) : "" );
    if ( opts->colour )
-      i += scnprintf( buffer + i, MAXLEN, "#0" );
+      i += scnprintf( buffer + i, OUTFIT_SHORTDESC_MAX - i, "#0" );
    return i;
 }
 
