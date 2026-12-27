@@ -2443,7 +2443,7 @@ static double duration_from_range( double range, double speed, double speed_max,
    }
 
    double t_accel = MAX( 0.0, ( speed_max - speed ) / accel );
-   double d_accel = speed_max * t_accel + 0.5 * accel * t_accel * t_accel;
+   double d_accel = speed * t_accel + 0.5 * accel * t_accel * t_accel;
    // Never reaches max speed
    if ( range <= d_accel ) {
       // Solve quadratic: 0.5 a t^2 + v0 t - d = 0
