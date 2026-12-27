@@ -86,22 +86,22 @@ impl DamageType {
          if !node.is_element() {
             continue;
          }
-         fn stat_offset(name: &str) -> Option<Stat> {
-            let cname = CString::new(name).unwrap();
+         fn stat_offset(name: &str) -> Result<Stat> {
+            let cname = CString::new(name)?;
             let sstype = unsafe { naevc::ss_typeFromName(cname.as_ptr()) };
             if sstype == naevc::ShipStatsType_SS_TYPE_NIL {
-               return None;
+               anyhow::bail!("ship stat '{name}' not found");
             }
             let o = unsafe { naevc::ss_offsetFromType(sstype) };
-            Some(Stat(o))
+            Ok(Stat(o))
          }
          match node.tag_name().name().to_lowercase().as_str() {
             "shield" => {
-               dt.shield_stat = node.attribute("stat").and_then(stat_offset);
+               dt.shield_stat = node.attribute("stat").map(stat_offset).transpose()?;
                dt.shield_mod = nxml::node_f64(node)?
             }
             "armour" => {
-               dt.armour_stat = node.attribute("stat").and_then(stat_offset);
+               dt.armour_stat = node.attribute("stat").map(stat_offset).transpose()?;
                dt.armour_mod = nxml::node_f64(node)?
             }
             "knockback" => {
