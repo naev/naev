@@ -74,10 +74,12 @@ impl DamageType {
       });
       let cname = CString::new(name.clone())?;
       let display = root.attribute("display").map(|n| n.to_string());
+      let cdisplay = display.as_deref().and_then(|s| CString::new(s).ok());
       let mut dt = DamageType {
          name,
          cname,
          display,
+         cdisplay,
          ..DamageType::default()
       };
       for node in root.children() {
