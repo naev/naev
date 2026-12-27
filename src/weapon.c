@@ -2141,7 +2141,8 @@ static double weapon_aimTurretAngle( const Outfit *outfit, const Pilot *parent,
 
    /* For unguided rockets: use a FD quasi-Newton algorithm to aim better. */
    if ( outfit_isLauncher( outfit ) && outfit_launcherAccel( outfit ) > 0. ) {
-      double vmin = outfit_launcherSpeed( outfit ) * parent->stats.launch_speed;
+      double vmin = outfit_launcherSpeed( outfit ) *
+                    parent->stats.weapon_speed * parent->stats.launch_speed;
 
       if ( vmin > 0. ) {
          /* Get various details. */
