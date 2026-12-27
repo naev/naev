@@ -3482,7 +3482,7 @@ static int outfit_parse( Outfit *temp, const char *file )
             outfit_parseSFighterBay( temp, node );
          else if ( outfit_isMap( temp ) ) {
             temp->u.map =
-               malloc( sizeof( OutfitMapData_t ) ); /**< deal with maps after
+               calloc( 1, sizeof( OutfitMapData_t ) ); /**< deal with maps after
                                                        the universe is loaded */
             temp->slot.type = OUTFIT_SLOT_NA;
             temp->slot.size = OUTFIT_SLOT_SIZE_NA;
