@@ -997,7 +997,7 @@ int outfit_amount( const Outfit *o )
       return o->u.bay.amount;
    return 0;
 }
-int outfit_reloadTime( const Outfit *o )
+double outfit_reloadTime( const Outfit *o )
 {
    if ( outfit_isMunition( o ) )
       return o->u.mnt.reload_time;

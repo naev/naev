@@ -569,7 +569,7 @@ double              outfit_recoil( const Outfit *o );
 double              outfit_radius( const Outfit *o );
 double              outfit_delay( const Outfit *o );
 int                 outfit_amount( const Outfit *o );
-int                 outfit_reloadTime( const Outfit *o );
+double              outfit_reloadTime( const Outfit *o );
 double              outfit_energy( const Outfit *o );
 double              outfit_cpu( const Outfit *o );
 double              outfit_rangeRaw( const Outfit *o );
