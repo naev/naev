@@ -2585,8 +2585,8 @@ static int weapon_create( Weapon *w, PilotOutfitSlot *po, const Outfit *ref,
          w->dam_as_dis_mod = parent->stats.tur_dam_as_dis;
          w->range_mod = parent->stats.tur_range * parent->stats.weapon_range;
       }
-      w->dam_as_dis_mod *= parent->stats.weapon_dam_as_dis;
-      w->dam_as_dis_mod = CLAMP( 0., 1., w->dam_as_dis_mod - 1. );
+      w->dam_as_dis_mod += parent->stats.weapon_dam_as_dis - 1.;
+      w->dam_as_dis_mod = CLAMP( 0., 1., w->dam_as_dis_mod );
       break;
 
    /* just dump it where the player is */
