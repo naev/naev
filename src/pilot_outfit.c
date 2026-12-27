@@ -964,15 +964,18 @@ double pilot_outfitRange( const Pilot *p, const Outfit *o, int falloff )
       double speed     = outfit_launcherSpeed( o );
       double speed_max = outfit_launcherSpeedMax( o );
       if ( p != NULL ) {
-         double speed_mod = p->stats.launch_speed * p->stats.weapon_speed;
+         double speed_mod = p->stats.weapon_speed;
          if ( outfit_isLauncher( o ) ) {
             duration *= p->stats.launch_range;
+            speed_mod *= p->stats.launch_speed;
          } else if ( outfit_isTurret( o ) ) {
             duration *= p->stats.tur_range;
+            speed_mod *= p->stats.tur_speed;
          } else {
             duration *= p->stats.fwd_range;
+            speed_mod *= p->stats.fwd_speed;
          }
-         duration *= p->stats.weapon_range;
+         duration *= p->stats.weapon_range / speed_mod;
          speed *= speed_mod;
          accel *= p->stats.launch_accel;
          speed_max *= speed_mod;
