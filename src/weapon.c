@@ -1609,7 +1609,7 @@ static void weapon_hitExplode( Weapon *w, const Damage *dmg, double radius,
             const Asteroid *a = ast_get( ast, hits[j] );
             vec2            crash[2];
             int             coll;
-            if ( ( ast == NULL ) || ast_state( a ) != ASTEROID_FG )
+            if ( ( a == NULL ) || ast_state( a ) != ASTEROID_FG )
                continue;
 
             const Solid  *s     = ast_solid( a );
