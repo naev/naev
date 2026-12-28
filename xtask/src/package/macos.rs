@@ -132,7 +132,7 @@ fn app(job: &Job) -> Result<PathBuf> {
       let install =
          InstallArgs::game(None, app.clone(), job.args.build.for_target(triple)).app_bundle();
       crate::install::install(job.root, job.target, job.data_dir, job.metadata, &install)?;
-      bundle_dylibs(&app, triple)?;
+      bundle_dylibs(job.root, &app, triple)?;
       thin.push(app);
    }
 
@@ -195,7 +195,7 @@ fn executable(app: &Path) -> PathBuf {
 
 /// Copies every dylib the executable loads, other than the system's, into Contents/Frameworks,
 /// and points each load at @rpath.
-fn bundle_dylibs(app: &Path, triple: &str) -> Result<()> {
+fn bundle_dylibs(root: &Path, app: &Path, triple: &str) -> Result<()> {
    let frameworks = app.join("Contents/Frameworks");
    fs::create_dir_all(&frameworks).with_context(|| format!("creating {}", frameworks.display()))?;
    let exe = executable(app);
@@ -248,6 +248,7 @@ fn bundle_dylibs(app: &Path, triple: &str) -> Result<()> {
       rewrite.arg(&file);
       run(rewrite, "install_name_tool")?;
    }
+   crate::notices::check_bundled(root, bundled.iter().map(String::as_str))?;
    println!("bundled {} dylibs for {triple}", bundled.len());
    Ok(())
 }

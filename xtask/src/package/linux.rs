@@ -238,3 +238,15 @@ fn fetch(tool: &Tool, dir: &Path, arch: &str) -> Result<PathBuf> {
    fs::rename(&partial, &path).with_context(|| format!("renaming {}", partial.display()))?;
    Ok(path)
 }
+
+#[cfg(test)]
+mod tests {
+   use super::*;
+
+   #[test]
+   fn the_steam_libraries_have_licences() {
+      let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+      crate::notices::check_bundled(&root, STEAM_LIBS.iter().copied())
+         .expect("dat/LICENSE covers them");
+   }
+}

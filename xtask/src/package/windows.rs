@@ -204,6 +204,8 @@ fn stage(job: &Job) -> Result<PathBuf> {
 
    let exe = stage.join(Platform::Windows.executable());
    let (dlls, runtime) = bundled(&exe, &search_path(build)?)?;
+   let names = dlls.iter().filter_map(|dll| dll.file_name()?.to_str());
+   crate::notices::check_bundled(job.root, names)?;
    let staged = dlls
       .iter()
       .map(|dll| {

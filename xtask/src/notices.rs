@@ -72,6 +72,43 @@ pub fn write(root: &Path, target: Option<&str>, packaged: bool, dir: &Path) -> R
    Ok(files)
 }
 
+/// Checks that dat/LICENSE covers every library a package bundles, given by file name.
+pub fn check_bundled<'a>(root: &Path, files: impl IntoIterator<Item = &'a str>) -> Result<()> {
+   let texts = entries(&root.join("dat/LICENSE"))?
+      .iter()
+      .map(|path| read(path))
+      .collect::<Result<Vec<_>>>()?;
+   // The first line of each names what it covers, without versions.
+   let covered: Vec<&str> = texts
+      .iter()
+      .filter_map(|text| text.lines().next())
+      .flat_map(str::split_whitespace)
+      .map(|name| name.trim_end_matches([',', ':']))
+      .collect();
+   let missing: Vec<&str> = files
+      .into_iter()
+      .filter(|file| !covered.iter().any(|name| is_version_of(file, name)))
+      .collect();
+   if missing.is_empty() {
+      return Ok(());
+   }
+
+   let missing = missing.join("\n  ");
+   // A native build bundles whatever that machine has installed.
+   if cfg!(any(windows, target_os = "macos")) {
+      eprintln!("package: no file in dat/LICENSE names these on its first line:\n  {missing}");
+      return Ok(());
+   }
+   bail!("no file in dat/LICENSE names these on its first line:\n  {missing}");
+}
+
+/// Whether file is the library with that name, such as libz.so.1 and libz.
+fn is_version_of(file: &str, name: &str) -> bool {
+   file
+      .strip_prefix(name)
+      .is_some_and(|rest| !rest.starts_with(|next: char| next.is_alphabetic() || next == '_'))
+}
+
 fn rustc(print: &str) -> Result<String> {
    let output = Command::new("rustc")
       .args(["--print", print])
@@ -339,7 +376,8 @@ fn render(parts: &[Part]) -> String {
    let mut out = format!(
       "Naev uses the Rust crates and C libraries below, each under its own licence.\n\
        Every licence follows the names of what it covers. LICENSE covers Naev itself,\n\
-       and {STD_FILE} the Rust standard library.\n"
+       and {STD_FILE} the Rust standard library. The LICENSE-*.txt files cover\n\
+       bundled libraries and code from other projects.\n"
    );
    for (text, titles) in groups {
       let titles = titles.into_iter().collect::<Vec<_>>().join("\n");
@@ -383,6 +421,32 @@ mod tests {
       assert!(out.contains("a\nc\n\nMIT\nCopyright A\n"));
       assert!(out.contains("b\n\nMIT\nCopyright B\n"));
       assert_eq!(out.matches("Copyright A").count(), 1);
+   }
+
+   #[cfg(not(any(windows, target_os = "macos")))]
+   #[test]
+   fn a_bundled_library_needs_a_licence() {
+      let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+      check_bundled(&root, ["libphysfs.so.1", "zlib1.dll"]).expect("dat/LICENSE covers both");
+      let error = check_bundled(&root, ["libphysfs.so.1", "libunknown.so.1"])
+         .expect_err("nothing covers it")
+         .to_string();
+      assert!(error.contains("libunknown.so.1") && !error.contains("libphysfs"));
+   }
+
+   #[test]
+   fn libraries_match_their_name_in_any_version() {
+      for (file, name) in [
+         ("libz.so.1", "libz"),
+         ("libdav1d-7.dll", "libdav1d"),
+         ("OpenAL32.dll", "OpenAL32"),
+         ("libgcc_s_seh-1.dll", "libgcc_s_seh"),
+      ] {
+         assert!(is_version_of(file, name), "{file} is {name}");
+      }
+      assert!(!is_version_of("libzstd.so.1", "libz"));
+      assert!(!is_version_of("SDL3_image.dll", "SDL3"));
+      assert!(!is_version_of("libiconv.2.dylib", "iconv"));
    }
 
    #[test]
