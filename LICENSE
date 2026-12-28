@@ -36,8 +36,9 @@ the GNU General Public License:
 Specific, more permissive, licenses cover code in "distance_field.c", "edtaa3func.c", and "perlin.c".
 They are included in the dat/LICENSE directory. The libraries under
 "naevc/vendor" carry their own licenses beside their sources.
-dat/LICENSE also has the licences of other files from outside projects and, in
-installed copies of the game, those of the vendored libraries and Rust crates.
+dat/LICENSE also has the licences of other files from outside projects, of
+libraries bundled with the game's packages and, in installed copies of the game,
+those of the vendored libraries and Rust crates.
 
 Under "dat" and/or "artwork":
 * Licensing of graphical assets contained in "gfx/" is documented by "gfx/ARTWORK_LICENSE.yaml".
