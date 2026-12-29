@@ -2,7 +2,7 @@
  <lua>zalek.lua</lua>
  <points>20</points>
  <base_type>Demon</base_type>
- <gfx sy="12" sx="12" size="83">demon</gfx>
+ <gfx size="83">demon.gltf</gfx>
  <rarity>1</rarity>
  <sound pitch="0.76">engine_zalek</sound>
  <class>Destroyer</class>
