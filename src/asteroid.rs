@@ -1373,7 +1373,7 @@ impl UserData for LuaAsteroid {
                Ok(if let Some(cur_system) = crate::system::cur() {
                   let fields = cur_system.asteroids();
                   fields
-                     .into_iter()
+                     .iter()
                      .enumerate()
                      .flat_map(|(parent, field)| {
                         get_inner(field)
