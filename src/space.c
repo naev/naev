@@ -772,12 +772,14 @@ double system_getClosest( const StarSystem *sys, int *pnt, int *jp,
 
    /* Asteroids. */
    for ( int i = 0; i < array_size( sys->asteroids ); i++ ) {
-      double td;
-      *ast = asteroid_closestPilot( &sys->asteroids[i], x, y, &td );
-      if ( ( *ast != ASTEROID_NULL ) && ( td < d ) ) {
+      double      td;
+      AsteroidRef id = asteroid_closestPilot( &sys->asteroids[i], x, y, &td );
+      if ( ( id != ASTEROID_NULL ) && ( td < d ) ) {
+         *ast = id;
          *pnt = -1;
          *jp  = -1;
          *fie = i;
+         d    = td;
       }
    }
 
@@ -3045,6 +3047,7 @@ static int system_parseAsteroidField( const xmlNodePtr node, StarSystem *sys )
    /* Initialize stuff. */
    pos = 1;
    asteroid_initAnchor( a );
+   a->id = array_size( sys->asteroids ) - 1;
 
    /* Parse label if available. */
    xmlr_attr_strd( node, "label", a->label );

@@ -1,5 +1,10 @@
 ## v0.14.0
 
+   * Fixed not being able to select asteroids
+
+
+## v0.14.0
+
    * Fixed ship's own explosions knocking their debris off to the right
    * Fixed low damage from certain weapons like muons
    * antivirus: made conditional check more robust
