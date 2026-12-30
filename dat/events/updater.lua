@@ -435,7 +435,7 @@ function create ()
       end
    end
    -- Run on saves older than 0.14.0
-   if not save_version or naev.versionTest( save_version, "<0.14.0-beta.1") then
+   if not save_version or naev.versionTest( save_version, "<0.14.0") then
       updater0140( did0130, did0120, did0110, did0100, did090 )
    end
 

@@ -55,6 +55,9 @@
     <category>RolePlaying</category>
   </categories>
   <releases>
+    <release version="0.14.0" type="stable" date="2026-12-30">
+      <url type="details">https://naev.org/blarg/2026-12-30_0.14.0/</url>
+    </release>
     <release version="0.13.5" type="stable" date="2026-06-20">
       <url type="details">https://naev.org/blarg/2026-06-20_0.13.5/</url>
     </release>

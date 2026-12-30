@@ -61,7 +61,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.14.0-beta.1"
+version = "0.14.0"
 edition = "2024"
 # Dependency requirements
 # 1.85 Rust 2024
@@ -70,7 +70,7 @@ edition = "2024"
 # 1.89 symphonia-adapter-libopus
 # 1.93 vec::into_raw_parts
 # 1.95 AtomicU32::try_update
-rust-version = "1.89"                         # Note this has to be set in meson.build too!
+rust-version = "1.89"
 description = "Naev: Sea of Darkness"
 homepage = "https://naev.org/"
 repository = "https://codeberg.org/naev/naev"
