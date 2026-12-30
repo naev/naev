@@ -403,8 +403,8 @@ static void think_seeker( Weapon *w, double dt )
                   weapon_setAccel( w, outfit_launcherAccel( w->outfit ) *
                                          w->accel_mod );
                } else {
-                  w->status  = WEAPON_STATUS_JAMMED_SLOWED;
-                  w->falloff = RNGF() * 0.5;
+                  w->status   = WEAPON_STATUS_JAMMED_SLOWED;
+                  w->jam_slow = RNGF() * 0.5;
                }
                break;
             } else
@@ -417,7 +417,7 @@ static void think_seeker( Weapon *w, double dt )
    case WEAPON_STATUS_UNJAMMED:      /* Work as expected */
       turn_max = outfit_launcherTurn( w->outfit ) * w->turn_mod; // * ewtrack;
       if ( w->status == WEAPON_STATUS_JAMMED_SLOWED )
-         turn_max *= w->falloff;
+         turn_max *= w->jam_slow;
 
       /* Smart seekers take into account ship velocity. */
       if ( outfit_launcherAI( w->outfit ) == AMMO_AI_SMART ) {
@@ -471,9 +471,9 @@ static void think_seeker( Weapon *w, double dt )
       break;
    }
 
-   /* Slow off based on falloff. */
+   /* Slow off based on slowness. */
    speed_mod = w->speed_mod;
-   speed_mod *= ( w->status == WEAPON_STATUS_JAMMED_SLOWED ) ? w->falloff : 1.;
+   speed_mod *= ( w->status == WEAPON_STATUS_JAMMED_SLOWED ) ? w->jam_slow : 1.;
 
    /* Limit speed here */
    if ( w->real_vel > 0. ) {
@@ -2402,7 +2402,9 @@ static void weapon_createMunition( Weapon *w, const Outfit *outfit, double dir,
    }
    w->timer =
       outfit_launcherDuration( w->outfit ) * w->range_mod / w->speed_mod;
-   w->falloff = outfit_falloff( w->outfit );
+   w->falloff = MAX( 0., outfit_launcherDuration( w->outfit ) -
+                            outfit_falloff( w->outfit ) ) *
+                w->range_mod / w->speed_mod;
 
    // If it has health, it'll be destroyable
    double armour = outfit_launcherArmour( w->outfit );

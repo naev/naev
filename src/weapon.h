@@ -74,15 +74,15 @@ typedef struct Weapon_ {
    double       anim;   /**< Used for beam weapon graphics and others. */
    GLfloat      r;      /**< Unique random value . */
    int          sprite; /**< Used for spinning outfits. */
-   PilotOutfitSlot *mount;   /**< Used for beam weapons. */
-   int              lua_mem; /**< Mem table, in case of a Pilot Outfit. */
-   double falloff;       /**< Point at which damage falls off. Used to determine
-                            slowdown for smart seekers.  */
-   double      strength; /**< Calculated with falloff. */
-   double      strength_base; /**< Base strength, set via Lua. */
-   int         sx;            /**< Current X sprite to use. */
-   int         sy;            /**< Current Y sprite to use. */
-   Trail_spfx *trail;         /**< Trail graphic if applicable, else NULL. */
+   PilotOutfitSlot *mount;    /**< Used for beam weapons. */
+   int              lua_mem;  /**< Mem table, in case of a Pilot Outfit. */
+   double           falloff;  /**< Point at which damage falls off. */
+   double           jam_slow; /**< Determines slowdown for smart seekers. */
+   double           strength; /**< Calculated with falloff. */
+   double           strength_base; /**< Base strength, set via Lua. */
+   int              sx;            /**< Current X sprite to use. */
+   int              sy;            /**< Current Y sprite to use. */
+   Trail_spfx      *trail; /**< Trail graphic if applicable, else NULL. */
 
    double armour; /**< Health status of the weapon. */
 
