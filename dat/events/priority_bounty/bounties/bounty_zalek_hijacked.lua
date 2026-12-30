@@ -7,7 +7,6 @@ return {
    desc           = _("A prototype automated Za'lek capital battlegroup has been hacked and hijacked by anti-AI radicals. The danger that it poses is immense. The Za'lek government wants it destroyed."),
    msg_subdue     = { _("The ship is completely empty, but shows sign of intrusion everywhere. Bulkheads had been hastily removed, wires and cables patched, moved, and reorganized, and computer systems' casing opened. You find the bridge empty and silent, but a member of your crew investigating the science lab finds an enormous computer core spliced into the ship systems. You disconnect it and haul it back to your ship."), },
    msg_captured   = { _("You unload the R.A.T.'s AI core on a cargo transport. The Astra Vigilis representative hesitates, but marks the bounty as 'captured alive' nonetheless. Maybe the Za'lek will appreciate that you've returned their hardware."), },
-   msg_killed     = { _("the target"), },
    escorts        = _("with a prototype automated fleet and several hijackers"),
    reward         = 3.5e6,
    system         = system.get("Hargen"),
