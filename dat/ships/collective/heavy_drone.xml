@@ -1,8 +1,8 @@
 <ship name="Heavy Drone">
  <lua>thurion.lua</lua>
  <points>10</points>
- <base_type>Drone</base_type>
- <gfx sy="10" sx="10" size="100">drone_heavy</gfx>
+ <base_type>Drone_Heavy</base_type>
+ <gfx size="110">drone_heavy</gfx>
  <rarity>3</rarity>
  <sound pitch="0.9">engine_zalek</sound>
  <class display="Robotic Fighter">Fighter</class>

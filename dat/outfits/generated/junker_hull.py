@@ -13,6 +13,7 @@ data['outfit'] ^= {
       'rarity': 6,
       '$price': 200e3,
       'description': N_("An assortment of different chunks of scavenged ship hulls linked together to form a surprisingly durable hull plating. It comes with a surprising amount of empty area to fit cargo, and the unorthodox design makes it a bit hard for weapon systems to lock onto."),
+      'gfx_store': 'junker_plate',
    },
    'specific': {
       '$mass': Add(10),
