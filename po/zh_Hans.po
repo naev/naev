@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.11.0-alpha.4\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-12-23 11:17+0900\n"
+"POT-Creation-Date: 2026-12-30 13:57+0900\n"
 "PO-Revision-Date: 2026-05-07 03:58+0000\n"
 "Last-Translator: moa <moa@noreply.codeberg.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://"
@@ -38748,14 +38748,11 @@ msgstr "俘虏飞船？"
 msgid "Ship Taken Over"
 msgstr "轮船被接管"
 
-#, fuzzy
 msgid ""
 "You have taken over the {shp}. You will still have to escort the ship to an "
 "spaceport with refuelling capabilities to complete the capture and then pay "
-"the reparation fee of {amount}."
+"the repair fee of {amount}."
 msgstr ""
-"你接手了{shp}。你仍然需要护送飞船到有加油能力的航天港才能完成俘获，然后支付"
-"{amount}的赔偿费。"
 
 #. Faction hit
 #. Messages gets done by event separately
@@ -54313,7 +54310,7 @@ msgid "{name} ({ship}, {cost})"
 msgstr ""
 
 msgid ""
-"You pay the heft sum, and watch via remote holo-vid how they do thorough "
+"You pay the hefty sum, and watch via remote holo-vid how they do thorough "
 "repairs on your ships as you sip drinks idly in the bar. Eventually they "
 "come back covered in sweat after a job well down, and down a pitcher. Work "
 "hard, play hard you guess."
@@ -114259,6 +114256,7 @@ msgid ""
 "#nNecessary Amount:#0 at least {amount}"
 msgstr ""
 
+#. Sorted based on the base value, ignoring extra tonnage
 msgid "{base} plus {extra} per tonne delivered"
 msgstr ""
 
@@ -124282,6 +124280,7 @@ msgid "This outfit can not be removed once equipped."
 msgstr "这是无法挽回的。"
 
 #. Deferred setting of stats
+#. rebuilt by equip() and pliz message
 #. We'll use broader than onadd and onremove here
 #. TODO: FIXME
 #. Commenting the following line is a temporary bugfix for #3081.
@@ -124604,9 +124603,14 @@ msgid ""
 "independent governments to 0."
 msgstr ""
 
+#, c-format, lua-format
+msgid "You need %s more."
+msgstr "你更需要%s。"
+
 msgid "You are not in need of a fake license."
 msgstr ""
 
+#. Don't colour the price text if have money
 msgid "New You"
 msgstr ""
 
@@ -138853,10 +138857,6 @@ msgstr "您已经拥有此图形用户界面。"
 msgid "You already have this licence."
 msgstr "你已经有这个执照了。"
 
-#, c-format
-msgid "You need %s more."
-msgstr "你更需要%s。"
-
 #, fuzzy, c-format
 msgid "You need the '%s' licence to buy this outfit."
 msgstr "购买这套改装需要有%s的许可证。"
@@ -144222,6 +144222,15 @@ msgstr "莱维斯中枢 I"
 #, fuzzy
 msgid " Cerebrum "
 msgstr "莱文大脑 I"
+
+#, fuzzy
+#~ msgid ""
+#~ "You have taken over the {shp}. You will still have to escort the ship to "
+#~ "an spaceport with refuelling capabilities to complete the capture and "
+#~ "then pay the reparation fee of {amount}."
+#~ msgstr ""
+#~ "你接手了{shp}。你仍然需要护送飞船到有加油能力的航天港才能完成俘获，然后支"
+#~ "付{amount}的赔偿费。"
 
 #~ msgid ""
 #~ "Despite being a fairly typical civilian Sirius world where Sirii of all "

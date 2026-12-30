@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ofenthource\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-12-23 11:17+0900\n"
+"POT-Creation-Date: 2026-12-30 13:57+0900\n"
 "PO-Revision-Date: 2026-06-07 05:50+0000\n"
 "Last-Translator: daemul72 <daemul72@noreply.codeberg.org>\n"
 "Language-Team: Korean <https://translate.codeberg.org/projects/naev/naev/ko/"
@@ -40705,10 +40705,8 @@ msgstr "함선 장악 완료"
 msgid ""
 "You have taken over the {shp}. You will still have to escort the ship to an "
 "spaceport with refuelling capabilities to complete the capture and then pay "
-"the reparation fee of {amount}."
+"the repair fee of {amount}."
 msgstr ""
-"당신은 {shp}을(를) 장악했습니다. 포획을 완료하려면 여전히 이 함선을 연료 보급"
-"이 가능한 우주항까지 호위한 뒤 {amount}의 배상금을 지불해야 합니다."
 
 #. Faction hit
 #. Messages gets done by event separately
@@ -57031,7 +57029,7 @@ msgid "{name} ({ship}, {cost})"
 msgstr ""
 
 msgid ""
-"You pay the heft sum, and watch via remote holo-vid how they do thorough "
+"You pay the hefty sum, and watch via remote holo-vid how they do thorough "
 "repairs on your ships as you sip drinks idly in the bar. Eventually they "
 "come back covered in sweat after a job well down, and down a pitcher. Work "
 "hard, play hard you guess."
@@ -120459,6 +120457,7 @@ msgstr ""
 "#n필요 광물:#0 {mineral} ({rarity})\n"
 "#n필요 수량:#0 최소 {amount}"
 
+#. Sorted based on the base value, ignoring extra tonnage
 msgid "{base} plus {extra} per tonne delivered"
 msgstr "배송 톤당 {base}에 {extra} 추가"
 
@@ -130955,6 +130954,7 @@ msgid "This outfit can not be removed once equipped."
 msgstr "이 장착장비는 장착한 뒤 제거할 수 없습니다."
 
 #. Deferred setting of stats
+#. rebuilt by equip() and pliz message
 #. We'll use broader than onadd and onremove here
 #. TODO: FIXME
 #. Commenting the following line is a temporary bugfix for #3081.
@@ -131266,9 +131266,14 @@ msgid ""
 "independent governments to 0."
 msgstr "이 면허를 구매하면 모든 독립 정부와의 평판이 0으로 초기화됩니다."
 
+#, c-format, lua-format
+msgid "You need %s more."
+msgstr "%s 더 필요합니다."
+
 msgid "You are not in need of a fake license."
 msgstr "가짜 면허가 필요한 상태가 아닙니다."
 
+#. Don't colour the price text if have money
 msgid "New You"
 msgstr "새로운 당신"
 
@@ -145768,10 +145773,6 @@ msgid "You already have this licence."
 msgstr "이미 이 면허를 보유하고 있습니다."
 
 #, c-format
-msgid "You need %s more."
-msgstr "%s 더 필요합니다."
-
-#, c-format
 msgid "You need the '%s' licence to buy this outfit."
 msgstr "이 장착장비을 구매하려면 '%s' 면허가 필요합니다."
 
@@ -151169,6 +151170,14 @@ msgstr " 피질 "
 
 msgid " Cerebrum "
 msgstr " 대뇌 "
+
+#~ msgid ""
+#~ "You have taken over the {shp}. You will still have to escort the ship to "
+#~ "an spaceport with refuelling capabilities to complete the capture and "
+#~ "then pay the reparation fee of {amount}."
+#~ msgstr ""
+#~ "당신은 {shp}을(를) 장악했습니다. 포획을 완료하려면 여전히 이 함선을 연료 "
+#~ "보급이 가능한 우주항까지 호위한 뒤 {amount}의 배상금을 지불해야 합니다."
 
 #~ msgid ""
 #~ "Despite being a fairly typical civilian Sirius world where Sirii of all "

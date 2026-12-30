@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.10.0-alpha.1\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-12-23 11:17+0900\n"
+"POT-Creation-Date: 2026-12-30 13:57+0900\n"
 "PO-Revision-Date: 2026-10-08 18:27+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/naev/naev/es/"
@@ -41548,7 +41548,7 @@ msgstr "Cementerio de Naves"
 msgid ""
 "You have taken over the {shp}. You will still have to escort the ship to an "
 "spaceport with refuelling capabilities to complete the capture and then pay "
-"the reparation fee of {amount}."
+"the repair fee of {amount}."
 msgstr ""
 
 #. Faction hit
@@ -58565,7 +58565,7 @@ msgid "{name} ({ship}, {cost})"
 msgstr ""
 
 msgid ""
-"You pay the heft sum, and watch via remote holo-vid how they do thorough "
+"You pay the hefty sum, and watch via remote holo-vid how they do thorough "
 "repairs on your ships as you sip drinks idly in the bar. Eventually they "
 "come back covered in sweat after a job well down, and down a pitcher. Work "
 "hard, play hard you guess."
@@ -123991,6 +123991,7 @@ msgid ""
 "#nNecessary Amount:#0 at least {amount}"
 msgstr ""
 
+#. Sorted based on the base value, ignoring extra tonnage
 msgid "{base} plus {extra} per tonne delivered"
 msgstr ""
 
@@ -135117,6 +135118,7 @@ msgid "This outfit can not be removed once equipped."
 msgstr "Esto no puede ser deshecho."
 
 #. Deferred setting of stats
+#. rebuilt by equip() and pliz message
 #. We'll use broader than onadd and onremove here
 #. TODO: FIXME
 #. Commenting the following line is a temporary bugfix for #3081.
@@ -135440,9 +135442,14 @@ msgid ""
 "independent governments to 0."
 msgstr ""
 
+#, c-format, lua-format
+msgid "You need %s more."
+msgstr "Necesitas %s más."
+
 msgid "You are not in need of a fake license."
 msgstr ""
 
+#. Don't colour the price text if have money
 msgid "New You"
 msgstr ""
 
@@ -150145,10 +150152,6 @@ msgstr "Ya posees esta GUI."
 #, fuzzy
 msgid "You already have this licence."
 msgstr "Ya tienes esta licencia."
-
-#, c-format
-msgid "You need %s more."
-msgstr "Necesitas %s más."
 
 #, fuzzy, c-format
 msgid "You need the '%s' licence to buy this outfit."
