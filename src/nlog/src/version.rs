@@ -1,5 +1,5 @@
 use crate::warn_err;
-use anyhow::Result;
+use anyhow::{Context, Result};
 use naevc::config;
 use std::cmp::Ordering;
 use std::ffi::CStr;
@@ -47,7 +47,8 @@ fn parse_cstr(ver: *const c_char) -> Result<semver::Version> {
       anyhow::bail!("null pointer");
    }
    let ptr = unsafe { CStr::from_ptr(ver) };
-   Ok(semver::Version::parse(&ptr.to_string_lossy())?)
+   let s = ptr.to_string_lossy();
+   Ok(semver::Version::parse(&s).with_context(|| format!("parsing version '{}'", &s))?)
 }
 
 // Custom comparator that actually compares prereleases instead of just making it skip all
