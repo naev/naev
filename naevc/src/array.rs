@@ -1,5 +1,5 @@
 #![allow(dead_code)]
-use std::ffi::{CString, c_void};
+use std::ffi::{CString, c_char, c_void};
 use std::marker::PhantomData;
 use std::ptr;
 
@@ -32,7 +32,7 @@ type ArrayC = Array<Dummy>;
 
 /// Wrapper to make it easier to deal with CString arrays
 #[derive(Default, Debug)]
-pub struct ArrayCString(Array<*mut i8>);
+pub struct ArrayCString(Array<*mut c_char>);
 unsafe impl Send for ArrayCString {}
 unsafe impl Sync for ArrayCString {}
 impl ArrayCString {
@@ -44,8 +44,8 @@ impl ArrayCString {
       ArrayCString(Array::new(data))
    }
 
-   pub fn as_ptr(&self) -> *mut *const i8 {
-      self.0.as_ptr() as *mut *const i8
+   pub fn as_ptr(&self) -> *mut *const c_char {
+      self.0.as_ptr() as *mut *const c_char
    }
 }
 
