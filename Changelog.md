@@ -1,16 +1,12 @@
 ## v0.14.0
 
-   * Fixed not being able to select asteroids
-
-
-## v0.14.0
-
    * Fixed ship's own explosions knocking their debris off to the right
    * Fixed low damage from certain weapons like muons
    * antivirus: made conditional check more robust
    * ec06: clear hades and fortitude of hostiles too
    * mineral_request: can be sorted based on the base payout
    * bounty_zalek_hijacked: fixed some warnings about not enough cargo space
+   * Fixed not being able to select asteroids
    * Replaced many placeholder graphics
    * Other minor bug fixes and changes
    * Spellcheck and translation updates
