@@ -1221,7 +1221,7 @@ void hook_clearMissionTimers( unsigned int parent )
       if ( !h->is_timer )
          continue;
       if ( ( h->type == HOOK_TYPE_MISN ) && ( parent == h->u.misn.parent ) )
-         h->delete = 1;
+         hook_rmRaw( h );
    }
 }
 
@@ -1234,7 +1234,7 @@ void hook_clearEventTimers( unsigned int parent )
       if ( !h->is_timer )
          continue;
       if ( ( h->type == HOOK_TYPE_EVENT ) && ( parent == h->u.event.parent ) )
-         h->delete = 1;
+         hook_rmRaw( h );
    }
 }
 
