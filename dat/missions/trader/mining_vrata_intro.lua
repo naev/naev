@@ -202,7 +202,7 @@ function land ()
    local steve = vn.newCharacter( trader.vn_vrata_steve() )
    vn.transition()
 
-   vn.na(_([[You are waiting for your reward when suddenly a big figure burst out of the Mining Vrata HQ.]]))
+   vn.na(_([[You are waiting for your reward when suddenly a big figure bursts out of the Mining Vrata HQ.]]))
    steve(fmt.f(_([["Ho ho! Hey, you must be {player}. My name's Steve, and I'm in charge of the Mining Vrata right now."
 He beams you a smile.
 "I try my best to meet all new members! Got to keep the place lively!"]]), {

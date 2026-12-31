@@ -70,7 +70,7 @@ local msg_lore = {
    _([["The Dvaered are very boisterous and violent, however, their loyalty to the Empire is second to none!"]]),
    _([["Why can't the Empire do more against pirates? We have the best armada in the galaxy!"]]),
    _([["They tell us that if we work hard enough, we too can become nobles in the Imperial Court, but nobody I know has made it in!"]]),
-   _([["In the Empire, the teach us to do paperwork as soon as we learn to read! Since it's so important, I think they should teach it even sooner!"]]),
+   _([["In the Empire, they teach us to do paperwork as soon as we learn to read! Since it's so important, I think they should teach it even sooner!"]]),
 }
 
 local msg_tip = {

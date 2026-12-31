@@ -94,9 +94,9 @@ function accept ()
    }
 
    vn.label("01_details")
-   npc(_([[Their eyes bright in a way only recruiters can do.
+   npc(_([[Their eyes brighten in a way only recruiters can do.
 "Great! Now, joining the Astra Vigilis isn't as simple as just doing paperwork or buying a mercenary license. You have to prove that you have the prowess to take down bounties."]]))
-   npc(fmt.f(_([["It seems like there's just the thing for you. There's a pirate by the name of {name} who is usually raiding around the {sys} system, and is flying a {ship}. Cleaning them out would make you eligible for joining the Astra Vigilis and partaking in much more challenging requests in the future. What do you say? Are you ready to go guns blazing?"]]), {
+   npc(fmt.f(_([["It seems like that's just the thing for you. There's a pirate by the name of {name} who is usually raiding around the {sys} system, and is flying a {ship}. Cleaning them out would make you eligible for joining the Astra Vigilis and partaking in much more challenging requests in the future. What do you say? Are you ready to go guns blazing?"]]), {
       name  = mem.name,
       sys   = mem.sys,
       ship  = SHIP,

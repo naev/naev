@@ -274,7 +274,7 @@ They squint at you and adjust their glasses.
       {numjumps=5}))
    mm(_([["You can see if a system is fully explored on your map by setting the #bDiscovery#0 mode. If it has a green circle in the middle, it should be all set and you can look at other systems."]]))
    mm(_([["It's going to be awesome! I know it. I'll get in touch with you as I process the information. Now I have to go back to my workplace."
-They can't hold their excitement and do a little jig as they wonder off.]]))
+They can't hold their excitement and do a little jig as they wander off.]]))
    vn.func(function()
       accepted = true
    end)

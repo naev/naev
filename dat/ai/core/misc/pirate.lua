@@ -14,7 +14,7 @@ local bribe_prompt_common = {
    _([["Money talks bub. {credits} up front or get off my channel."]]),
    _([["You're either really desperate or really rich. {credits} or shut up."]]),
    _([["This is a toll road, pay up {credits} or die."]]),
-   _([["So this is the part where you pay up or get shot up. Your choice. What'll be, {credits} or…"]]),
+   _([["So this is the part where you pay up or get shot up. Your choice. What'll it be, {credits} or…"]]),
 }
 pirate.bribe_prompt_list = tmergei( {
    _([["It'll cost you {credits} for me to ignore your pile of rubbish."]]),

@@ -7,6 +7,7 @@
    * Fixed event claims not loading
    * player.shipDeploy should no longer be able to crash with unknown ships
    * Replaced some placeholder graphics
+   * Spellcheck and translation updates
 
 
 ## v0.14.0
