@@ -8,7 +8,7 @@
   <mass>2</mass>
   <price>1385000</price>
   <description>Instead of reflecting signals or drowning nearby space with noise, this advanced scrambler pulses radiation over the ship's hull, using computated noise patterns to mimic the background radiation of nearby space, acting as effective camouflage to sensors and weapon tracking systems. This auto-modulation process imposes a small computational burden on the ship's computer to maintain.</description>
-  <gfx_store>jammer1</gfx_store>
+  <gfx_store>auto_modulating_scrambler</gfx_store>
   <limit>scrambler</limit>
   <cpu>-75</cpu>
  </general>
