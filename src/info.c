@@ -265,13 +265,23 @@ static void info_buttonClick( unsigned int wid, const char *str )
       if ( strcmp( btn->button, str ) != 0 )
          continue;
 
+      // btn may become invalid, so store ID
+      int id = btn->id;
       lua_rawgeti( naevL, LUA_REGISTRYINDEX, btn->func );
       if ( nlua_pcall( btn->env, 0, 0 ) ) {
-         WARN( _( "Failure to run info button with id '%d':\n%s" ), btn->id,
+         WARN( _( "Failure to run info button with id '%d':\n%s" ), id,
                luaL_tolstring( naevL, -1, NULL ) );
          lua_pop( naevL, 2 );
       }
       land_needsTakeoff( 1 ); /* Script said so? */
+
+      // Callback could potentially change ship, cargo, or missions, so we
+      // should refresh to be safe
+      if ( window_existsID( info_wid ) ) {
+         ship_update( info_windows[INFO_WIN_SHIP] );
+         cargo_genList( info_windows[INFO_WIN_CARGO] );
+         mission_menu_genList( info_windows[INFO_WIN_MISN], 0 );
+      }
       return;
    }
 }
