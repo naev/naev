@@ -604,7 +604,7 @@ impl Context {
          for (major, minor) in [(4, 5), (4, 4), (4, 3), (4, 2), (4, 1), (4, 0), (3, 3)] {
             match Self::create_context(&sdlvid, &gl_attr, major, minor, hidden) {
                Ok(v) => {
-                  warn!("Falling back to OpenGL {major}.{minor} context!");
+                  info!("Falling back to OpenGL {major}.{minor} context!");
                   return Ok(v);
                }
                _ => continue,
