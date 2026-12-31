@@ -1,3 +1,9 @@
+## v0.14.1 (unreleased)
+
+   * Fixed some outfits using the wrong store graphics
+   * Replaced some placeholder graphics
+
+
 ## v0.14.0
 
    * Fixed ship's own explosions knocking their debris off to the right
