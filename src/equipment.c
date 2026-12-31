@@ -1712,8 +1712,10 @@ static void equipment_toggleDeploy( unsigned int wid, const char *wgt )
                        ps->p->name );
          return;
       }
-      if ( pfleet_toggleDeploy( ps, state ) )
+      if ( pfleet_toggleDeploy( ps, state ) ) {
+         window_checkboxSet( wid, wgt, ps->deployed );
          return;
+      }
    } else
       window_checkboxSet( wid, wgt, 1 ); /* Player is always deployed. */
 
