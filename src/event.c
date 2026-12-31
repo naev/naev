@@ -974,11 +974,11 @@ static int events_parseActive( xmlNodePtr parent )
                return -1;
             }
          }
+         /* Claims. */
+         if ( xml_isNode( cur, "claims" ) )
+            ev->claims = claim_xmlLoad( cur );
       } while ( xml_nextNode( cur ) );
 
-      /* Claims. */
-      if ( xml_isNode( node, "claims" ) )
-         ev->claims = claim_xmlLoad( node );
    } while ( xml_nextNode( node ) );
 
    return 0;
