@@ -107,7 +107,9 @@ int pfleet_toggleDeploy( PlayerShip_t *ps, int deploy )
    pfleet_update();
 
    /* Have to update GUI. */
-   equipment_updateShips( land_getWid( LAND_WINDOW_EQUIPMENT ), NULL );
+   unsigned int wid = land_getWid( LAND_WINDOW_EQUIPMENT );
+   if ( wid > 0 )
+      equipment_updateShips( wid, NULL );
    return 0;
 }
 
