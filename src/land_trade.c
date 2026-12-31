@@ -371,7 +371,7 @@ void commodity_update( unsigned int wid, const char *str )
    const FactionRef *illegalto = commodity_illegalTo( com );
    if ( array_size( illegalto ) > 0 ) {
       l += scnprintf( &buf[l], sizeof( buf ) - l, "\n\n%s",
-                      _( "Illegalized by the following factions:\n" ) );
+                      _( "Illegal to the following factions:\n" ) );
       for ( int j = 0; j < array_size( illegalto ); j++ ) {
          FactionRef f = illegalto[j];
          if ( !faction_isKnown( f ) )

@@ -1119,7 +1119,7 @@ static void cargo_update( unsigned int wid, const char *str )
    const FactionRef *illegalto = commodity_illegalTo( com );
    if ( array_size( illegalto ) > 0 ) {
       l += scnprintf( &desc[l], sizeof( desc ) - l, "\n\n%s",
-                      _( "Illegalized by the following factions:\n" ) );
+                      _( "Illegal to the following factions:\n" ) );
       for ( int i = 0; i < array_size( illegalto ); i++ ) {
          FactionRef f = illegalto[i];
          if ( !faction_isKnown( f ) )
