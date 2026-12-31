@@ -55,7 +55,7 @@ int pfleet_toggleDeploy( PlayerShip_t *ps, int deploy )
          char buf_amount[ECON_MASS_STRLEN], buf_free[ECON_MASS_STRLEN],
             buf_needed[ECON_MASS_STRLEN];
          tonnes2str( buf_amount, q );
-         tonnes2str( buf_free, -f );
+         tonnes2str( buf_free, f );
          tonnes2str( buf_needed, q - f );
          if ( !dialogue_YesNo(
                  _( "Not Enough Cargo Space" ),
