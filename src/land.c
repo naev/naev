@@ -1725,7 +1725,8 @@ void takeoff( int delay, int nosave )
    if ( player.fleet_capacity > 0 ) {
       char          badfleet_ships[STRMAX_SHORT];
       char          overfleet_ships[STRMAX_SHORT];
-      int           l         = 0;
+      int           lbad      = 0;
+      int           lover     = 0;
       int           badfleet  = 0;
       int           nships    = 0;
       int           overfleet = 0;
@@ -1734,7 +1735,8 @@ void takeoff( int delay, int nosave )
 
       /* Check to see if player's fleet is OK and count ships. */
       pfleet_update();
-      badfleet_ships[0] = '\0';
+      badfleet_ships[0]  = '\0';
+      overfleet_ships[0] = '\0';
       for ( int i = 0; i < array_size( pships ); i++ ) {
          const PlayerShip_t *pe = &pships[i];
          if ( !pe->deployed )
@@ -1742,16 +1744,16 @@ void takeoff( int delay, int nosave )
          capused += pe->p->ship->points;
          if ( capused > player.fleet_capacity ) {
             overfleet = 1;
-            l +=
-               scnprintf( &overfleet_ships[l], sizeof( overfleet_ships ) - l,
-                          "\n%s (%s)", pe->p->name, ship_name( pe->p->ship ) );
+            lover += scnprintf( &overfleet_ships[lover],
+                                sizeof( overfleet_ships ) - lover, "\n%s (%s)",
+                                pe->p->name, ship_name( pe->p->ship ) );
             capused -= pe->p->ship->points;
          }
          if ( !pilot_isSpaceworthy( pe->p ) ) {
             badfleet = 1;
-            l +=
-               scnprintf( &badfleet_ships[l], sizeof( badfleet_ships ) - l,
-                          "\n%s (%s)", pe->p->name, ship_name( pe->p->ship ) );
+            lbad += scnprintf( &badfleet_ships[lbad],
+                               sizeof( badfleet_ships ) - lbad, "\n%s (%s)",
+                               pe->p->name, ship_name( pe->p->ship ) );
          }
          nships++;
       }

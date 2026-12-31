@@ -3,6 +3,7 @@
    * Fixed crash when deploying/undeploying escorts
    * Fixed some outfits using the wrong store graphics
    * Fixed some cargo being lost when undeploying
+   * Fixed issues with message when unable to deploy escorts
    * Replaced some placeholder graphics
 
 
