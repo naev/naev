@@ -732,6 +732,7 @@ impl UserData for CommodityRef {
                   Either::Left(f) => com.illegal_to.push(*f),
                   Either::Right(fcts) => com.illegal_to.extend(fcts),
                };
+               com.c.illegal_to = Array::new(com.illegal_to.clone());
                Ok(())
             })??)
          },
