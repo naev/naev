@@ -635,8 +635,8 @@ pub extern "C-unwind" fn nlua_dupEnv(env: *const LuaEnv) -> *mut LuaEnv {
 pub extern "C-unwind" fn nlua_freeEnv(env: *mut LuaEnv) {
    if !env.is_null() {
       unsafe {
-         naevc::info_buttonPurgeEnv(env);
-         naevc::menu_small_buttonPurgeEnv(env);
+         naevc::info_buttonPurgeEnv(env as *const naevc::nlua_env);
+         naevc::menu_small_buttonPurgeEnv(env as *const naevc::nlua_env);
       };
       let _ = unsafe { Box::from_raw(env) };
    }
