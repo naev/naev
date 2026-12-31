@@ -261,7 +261,8 @@ static int event_create( int dataid, unsigned int *id )
                "%s\n"
                "Most likely Lua file has improper syntax, please check" ),
             data->sourcefile, luaL_tolstring( naevL, -1, NULL ) );
-      lua_pop( naevL, 1 );
+      lua_pop( naevL, 2 );
+      event_remove( ev->id );
       return -1;
    }
 
