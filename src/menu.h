@@ -5,6 +5,8 @@
 
 #include <SDL3/SDL.h>
 
+#include "nlua.h"
+
 /*
  * Menu status.
  */
@@ -35,3 +37,4 @@ int  menu_small_buttonRegister( const char *caption, int priority,
                                 SDL_Keycode key );
 int  menu_small_buttonUnregister( int id );
 void menu_small_buttonClear( void );
+void menu_small_buttonPurgeEnv( const nlua_env *env );

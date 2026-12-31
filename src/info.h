@@ -5,6 +5,8 @@
 
 #include <SDL3/SDL_keycode.h>
 
+#include "nlua.h"
+
 #define INFO_MAIN 0      /**< Main info window. */
 #define INFO_SHIP 1      /**< Ship info window. */
 #define INFO_WEAPONS 2   /**< Weapons info window. */
@@ -26,3 +28,4 @@ void info_update( void );
 int  info_buttonRegister( const char *caption, int priority, SDL_Keycode key );
 int  info_buttonUnregister( int id );
 void info_buttonClear( void );
+void info_buttonPurgeEnv( const nlua_env *env );

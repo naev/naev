@@ -257,6 +257,16 @@ void info_buttonClear( void )
    info_buttonRegen();
 }
 
+/**
+ * @brief Purges environments that got removed.
+ */
+void info_buttonPurgeEnv( const nlua_env *env )
+{
+   for ( int i = array_size( info_buttons ) - 1; i >= 0; i-- )
+      if ( info_buttons[i].env == env )
+         info_buttonUnregister( info_buttons[i].id );
+}
+
 static void info_buttonClick( unsigned int wid, const char *str )
 {
    (void)wid;

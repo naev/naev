@@ -191,6 +191,13 @@ void menu_small_buttonClear( void )
    menu_small_regen();
 }
 
+void menu_small_buttonPurgeEnv( const nlua_env *env )
+{
+   for ( int i = array_size( menu_buttons ) - 1; i >= 0; i-- )
+      if ( menu_buttons[i].env == env )
+         menu_small_buttonUnregister( menu_buttons[i].id );
+}
+
 static void menu_small_buttonClick( unsigned int wid, const char *str )
 {
    (void)wid;
