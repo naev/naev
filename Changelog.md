@@ -5,6 +5,7 @@
    * Fixed some cargo being lost when undeploying
    * Fixed issues with message when unable to deploy escorts
    * Fixed event claims not loading
+   * Date hooks now save and load their accuracy
    * player.shipDeploy should no longer be able to crash with unknown ships
    * Replaced some placeholder graphics
    * Spellcheck and translation updates

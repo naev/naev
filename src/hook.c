@@ -1310,8 +1310,12 @@ int hook_save( xmlTextWriterPtr writer )
       xmlw_elem( writer, "stack", "%s", h->stack );
 
       /* Store additional date information. */
-      if ( h->is_date )
-         xmlw_elem( writer, "resolution", "%" PRId64, h->res );
+      if ( h->is_date ) {
+         xmlw_startElem( writer, "resolution" );
+         xmlw_attr( writer, "acc", "%" PRId64, h->acc );
+         xmlw_str( writer, "%" PRId64, h->res );
+         xmlw_endElem( writer ); /* "resolution" */
+      }
 
       xmlw_endElem( writer ); /* "hook" */
    }
@@ -1368,11 +1372,12 @@ static int hook_parse( xmlNodePtr base )
    node = base->xmlChildrenNode;
    do {
       if ( xml_isNode( node, "hook" ) ) {
-         id      = 0;
-         parent  = 0;
-         func    = NULL;
-         stack   = NULL;
-         is_date = 0;
+         id          = 0;
+         parent      = 0;
+         func        = NULL;
+         stack       = NULL;
+         is_date     = 0;
+         ntime_t acc = 0;
 
          /* Handle the type. */
          xmlr_attr_strd( node, "type", stype );
@@ -1417,6 +1422,7 @@ static int hook_parse( xmlNodePtr base )
             if ( xml_isNode( cur, "resolution" ) ) {
                is_date = 1;
                res     = xml_getLong( cur );
+               xmlr_attr_long_def( cur, "acc", acc, 0 );
                continue;
             }
 
@@ -1452,6 +1458,7 @@ static int hook_parse( xmlNodePtr base )
             if ( is_date ) {
                h->is_date = 1;
                h->res     = res;
+               h->acc     = acc;
             }
          }
       }
