@@ -151,7 +151,7 @@ int menu_small_buttonRegister( const char *caption, int priority,
    btn          = &array_grow( &menu_buttons );
    btn->id      = ++button_idgen;
    btn->caption = strdup( caption );
-   SDL_asprintf( &btn->button, "btnExtra::%s", caption );
+   SDL_asprintf( &btn->button, "btnExtra::%s::%d", caption, btn->id );
    btn->priority = priority;
    btn->env      = __NLUA_CURENV;
    btn->func     = luaL_ref( naevL, LUA_REGISTRYINDEX );

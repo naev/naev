@@ -198,7 +198,7 @@ int info_buttonRegister( const char *caption, int priority, SDL_Keycode key )
    btn          = &array_grow( &info_buttons );
    btn->id      = ++button_idgen;
    btn->caption = strdup( caption );
-   SDL_asprintf( &btn->button, "btnExtra::%s", caption );
+   SDL_asprintf( &btn->button, "btnExtra::%s::%d", caption, btn->id );
    btn->priority = priority;
    btn->env      = __NLUA_CURENV;
    btn->func     = luaL_ref( naevL, LUA_REGISTRYINDEX );
