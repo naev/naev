@@ -88,9 +88,9 @@ int event_runStart( unsigned int eventid, const char *func )
  */
 int event_run( unsigned int eventid, const char *func )
 {
-   int ret;
-   event_runStart( eventid, func );
-   ret = event_runFunc( eventid, func, 0 );
+   if ( event_runStart( eventid, func ) )
+      return -1;
+   int ret = event_runFunc( eventid, func, 0 );
    return ret;
 }
 
