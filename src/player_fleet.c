@@ -89,7 +89,7 @@ int pfleet_toggleDeploy( PlayerShip_t *ps, int deploy )
          escort_rmListIndex( player.p, idx );
 
       /* Try to add the cargo. */
-      for ( int i = 0; i < array_size( p->commodities ); i++ ) {
+      for ( int i = array_size( p->commodities ) - 1; i >= 0; i-- ) {
          const PilotCommodity *pc = &p->commodities[i];
          pfleet_cargoAdd( pc->commodity, pc->quantity );
          pilot_cargoRm( p, pc->commodity, pc->quantity );
