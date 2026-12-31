@@ -1641,7 +1641,9 @@ static int playerL_shipDeploy( lua_State *L )
    int           deploy   = lua_toboolean( L, 2 );
    int           spawn    = lua_toboolean( L, 3 );
    PlayerShip_t *ps       = player_getPlayerShip( shipname );
-   ps->deployed           = deploy;
+   if ( ps == NULL )
+      return NLUA_ERROR( L, "Unknown player ship '%s'", shipname );
+   ps->deployed = deploy;
    if ( spawn ) {
       pfleet_deploy( ps );
       if ( ps->p == NULL )
