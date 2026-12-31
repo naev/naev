@@ -1,5 +1,6 @@
 ## v0.14.1 (unreleased)
 
+   * Fixed crash when deploying/undeploying escorts
    * Fixed some outfits using the wrong store graphics
    * Replaced some placeholder graphics
 
