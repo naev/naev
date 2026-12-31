@@ -184,7 +184,7 @@ Before you have a chance to respond, Zach leaves to do the final preparations.]]
       music.stop()
    end )
    vn.transition()
-   vn.na(_([[Suddenly, you hear a high pitch drone of an energy capacitor draining. Icarus who hears that to and scrambles to get out of the docks, however, before they can, you are blinded by a flash and knocked off to the side.]]))
+   vn.na(_([[Suddenly, you hear a high pitch drone of an energy capacitor draining. Icarus hears that to and scrambles to get out of the docks, however, before they can, you are blinded by a flash and knocked off to the side.]]))
    vn.na(_([[You struggle to stand groggily as your eyes start recovering and colour returns to the world. You find yourself amidst a flurry of drones led by Zach who have quickly started to perform the surgery. Given that you are still completely useless in your current state, you drag yourself out of the way and lean against a wall. Time seems to fly by without you noticing, and you close your eyes.]]))
    vn.na(_("…"))
    vn.music( "snd/sounds/beam_fuzzy" )
@@ -215,7 +215,7 @@ Before you have a chance to respond, Zach leaves to do the final preparations.]]
    vn.newCharacter( z )
    vn.transition( "circleopen" )
    z(_([[You are awoken by a pat on your shoulder and you open your eyes to a triumphant Zach you lends you his hand, and pulls you up.
-"You doing alright? Great job out there. Sorry I had to keep you in the cold on this, but I had a feeling you wouldn't have gone with the plan. Given that we have to move fast, a large EMP pulse was the best option to knock out so we could do the surgery on Icarus. By the way, the surgery went much better than expected, we can expect Icarus to be stronger, faster, and better than ever!"]]))
+"You doing alright? Great job out there. Sorry I had to keep you in the cold on this, but I had a feeling you wouldn't have gone with the plan. Given that we have to move fast, a large EMP pulse was the best option was to knock out so we could do the surgery on Icarus. By the way, the surgery went much better than expected, we can expect Icarus to be stronger, faster, and better than ever!"]]))
    vn.menu{
       {_([["Glad to hear that!"]]), "cont01a"},
       {_([["Next time warn me."]]), "cont01b"},

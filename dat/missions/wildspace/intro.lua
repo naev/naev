@@ -173,7 +173,7 @@ function land ()
       vn.na(_([[The recording starts playing.]]))
 
       local c = vne.flashbackTextStart(_("C"))
-      c(_([[Seems like it is recording. Hello, again. I don't think I introduced me formally, my name is Claude. Sadly, I didn't get a chance to get your name nor what Autarch you serve under.
+      c(_([[Seems like it is recording. Hello, again. I don't think I introduced myself formally, my name is Claude. Sadly, I didn't get a chance to get your name nor what Autarch you serve under.
 
 I wish... *sigh* ... I wish we would have met under different circumstances.
 
