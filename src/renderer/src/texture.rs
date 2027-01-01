@@ -1420,7 +1420,7 @@ pub extern "C-unwind" fn gl_texExistsOrCreate(
          unsafe {
             *created = 0;
          }
-         builder.texture_data(&tex)
+         builder.texture_data(&tex).name(Some(&pathname))
       }
       None => {
          unsafe {
