@@ -9,7 +9,7 @@
   <mass>60</mass>
   <price>1700000</price>
   <description>The Overwatch Close In Weapons System, or CIWS, is the application of Proteron pulse laser technology to automated anti-missile tracking and defense. Its rapid rate of fire and effective penetration can make quick work of even a large volume of incoming ordinance. Although designed for intercepting torpedoes, the targeting system is also efficient at tracking small enemy craft.</description>
-  <gfx_store>pd2</gfx_store>
+  <gfx_store>overwatch_pulse_ciws</gfx_store>
   <!-- 20% more than Guardian Overseer -->
   <cpu>-120</cpu>
  </general>
