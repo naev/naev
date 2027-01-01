@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: naev 0.14.0\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/naev/naev/issues\n"
-"POT-Creation-Date: 2026-12-31 15:10+0900\n"
+"POT-Creation-Date: 2027-01-01 09:20+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -47221,17 +47221,17 @@ msgid ""
 msgstr ""
 
 #: dat/board.lua
-msgid ""
-"\n"
-"#rCosts {credits} ({sbonus}%#r from crew strength) to extract!#0"
+msgid "Costs {credits} ({sbonus}%#r from crew strength) to extract!"
+msgstr ""
+
+#: dat/board.lua
+msgid "Free to extract!"
 msgstr ""
 
 #: dat/board.lua
 msgid ""
 "{name}{sprice}\n"
-"{slotsize} {slottype}#0 slot{sprop}\n"
-"{stype}\n"
-"{desc}"
+"{summary}"
 msgstr ""
 
 #: dat/board.lua
@@ -150329,7 +150329,7 @@ msgid ""
 msgstr ""
 
 #: src/info.c src/land_trade.c
-msgid "Illegalized by the following factions:\n"
+msgid "Illegal to the following factions:\n"
 msgstr ""
 
 #: src/info.c src/land_trade.c
