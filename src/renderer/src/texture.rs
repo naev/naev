@@ -1261,7 +1261,11 @@ impl TextureBuilder {
          let gl = &ctx.gl;
          let sampler = unsafe { gl.create_sampler() }.map_err(|e| anyhow::anyhow!(e))?;
          unsafe {
-            gl.sampler_parameter_i32(sampler, glow::TEXTURE_MIN_FILTER, self.min_filter.to_gl());
+            let min_filter = match (self.mipmaps, self.min_filter) {
+               (true, FilterMode::Linear) => FilterMode::MipmapLinear,
+               (_, f) => f,
+            };
+            gl.sampler_parameter_i32(sampler, glow::TEXTURE_MIN_FILTER, min_filter.to_gl());
             gl.sampler_parameter_i32(sampler, glow::TEXTURE_MAG_FILTER, self.mag_filter.to_gl());
             if let Some(border) = &self.border_value {
                gl.sampler_parameter_f32_slice(
