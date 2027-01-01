@@ -4,7 +4,7 @@
   <mass>0</mass>
   <price>0</price>
   <description>This ship is maintained at extremely rigorous Proteron military standards, with a highly trained and zealous crew.</description>
-  <gfx_store>placeholder</gfx_store>
+  <gfx_store>high_combat_readiness</gfx_store>
  </general>
  <specific type="modification">
   <ew_track>10</ew_track>
