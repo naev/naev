@@ -87,11 +87,11 @@ function graphics.Drawable.draw() love._unimplemented() end
 --]]
 graphics.Image = class.inheritsFrom( graphics.Drawable )
 graphics.Image._type = "Image"
-function graphics.newImage( filename )
+function graphics.newImage( filename, w, h )
    local ttex
    local ft = type(filename)
    if ft=='string' then
-      ttex = naev.tex.new( filename )
+      ttex = naev.tex.new( filename, w, h )
    elseif ft=='table' and filename.type then
       local ot = filename:type() -- codespell:ignore ot
       if ot=='ImageData' then -- codespell:ignore ot
