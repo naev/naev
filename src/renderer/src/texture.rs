@@ -332,7 +332,9 @@ impl TextureData {
          // Compute the distance transform
          let sdfdata = unsafe {
             let data = naevc::make_distance_mapbf(rawdata.as_mut_ptr(), w, h, &mut vmax);
-            std::slice::from_raw_parts(data, (w * h) as usize)
+            let sdfdata = std::slice::from_raw_parts(data, (w * h) as usize);
+            naevc::free(data as *mut c_void);
+            sdfdata
          };
          (sdfdata, vmax)
       };
