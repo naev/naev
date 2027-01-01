@@ -547,8 +547,12 @@ function bioship.window ()
    local function newSkillIcon( parent, x, y, w, h, s )
       local wgt   = luatk.newWidget( parent, x, y, w, h )
       setmetatable( wgt, SkillIcon_mt )
+      -- With graphics we want to rescale and centre
       if s.gfx then
-         s.w, s.h    = s.gfx:getDimensions()
+         local iw, ih    = s.gfx:getDimensions()
+         s.s   = math.min( ICON_SIZE/iw, ICON_SIZE/ih )
+         s.x   = ICON_SIZE - iw * s.s
+         s.y   = ICON_SIZE - ih * s.s
       end
       wgt.skill   = s
       local _maxw, wrapped = sfont:getWrap( s.displayname, 70 )
@@ -572,8 +576,7 @@ function bioship.window ()
       end
       lg.setColour( {1,1,1,1} )
       if s.gfx and not (lk.isDown("left ctrl") or lk.isDown("right ctrl")) then
-         -- Rescale to ICON_SIZE
-         s.gfx:draw( x+10, y+10, 0, ICON_SIZE/s.w, ICON_SIZE/s.h )
+         s.gfx:draw( x+10+s.x, y+10+s.y, 0, s.s, s.s )
       else
          lg.printf( self.skill.displayname, sfont, x+10, y+10+(70-self.txth)/2, 70, "centre" )
       end
