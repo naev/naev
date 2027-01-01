@@ -1151,7 +1151,10 @@ impl TextureBuilder {
 
    pub fn sdf(mut self, enable: bool) -> Self {
       self.is_sdf = enable;
-      self.border(Some(Vector4::from([0., 0., 0., 0.])))
+      match enable {
+         true => self.border(Some(Vector4::from([0., 0., 0., 0.]))),
+         false => self,
+      }
    }
 
    pub fn flipv(mut self, enable: bool) -> Self {
