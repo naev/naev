@@ -1245,7 +1245,7 @@ impl TextureBuilder {
          sctx,
          self.w,
          self.h,
-         self.is_srgb,
+         self.is_srgb && !self.is_sdf,
          self.is_flipv,
          self.mipmaps,
          self.is_sdf,
