@@ -1870,6 +1870,9 @@ pub extern "C-unwind" fn gl_renderSDF(
    angle: c_double,
    outline: c_double,
 ) {
+   if ctex.is_null() {
+      return;
+   }
    let ctx = Context::get();
    let colour = match c.is_null() {
       true => Colour::default(),
