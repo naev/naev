@@ -284,7 +284,7 @@ skills.set.carrier = {
       tier = 1,
       desc = _("Improves fighter damage and durability by 10% at the cost of 8% forward and turret weapon damage."),
       outfit = "Carrier Pheromones I",
-      icon = "chemical-bolt",
+      icon = "foam-molecule-a",
    },
    ["carrier2"] = {
       name = _("Gestational Hypermetabolism"),
@@ -292,7 +292,7 @@ skills.set.carrier = {
       requires = { "carrier1" },
       desc = _("Improves fighter movement by 20% and fighter bay reload speed by 30%. Also reduces energy generation by 5% in exchange for 5% more CPU."),
       outfit = "Gestational Hypermetabolism",
-      icon = "lightning-electron",
+      icon = "fire-egg",
    },
    ["carrier3"] = {
       name = _("Naviumnal Distention I"),
@@ -309,7 +309,7 @@ skills.set.carrier = {
       requires = { "carrier3" },
       desc = _("Improves fighter damage and durability by a further 15% (25% in total) at the cost of 12% (20% in total) forward and turret weapon damage."),
       outfit = "Carrier Pheromones II",
-      icon = "chemical-bolt",
+      icon = "foam-molecule-b",
    },
    ["carrier5"] = {
       name = _("Naviumnal Distention II"),
