@@ -4,7 +4,7 @@
   <mass>0</mass>
   <price>0</price>
   <description>This ship sustained heavy damage when captured and is barely operational.</description>
-  <gfx_store>placeholder</gfx_store>
+  <gfx_store>heavily_damaged</gfx_store>
   <limit>badship</limit>
  </general>
  <specific type="modification">
