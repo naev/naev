@@ -79,7 +79,7 @@ repository = "https://codeberg.org/naev/naev"
 name = "Naev"
 app-id = "org.naev.Naev"
 copyright-first-year = 2006
-copyright-year = 2026
+copyright-year = 2027
 copyright-holder = "Naev Dev Team"
 
 [workspace.lints.clippy]
