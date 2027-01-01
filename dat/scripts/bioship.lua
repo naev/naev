@@ -11,6 +11,8 @@ local fmt      = require "format"
 local bioskills= require "bioship.skills"
 local biointrin= require "bioship.intrinsics"
 
+local ICON_SIZE   = 70
+
 local bioship = {}
 
 local function ship_intrinsics( ps )
@@ -371,7 +373,7 @@ function bioship.window ()
       s.id = "bio_"..k
       s.x = 0
       s.y = s.tier
-      s.gfx = lg.newImage( "gfx/misc/icons/"..s.icon )
+      s.gfx = lg.newImage( "gfx/misc/icons/"..s.icon, ICON_SIZE, ICON_SIZE )
 
       s.enabled = pp:shipvarPeek( s.id )
    end
@@ -545,7 +547,9 @@ function bioship.window ()
    local function newSkillIcon( parent, x, y, w, h, s )
       local wgt   = luatk.newWidget( parent, x, y, w, h )
       setmetatable( wgt, SkillIcon_mt )
-      s.w, s.h    = s.gfx:dim()
+      if s.gfx then
+         s.w, s.h    = s.gfx:getDimensions()
+      end
       wgt.skill   = s
       local _maxw, wrapped = sfont:getWrap( s.displayname, 70 )
       wgt.txth    = #wrapped * sfont:getLineHeight()
@@ -556,20 +560,20 @@ function bioship.window ()
       local x, y = bx+self.x, by+self.y
       if s.enabled then
          lg.setColour( {0,0.4,0.8,1} )
-         lg.rectangle( "fill", x+10,y+10,70,70 )
+         lg.rectangle( "fill", x+10,y+10,ICON_SIZE,ICON_SIZE )
       elseif not skill_canEnable(s) then
          lg.setColour( {0.5,0.2,0.2,1} )
-         lg.rectangle( "fill", x+10,y+10,70,70 )
+         lg.rectangle( "fill", x+10,y+10,ICON_SIZE,ICON_SIZE )
       else
          lg.setColour( {0,0.4,0.8,1} )
          lg.rectangle( "fill", x+7,y+7,76,76 )
          lg.setColour( {0,0,0,1} )
-         lg.rectangle( "fill", x+10,y+10,70,70 )
+         lg.rectangle( "fill", x+10,y+10,ICON_SIZE,ICON_SIZE )
       end
       lg.setColour( {1,1,1,1} )
       if s.gfx and not (lk.isDown("left ctrl") or lk.isDown("right ctrl")) then
-         -- Rescale to 70x70
-         s.gfx:draw( x+10, y+10, 0, 70/s.w, 70/s.h )
+         -- Rescale to ICON_SIZE
+         s.gfx:draw( x+10, y+10, 0, ICON_SIZE/s.w, ICON_SIZE/s.h )
       else
          lg.printf( self.skill.displayname, sfont, x+10, y+10+(70-self.txth)/2, 70, "centre" )
       end
