@@ -228,8 +228,8 @@ function gen_outfits ()
          table.insert( outfits, v )
       end
 
-      -- Defeated all the "Goatee" pirates
-      if player.evtDone("Quai Pirates") and player.evtDone("Levo Pirates") and player.evtDone("Capricorn Pirates") and player.evtDone("Surano Pirates") and player.evtDone("Dendria Pirates") then
+      -- Defeated all the "Goatee" pirates and their leader
+      if var.peek("bounty_rainbow_goatee") then
          table.insert( outfits, "Goatee Marker" )
       end
 

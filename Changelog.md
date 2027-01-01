@@ -8,6 +8,7 @@
    * Fixed illegal to lists for outfits not displaying factions
    * Fixed how background images are centered
    * Fixed SVG loading transparency
+   * Misi only sells the goatee marker when defeating their leader
    * Resizing SVGs updates their dimensions as expected
    * Improved display of outfits when boarding
    * Date hooks now save and load their accuracy
