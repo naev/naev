@@ -72,39 +72,8 @@ Valuable data? Worthless memes? What could be behind the encryption?]]),
    end,
 }
 
-local function slotTypeColour( stype )
-   local c
-   if stype=="Weapon" then
-      c = "p"
-   elseif stype=="Utility" then
-      c = "g"
-   elseif stype=="Structure" then
-      c = "n"
-   else
-      c = "0"
-   end
-   return "#"..c.._(stype)
-end
-
-local function slotSizeColour( size )
-   local c
-   if size=="Large" then
-      c = "r"
-   elseif size=="Medium" then
-      c = "b"
-   elseif size=="Small" then
-      c = "y"
-   else
-      c = "0"
-   end
-   return "#"..c.._(size)
-end
-
 local function outfit_loot( o, price )
-   local name, size, prop = o:slot()
-   local sprop = (prop and "\n#o".._(prop).."#0") or ""
-   local stype = _(o:type())
-   local sprice = ""
+   local sprice
    if price and price > 0 then
       local bonus = price / o:price()
       local sbonus
@@ -113,17 +82,18 @@ local function outfit_loot( o, price )
       else
          sbonus = string.format("#g%+d", bonus*100 - 100)
       end
-      sprice = fmt.f(_("\n#rCosts {credits} ({sbonus}%#r from crew strength) to extract!#0"), {
-         credits=fmt.credits(price), sbonus=sbonus})
+      sprice = "\n#r"..fmt.f(_("Costs {credits} ({sbonus}%#r from crew strength) to extract!"), {
+         credits  = fmt.credits(price),
+         sbonus   = sbonus,
+      }).."#0"
+   else
+      sprice = "\n#g".._("Free to extract!").."#0"
    end
-   local desc = fmt.f(_("{name}{sprice}\n{slotsize} {slottype}#0 slot{sprop}\n{stype}\n{desc}"),{
-      name=o:name(),
-      sprice=sprice,
-      desc=o:description(),
-      slottype=slotTypeColour(name),
-      slotsize=slotSizeColour(size),
-      sprop=sprop,
-      stype=stype})
+   local desc = fmt.f(_("{name}{sprice}\n{summary}"),{
+      name     = o:name(),
+      sprice   = sprice,
+      summary  = o:summary(nil,true),
+   })
    local col = nil
    if o:unique() then
       col = special_col
