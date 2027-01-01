@@ -892,7 +892,8 @@ fn svg_to_img(
             },
          }
       };
-      tiny_skia::Transform::from_scale(sx, sy)
+      let s = sx.min(sy);
+      tiny_skia::Transform::from_scale(s, s)
    };
    let mut pixmap = tiny_skia::Pixmap::new(iw, ih).context("unable to create pixbuf")?;
    resvg::render(&tree, transform, &mut pixmap.as_mut());
@@ -1982,6 +1983,9 @@ impl UserData for Texture {
       );
       /*@
        * @brief Opens a texture.
+       *
+       * Note that explicitly setting the width and the height sets the upper bound. It will try to
+       * preserve aspect ratio and downscale as necessary.
        *
        * @usage t = tex.open( "no_sprites.png" )
        * @usage t = tex.open( "spritesheet.png", 6, 6 )
