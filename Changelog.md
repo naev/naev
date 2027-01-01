@@ -7,6 +7,8 @@
    * Fixed event claims not loading
    * Fixed illegal to lists for outfits not displaying factions
    * Fixed how background images are centered
+   * Fixed SVG loading transparency
+   * Resizing SVGs updates their dimensions as expected
    * Improved display of outfits when boarding
    * Date hooks now save and load their accuracy
    * player.shipDeploy should no longer be able to crash with unknown ships

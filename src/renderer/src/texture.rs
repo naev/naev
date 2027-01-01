@@ -895,11 +895,13 @@ fn svg_to_img(
       let s = sx.min(sy);
       tiny_skia::Transform::from_scale(s, s)
    };
-   let mut pixmap = tiny_skia::Pixmap::new(iw, ih).context("unable to create pixbuf")?;
+   let ow = ((iw as f32 * transform.sx).round() as u32).max(1);
+   let oh = ((ih as f32 * transform.sy).round() as u32).max(1);
+   let mut pixmap = tiny_skia::Pixmap::new(ow, oh).context("unable to create pixbuf")?;
    resvg::render(&tree, transform, &mut pixmap.as_mut());
 
    // Convert to image and return
-   Ok(image::RgbaImage::from_vec(iw, ih, pixmap.take())
+   Ok(image::RgbaImage::from_vec(ow, oh, pixmap.take())
       .context("unable to create RgbaImage from Pixmap")?
       .into())
 }
