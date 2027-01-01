@@ -436,8 +436,8 @@ static void background_renderImages( background_image_t *bkg_arr )
       rx = ( bkg->x - cx ) * m;
       ry = ( bkg->y - cy ) * m;
       /* Screen coordinates. */
-      y = ry + SCREEN_H / 2. - z * tex_sw( bkg->image ) / 2.;
-      x = rx + SCREEN_W / 2. - z * tex_sh( bkg->image ) / 2.;
+      y = ry + SCREEN_H / 2. - s * tex_sw( bkg->image ) / 2.;
+      x = rx + SCREEN_W / 2. - s * tex_sh( bkg->image ) / 2.;
 
       /* TODO speed up by not rendering when offscreen. */
 
