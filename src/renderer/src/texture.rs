@@ -1983,17 +1983,15 @@ impl UserData for Texture {
       /*@
        * @brief Opens a texture.
        *
-       * @note open( path, (sx=1), (sy=1) )
-       * @note open( file, (sx=1), (sy=1) )
-       * @note open( data, w, h, (sx=1), (sy=1) )
-       *
        * @usage t = tex.open( "no_sprites.png" )
        * @usage t = tex.open( "spritesheet.png", 6, 6 )
        *
        *    @luatparam string|File path Path, or File to open. In the case of a file, it gets consumed.
-       *    @luatparam[opt=1] number w Width when Data or optional number of x sprites
+       *    @luatparam[opt] number w Explicitly set target width when set. This will affect
+       *    rendering of SVGs and the likes.
        * otherwise.
-       *    @luatparam[opt=1] number h Height when Data or optional number of y
+       *    @luatparam[opt] number h Explicitly set target height when set. This will affect
+       *    rendering of SVGs and the likes.
        * sprites otherwise.
        *    @luatparam[opt=1] number sx Optional number of x sprites when path is
        * Data.
