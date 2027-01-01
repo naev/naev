@@ -322,9 +322,11 @@ void background_renderOverlay( double dt )
  */
 static int bkg_compare( const void *p1, const void *p2 )
 {
-   const background_image_t *bkg1 = (background_image_t *)p1;
-   const background_image_t *bkg2 = (background_image_t *)p2;
-   return bkg1->move - bkg2->move;
+   const background_image_t *bkg1 = p1;
+   const background_image_t *bkg2 = p2;
+   if ( fabs( bkg1->move - bkg2->move ) > DOUBLE_TOL )
+      return ( bkg1->move < bkg2->move ) ? -1 : 1;
+   return ( bkg1->id > bkg2->id ) - ( bkg1->id < bkg2->id );
 }
 
 /**
