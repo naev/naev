@@ -314,7 +314,6 @@ impl TextureData {
       flipv: bool,
    ) -> Result<Self> {
       let gl = &ctx.gl;
-      let texture = unsafe { gl.create_texture().map_err(|e| anyhow::anyhow!(e)) }?;
 
       let has_alpha = img.color().has_alpha();
       if !has_alpha {
@@ -339,6 +338,7 @@ impl TextureData {
          (sdfdata, vmax)
       };
 
+      let texture = unsafe { gl.create_texture().map_err(|e| anyhow::anyhow!(e)) }?;
       unsafe {
          gl.bind_texture(glow::TEXTURE_2D, Some(texture));
          let (_prefix, floats, _suffix) = imgdata.align_to::<u8>();
