@@ -61,7 +61,7 @@ pub struct CommodityC {
    name: CString,
    display: Option<CString>,
    description: CString,
-   illegal_to: Array<FactionRef>,
+   illegal_to: Array<naevc::FactionRef>,
    //ctags: ArrayCString,
    spob_modifier: Array<CommodityModifier>,
    faction_modifier: Array<CommodityModifier>,
@@ -95,7 +95,7 @@ impl CommodityC {
          name: CString::new(&*com.name)?,
          display: com.display.clone().map(|d| CString::new(&*d)).transpose()?,
          description: CString::new(&*com.description)?,
-         illegal_to: Array::new(com.illegal_to.clone()),
+         illegal_to: Array::new(com.illegal_to.iter().map(|f| f.as_ffi()).collect()),
          //ctags: ArrayCString::new(&com.tags)?,
          spob_modifier,
          faction_modifier,
@@ -732,7 +732,7 @@ impl UserData for CommodityRef {
                   Either::Left(f) => com.illegal_to.push(*f),
                   Either::Right(fcts) => com.illegal_to.extend(fcts),
                };
-               com.c.illegal_to = Array::new(com.illegal_to.clone());
+               com.c.illegal_to = Array::new(com.illegal_to.iter().map(|f| f.as_ffi()).collect());
                Ok(())
             })??)
          },
@@ -1108,7 +1108,7 @@ pub extern "C" fn commodity_newTemp(name: *const c_char, desc: *const c_char) ->
 pub extern "C" fn commodity_tempIllegalto(com: i64, fct: i64) -> c_int {
    commodity_c_with_mut(com, |c| {
       c.illegal_to.push(FactionRef::from_ffi(fct));
-      c.c.illegal_to = Array::new(c.illegal_to.clone());
+      c.c.illegal_to = Array::new(c.illegal_to.iter().map(|f| f.as_ffi()).collect());
       0
    })
    .unwrap_or_else(|e| {
