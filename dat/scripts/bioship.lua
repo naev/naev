@@ -545,6 +545,7 @@ function bioship.window ()
    local function newSkillIcon( parent, x, y, w, h, s )
       local wgt   = luatk.newWidget( parent, x, y, w, h )
       setmetatable( wgt, SkillIcon_mt )
+      s.w, s.h    = s.gfx:dim()
       wgt.skill   = s
       local _maxw, wrapped = sfont:getWrap( s.displayname, 70 )
       wgt.txth    = #wrapped * sfont:getLineHeight()
@@ -567,7 +568,8 @@ function bioship.window ()
       end
       lg.setColour( {1,1,1,1} )
       if s.gfx and not (lk.isDown("left ctrl") or lk.isDown("right ctrl")) then
-         s.gfx:draw( x+10, y+10, 0, 70/256, 70/256 )
+         -- Rescale to 70x70
+         s.gfx:draw( x+10, y+10, 0, 70/s.w, 70/s.h )
       else
          lg.printf( self.skill.displayname, sfont, x+10, y+10+(70-self.txth)/2, 70, "centre" )
       end
